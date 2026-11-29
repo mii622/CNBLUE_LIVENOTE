@@ -72,32 +72,28 @@ function init() {
         card.dataset.state = state;
         card.innerHTML = "";
 
-        if (state === 1 || state === 2) {
+        
+if (state === 1 || state === 2) {
 
-          const mark = document.createElement("span");
+  const mark = document.createElement("span");
 
-          mark.className =
-            state === 1 ? "mark give" : "mark want";
+  mark.className =
+    state === 1 ? "mark give" : "mark want";
 
-          mark.textContent =
-            state === 1 ? "譲" : "求";
-
-          if (pos.type === "top") {
-            mark.style.top = "-18px";
-          } else {
-            mark.style.bottom = "-18px";
-          }
-
-          mark.style.right =
-            pos.type === "top" ? "0px" : "2px";
-
-          card.appendChild(mark);
-        }
-      });
-
-      labelLayer.appendChild(card);
-    });
+  // BOTHだけ小さいラベルにする
+  if (categoryType.value === "both") {
+    mark.classList.add("mark-small");
   }
+
+  mark.textContent =
+    state === 1 ? "譲" : "求";
+
+  // 枠内の右上に配置
+  mark.style.top = "3px";
+  mark.style.right = "3px";
+
+  card.appendChild(mark);
+}
 
   // 選択された画像と座標を読み込む
   function changeImage() {
