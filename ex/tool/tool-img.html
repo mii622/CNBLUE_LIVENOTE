@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6b7cff">
+  <title>座標作成ツール</title>
+
+  <link rel="stylesheet" href="../tool-core/tool-img.css">
+  <script src="../tool-core/tool-img.js" defer></script>
+</head>
+<body>
+
+  <main class="app">
+    <header>
+      <p class="eyebrow">CNBLUE LIVE NOTE / PRIVATE TOOL</p>
+      <h1>画像の座標作成</h1>
+      <p class="intro">画像上を指でドラッグして登録範囲を作成します。</p>
+    </header>
+
+    <section class="panel settings">
+      <div class="field">
+        <label for="itemType">アイテム</label>
+        <select id="itemType">
+          <option value="trc">トレカ</option>
+          <option value="marker">アクリルマーカー</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="category">種類</label>
+        <select id="category">
+          <option value="band">バンド</option>
+          <option value="dance">ダンス</option>
+          <option value="both">両方</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label for="count">登録枚数</label>
+        <input id="count" type="number" inputmode="numeric" min="1" max="200">
+        <small id="countHint"></small>
+      </div>
+
+      <div class="info full" id="selectionInfo"></div>
+    </section>
+
+    <section class="panel">
+      <div class="bar">
+        <div>
+          <h2>座標を登録</h2>
+          <p id="progressText" class="muted">画像を読み込んでいます…</p>
+        </div>
+
+        <div class="zoom">
+          <button id="zoomOut" type="button">−</button>
+          <button id="zoomReset" type="button">全体</button>
+          <button id="zoomIn" type="button">＋</button>
+        </div>
+      </div>
+
+      <div class="canvas-scroll" id="canvasScroll">
+        <canvas id="editorCanvas"></canvas>
+      </div>
+
+      <p class="help">
+        画像上を指でドラッグして枠を作成。
+        作成順に番号が付きます。
+        既存の枠をタップすると選択できます。
+      </p>
+
+      <div class="actions">
+        <button id="undoBtn" type="button">ひとつ戻す</button>
+        <button id="deleteBtn" type="button">選択枠を削除</button>
+        <button id="clearBtn" class="danger" type="button">この画像を全消去</button>
+      </div>
+
+      <div class="selected">
+        <strong id="selectedLabel">枠は未選択</strong>
+
+        <div class="adjust">
+          <button data-adjust="left" data-step="-1" type="button">←</button>
+          <button data-adjust="top" data-step="-1" type="button">↑</button>
+          <button data-adjust="top" data-step="1" type="button">↓</button>
+          <button data-adjust="left" data-step="1" type="button">→</button>
+
+          <button data-adjust="width" data-step="-1" type="button">幅 −</button>
+          <button data-adjust="width" data-step="1" type="button">幅 ＋</button>
+          <button data-adjust="height" data-step="-1" type="button">高さ −</button>
+          <button data-adjust="height" data-step="1" type="button">高さ ＋</button>
+        </div>
+
+        <small>微調整は画像全体に対する1%単位です。</small>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>書き出し</h2>
+      <p id="exportStatus" class="muted">
+        座標はこの端末のブラウザにも自動保存されます。
+      </p>
+
+      <button id="exportBtn" class="primary" type="button">
+        座標データをJSで保存
+      </button>
+
+      <p class="help">
+        書き出したJSファイルは tool-data フォルダに置いてください。
+      </p>
+    </section>
+
+    <footer>
+      画像や座標データを外部サーバーへ送信しません。
+    </footer>
+  </main>
+
+</body>
+</html>
