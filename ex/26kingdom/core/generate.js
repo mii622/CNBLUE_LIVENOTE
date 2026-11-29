@@ -80,7 +80,7 @@ function init() {
 
           if (categoryType.value === "both" && itemType.value === "marker") {
   // マーカーBOTH：上辺の中央
-  mark.style.top = "3px";
+  mark.style.top = "-5px";
   mark.style.bottom = "auto";
   mark.style.left = "50%";
   mark.style.right = "auto";
