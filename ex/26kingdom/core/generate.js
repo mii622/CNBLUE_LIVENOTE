@@ -9,6 +9,7 @@ function init() {
   const itemType = document.getElementById("itemType");
   const categoryType = document.getElementById("categoryType");
   const saveBtn = document.getElementById("saveBtn");
+  const resetViewBtn = document.getElementById("resetViewBtn");
 
   let currentConfig = null;
 
@@ -162,15 +163,15 @@ if (state === 1 || state === 2) {
     }
   });
 
+
   // --------------------------------
   // 拡大・移動操作
   // --------------------------------
 
+  let gestureStart = null;
+
   function getDistance(a, b) {
-    return Math.hypot(
-      a.x - b.x,
-      a.y - b.y
-    );
+    return Math.hypot(a.x - b.x, a.y - b.y);
   }
 
   function getCenter(a, b) {
@@ -180,7 +181,131 @@ if (state === 1 || state === 2) {
     };
   }
 
+  function startGesture() {
+
+    const points = [...pointers.values()];
+
+    gestureStart = {
+      scale,
+      translateX,
+      translateY,
+      points: points.map(p => ({ ...p })),
+      distance: points.length === 2
+        ? getDistance(points[0], points[1])
+        : 0,
+      center: points.length === 2
+        ? getCenter(points[0], points[1])
+        : null
+    };
+  }
+
   wrapper.addEventListener("pointerdown", event => {
+
+    event.preventDefault();
+
+    pointers.set(event.pointerId, {
+      x: event.clientX,
+      y: event.clientY
+    });
+
+    moved = false;
+    startGesture();
+  });
+
+  window.addEventListener("pointermove", event => {
+
+    if (!pointers.has(event.pointerId)) return;
+
+    pointers.set(event.pointerId, {
+      x: event.clientX,
+      y: event.clientY
+    });
+
+    if (!gestureStart) return;
+
+    const points = [...pointers.values()];
+
+    // 1本指：拡大中だけ画像を移動
+    if (points.length === 1 && scale > 1) {
+
+      const start = gestureStart.points[0];
+      const current = points[0];
+
+      const dx = current.x - start.x;
+      const dy = current.y - start.y;
+
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+        moved = true;
+        suppressClick = true;
+      }
+
+      if (moved) {
+        translateX = gestureStart.translateX + dx;
+        translateY = gestureStart.translateY + dy;
+        updateTransform();
+      }
+    }
+
+    // 2本指：ピンチで拡大・縮小
+    if (points.length === 2) {
+
+      const distance = getDistance(points[0], points[1]);
+      const center = getCenter(points[0], points[1]);
+
+      if (gestureStart.distance > 0) {
+
+        scale = limitScale(
+          gestureStart.scale *
+          distance / gestureStart.distance
+        );
+
+        translateX =
+          gestureStart.translateX +
+          center.x - gestureStart.center.x;
+
+        translateY =
+          gestureStart.translateY +
+          center.y - gestureStart.center.y;
+
+        moved = true;
+        suppressClick = true;
+
+        updateTransform();
+      }
+    }
+  });
+
+  function finishPointer(event) {
+
+    pointers.delete(event.pointerId);
+
+    if (pointers.size > 0) {
+      startGesture();
+    } else {
+      gestureStart = null;
+
+      setTimeout(() => {
+        suppressClick = false;
+      }, 150);
+    }
+  }
+
+  window.addEventListener("pointerup", finishPointer);
+  window.addEventListener("pointercancel", finishPointer);
+
+  // 表示を元に戻す
+  resetViewBtn.addEventListener("click", () => {
+
+    scale = 1;
+    translateX = 0;
+    translateY = 0;
+
+    pointers.clear();
+    gestureStart = null;
+    suppressClick = false;
+
+    updateTransform();
+  });
 
     pointers.set(event.pointerId, {
       x: event.clientX,
