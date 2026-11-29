@@ -72,14 +72,23 @@
 <script>
 (async () => {
   try {
+    console.log("load-data:", typeof loadCoordinateData);
+    console.log("init:", typeof init);
+
     await loadCoordinateData();
+
+    console.log("データ読み込み完了");
+    console.log("init:", typeof init);
+
+    if (typeof init !== "function") {
+      throw new Error("generate.js の init() が読み込まれていません");
+    }
+
     init();
+
   } catch (error) {
     console.error("読み込みエラー:", error);
-    alert(
-      "読み込みエラー\n" +
-      error.message
-    );
+    alert("読み込みエラー\n" + error.message);
   }
 })();
 </script>
