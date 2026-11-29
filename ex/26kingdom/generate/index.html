@@ -73,8 +73,11 @@
     await loadCoordinateData();
     init();
   } catch (error) {
-    console.error(error);
-    alert("座標データの読み込みに失敗しました。");
+    console.error("読み込みエラー:", error);
+    alert(
+      "読み込みエラー\n" +
+      error.message
+    );
   }
 })();
 </script>
