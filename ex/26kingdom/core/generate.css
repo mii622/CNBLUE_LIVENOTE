@@ -214,4 +214,17 @@ h2{
     padding:2px 6px;
   }
 
+/* 譲・求ラベルの枠内配置 */
+.mark {
+  top: 3px;
+  right: 3px;
+}
+
+/* BOTH用の小さいラベル */
+.mark-small {
+  font-size: 7px;
+  padding: 1px 5px;
+  line-height: 1.3;
+}
+
 }
