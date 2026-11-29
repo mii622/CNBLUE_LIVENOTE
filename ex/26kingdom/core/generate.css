@@ -94,6 +94,16 @@ h2{
   background:#1e40af;
 }
 
+#resetViewBtn {
+  padding: 10px 16px;
+  margin-left: 6px;
+  font-size: 12px;
+  color: #6b7cff;
+  background: #fff;
+  border: 1px solid #6b7cff;
+  border-radius: 10px;
+}
+
 /* =========================
    画像表示エリア
 ========================= */
