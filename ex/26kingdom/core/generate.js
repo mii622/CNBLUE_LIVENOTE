@@ -78,9 +78,14 @@ function init() {
           mark.textContent =
             state === 1 ? "譲" : "求";
 
-          mark.style.top = "3px";
-          mark.style.right = "3px";
-
+          if (categoryType.value === "both") {
+  mark.style.top = "auto";
+  mark.style.bottom = "3px";
+  mark.style.right = "3px";
+} else {
+  mark.style.top = "3px";
+  mark.style.right = "3px";
+          }
           card.appendChild(mark);
         }
 
