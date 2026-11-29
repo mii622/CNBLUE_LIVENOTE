@@ -11,39 +11,32 @@ function init() {
   const saveBtn = document.getElementById("saveBtn");
   const resetViewBtn = document.getElementById("resetViewBtn");
 
-  let currentConfig = null;
-
-  // 画像の拡大・移動用
   let scale = 1;
   let translateX = 0;
   let translateY = 0;
 
   let pointers = new Map();
-  let startDistance = 0;
-  let startScale = 1;
-  let startTranslateX = 0;
-  let startTranslateY = 0;
-  let startCenter = null;
+  let gestureStart = null;
   let moved = false;
   let suppressClick = false;
 
-  // 選択中のデータ名
+  // データ名
   function getDataKey() {
     return categoryType.value + itemType.value;
   }
 
-  // 画像の表示位置を更新
+  // 画像の位置更新
   function updateTransform() {
     imageArea.style.transform =
       `translate(${translateX}px, ${translateY}px) scale(${scale})`;
   }
 
-  // 拡大率を制限
+  // 拡大率
   function limitScale(value) {
     return Math.max(1, Math.min(4, value));
   }
 
-  // 座標データを使ってカードを作る
+  // カード生成
   function createCards(config) {
 
     labelLayer.innerHTML = "";
@@ -63,9 +56,7 @@ function init() {
 
       card.addEventListener("click", () => {
 
-        if (suppressClick) {
-          return;
-        }
+        if (suppressClick) return;
 
         let state = Number(card.dataset.state);
         state = (state + 1) % 3;
@@ -73,58 +64,57 @@ function init() {
         card.dataset.state = state;
         card.innerHTML = "";
 
-        
-if (state === 1 || state === 2) {
+        if (state === 1 || state === 2) {
 
-  const mark = document.createElement("span");
+          const mark = document.createElement("span");
 
-  mark.className =
-    state === 1 ? "mark give" : "mark want";
+          mark.className =
+            state === 1 ? "mark give" : "mark want";
 
-  // BOTHだけ小さいラベルにする
-  if (categoryType.value === "both") {
-    mark.classList.add("mark-small");
+          if (categoryType.value === "both") {
+            mark.classList.add("mark-small");
+          }
+
+          mark.textContent =
+            state === 1 ? "譲" : "求";
+
+          mark.style.top = "3px";
+          mark.style.right = "3px";
+
+          card.appendChild(mark);
+        }
+
+      });
+
+      labelLayer.appendChild(card);
+    });
   }
 
-  mark.textContent =
-    state === 1 ? "譲" : "求";
-
-  // 枠内の右上に配置
-  mark.style.top = "3px";
-  mark.style.right = "3px";
-
-  card.appendChild(mark);
-}
-
-  // 選択された画像と座標を読み込む
+  // 画像切り替え
   function changeImage() {
 
     const key = getDataKey();
-    currentConfig = window.COORDINATE_DATA[key];
+    const config = window.COORDINATE_DATA[key];
 
-    if (!currentConfig) {
+    if (!config) {
       alert("座標データが見つかりません：" + key);
       return;
     }
 
-    // 拡大状態をリセット
     scale = 1;
     translateX = 0;
     translateY = 0;
     updateTransform();
 
-    // 画像を読み込む
     mainImage.src = "../../tool-img/" + key + ".jpg";
 
-    // カードを配置
-    createCards(currentConfig);
+    createCards(config);
   }
 
-  // セレクター変更
   itemType.addEventListener("change", changeImage);
   categoryType.addEventListener("change", changeImage);
 
-  // 保存
+  // 画像保存
   saveBtn.addEventListener("click", async () => {
 
     if (!window.html2canvas) {
@@ -136,6 +126,8 @@ if (state === 1 || state === 2) {
     saveBtn.textContent = "画像作成中…";
 
     try {
+
+      await mainImage.decode();
 
       const canvas = await html2canvas(wrapper, {
         scale: 2,
@@ -163,12 +155,9 @@ if (state === 1 || state === 2) {
     }
   });
 
-
-  // --------------------------------
-  // 拡大・移動操作
-  // --------------------------------
-
-  let gestureStart = null;
+  // -------------------------
+  // 拡大・移動
+  // -------------------------
 
   function getDistance(a, b) {
     return Math.hypot(a.x - b.x, a.y - b.y);
@@ -225,7 +214,7 @@ if (state === 1 || state === 2) {
 
     const points = [...pointers.values()];
 
-    // 1本指：拡大中だけ画像を移動
+    // 1本指で移動
     if (points.length === 1 && scale > 1) {
 
       const start = gestureStart.points[0];
@@ -246,32 +235,28 @@ if (state === 1 || state === 2) {
       }
     }
 
-    // 2本指：ピンチで拡大・縮小
-    if (points.length === 2) {
+    // 2本指で拡大・縮小
+    if (points.length === 2 && gestureStart.distance > 0) {
 
       const distance = getDistance(points[0], points[1]);
       const center = getCenter(points[0], points[1]);
 
-      if (gestureStart.distance > 0) {
+      scale = limitScale(
+        gestureStart.scale * distance / gestureStart.distance
+      );
 
-        scale = limitScale(
-          gestureStart.scale *
-          distance / gestureStart.distance
-        );
+      translateX =
+        gestureStart.translateX +
+        center.x - gestureStart.center.x;
 
-        translateX =
-          gestureStart.translateX +
-          center.x - gestureStart.center.x;
+      translateY =
+        gestureStart.translateY +
+        center.y - gestureStart.center.y;
 
-        translateY =
-          gestureStart.translateY +
-          center.y - gestureStart.center.y;
+      moved = true;
+      suppressClick = true;
 
-        moved = true;
-        suppressClick = true;
-
-        updateTransform();
-      }
+      updateTransform();
     }
   });
 
@@ -293,122 +278,22 @@ if (state === 1 || state === 2) {
   window.addEventListener("pointerup", finishPointer);
   window.addEventListener("pointercancel", finishPointer);
 
-  // 表示を元に戻す
-  resetViewBtn.addEventListener("click", () => {
+  // 表示を戻す
+  if (resetViewBtn) {
 
-    scale = 1;
-    translateX = 0;
-    translateY = 0;
+    resetViewBtn.addEventListener("click", () => {
 
-    pointers.clear();
-    gestureStart = null;
-    suppressClick = false;
+      scale = 1;
+      translateX = 0;
+      translateY = 0;
 
-    updateTransform();
-  });
+      pointers.clear();
+      gestureStart = null;
+      suppressClick = false;
 
-    pointers.set(event.pointerId, {
-      x: event.clientX,
-      y: event.clientY
+      updateTransform();
     });
-
-    moved = false;
-
-    if (pointers.size === 1) {
-      startTranslateX = translateX;
-      startTranslateY = translateY;
-    }
-
-    if (pointers.size === 2) {
-
-      const points = [...pointers.values()];
-
-      startDistance = getDistance(points[0], points[1]);
-      startScale = scale;
-
-      startCenter = getCenter(points[0], points[1]);
-
-      startTranslateX = translateX;
-      startTranslateY = translateY;
-    }
-  });
-
-  window.addEventListener("pointermove", event => {
-
-    if (!pointers.has(event.pointerId)) {
-      return;
-    }
-
-    pointers.set(event.pointerId, {
-      x: event.clientX,
-      y: event.clientY
-    });
-
-    if (pointers.size === 1 && scale > 1) {
-
-      const point = pointers.get(event.pointerId);
-
-      const start = wrapper.getBoundingClientRect();
-
-      const dx = point.x - startTranslateX - start.left;
-      const dy = point.y - startTranslateY - start.top;
-
-      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
-        moved = true;
-        suppressClick = true;
-      }
-
-      if (moved) {
-        translateX = startTranslateX + dx;
-        translateY = startTranslateY + dy;
-        updateTransform();
-      }
-    }
-
-    if (pointers.size === 2) {
-
-      const points = [...pointers.values()];
-
-      const distance = getDistance(points[0], points[1]);
-      const center = getCenter(points[0], points[1]);
-
-      if (startDistance > 0) {
-
-        scale = limitScale(
-          startScale * distance / startDistance
-        );
-
-        translateX =
-          startTranslateX + center.x - startCenter.x;
-
-        translateY =
-          startTranslateY + center.y - startCenter.y;
-
-        moved = true;
-        suppressClick = true;
-
-        updateTransform();
-      }
-    }
-  });
-
-  function finishPointer(event) {
-
-    pointers.delete(event.pointerId);
-
-    if (pointers.size < 2) {
-      startDistance = 0;
-    }
-
-    if (pointers.size === 0) {
-      setTimeout(() => {
-        suppressClick = false;
-      }, 100);
-    }
   }
-
-  window.addEventListener("pointerup", finishPointer);
-  window.addEventListener("pointercancel", finishPointer);
 
   // 初期表示
   changeImage();
