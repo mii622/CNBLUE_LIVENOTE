@@ -64,17 +64,20 @@
 
 </div>
 
-<!-- 座標データ -->
-<script src="../data/bandtrc.js"></script>
-<script src="../data/dancetrc.js"></script>
-<script src="../data/bothtrc.js"></script>
-
-<script src="../data/bandmarker.js"></script>
-<script src="../data/dancemarker.js"></script>
-<script src="../data/bothmarker.js"></script>
-
-<!-- 生成ツール本体 -->
+<script src="../core/load-data.js"></script>
 <script src="../core/generate.js"></script>
+
+<script>
+(async () => {
+  try {
+    await loadCoordinateData();
+    init();
+  } catch (error) {
+    console.error(error);
+    alert("座標データの読み込みに失敗しました。");
+  }
+})();
+</script>
 
 </body>
 </html>
