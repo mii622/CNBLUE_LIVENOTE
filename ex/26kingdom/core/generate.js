@@ -78,14 +78,31 @@ function init() {
           mark.textContent =
             state === 1 ? "譲" : "求";
 
-          if (categoryType.value === "both") {
+          if (categoryType.value === "both" && itemType.value === "marker") {
+  // マーカーBOTH：上辺の中央
+  mark.style.top = "3px";
+  mark.style.bottom = "auto";
+  mark.style.left = "50%";
+  mark.style.right = "auto";
+  mark.style.transform = "translateX(-50%)";
+
+} else if (categoryType.value === "both") {
+  // トレカBOTH：右下
   mark.style.top = "auto";
   mark.style.bottom = "3px";
+  mark.style.left = "auto";
   mark.style.right = "3px";
+  mark.style.transform = "none";
+
 } else {
+  // BAND・DANCE：今までどおり
   mark.style.top = "3px";
+  mark.style.bottom = "auto";
+  mark.style.left = "auto";
   mark.style.right = "3px";
+  mark.style.transform = "none";
           }
+          
           card.appendChild(mark);
         }
 
