@@ -674,9 +674,7 @@ color:#7b5cc7;
 
 <!-- ===== ROADMAP TO KSPO DOME ===== -->
 <section class="kspo-roadmap-section">
-  <!-- 元のガイド見出しと合わせたタイトル構造 -->
   <div class="roadmap-head">
-    <span class="roadmap-kicker">#CNBLUEとKSPOに行こう</span>
     <h2 class="roadmap-title">ROADMAP TO KSPO DOME</h2>
     <p class="roadmap-desc">
       トラック上のハードルをタップすると、時期ごとの準備リストが見られます。期日を過ぎると自動でクリアになります◎
@@ -685,15 +683,14 @@ color:#7b5cc7;
 
   <!-- 枠なしの押しつぶしたC字トラック -->
   <div class="c-track-stage">
-    <!-- 正確な平行レーン線を描画するC字トラックSVG -->
     <svg class="c-track-svg" viewBox="0 0 360 300" aria-hidden="true">
-      <!-- トラック本体（落ち着いたスモーキーブルー） -->
+      <!-- トラック本体（サイトのブルー系に馴染む落ち着いたスカイ〜ブルーグレー） -->
       <path d="M 332 54 L 136 54 A 96 96 0 0 0 136 246 L 332 246"
-            fill="none" stroke="#6c9ec4" stroke-width="76" stroke-linecap="butt" />
+            fill="none" stroke="#8fb3e8" stroke-width="76" stroke-linecap="butt" />
 
       <!-- 外側白線（R = 96 + 38 = 134） -->
       <path d="M 332 16 L 136 16 A 134 134 0 0 0 136 284 L 332 284"
-            fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2" />
+            fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2" />
 
       <!-- 第2レーン白線（R = 96 + 13 = 109） -->
       <path d="M 332 41 L 136 41 A 109 109 0 0 0 136 259 L 332 259"
@@ -705,25 +702,23 @@ color:#7b5cc7;
 
       <!-- 内側白線（R = 96 - 38 = 58） -->
       <path d="M 332 92 L 136 92 A 58 58 0 0 0 136 208 L 332 208"
-            fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2" />
+            fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2" />
 
-      <!-- STARTライン（右上・白太線） -->
+      <!-- STARTライン（右上） -->
       <line x1="322" y1="16" x2="322" y2="92" stroke="#ffffff" stroke-width="3.5" />
 
-      <!-- GOALライン（右下・白太線＋ゴールテープ風アクセント） -->
+      <!-- GOALライン（右下・2/20） -->
       <line x1="322" y1="208" x2="322" y2="284" stroke="#ffffff" stroke-width="3.5" />
-      <line x1="326" y1="208" x2="326" y2="284" stroke="#f4a261" stroke-width="2.5" stroke-dasharray="4 4" />
+      <line x1="326" y1="208" x2="326" y2="284" stroke="#6b7cff" stroke-width="2.5" stroke-dasharray="4 4" />
     </svg>
 
-    <!-- START / GOAL ラベル -->
     <span class="track-label start-label">START</span>
     <span class="track-label goal-label">GOAL</span>
 
-    <!-- ハードル配置レイヤー -->
     <div id="c-hurdles-layer" class="c-hurdles-layer"></div>
   </div>
 
-  <!-- 下のガイドカードと幅・テイストを揃えた詳細カード -->
+  <!-- 下の.cardと合わせた詳細カード -->
   <div id="hurdle-detail-card" class="hurdle-detail-card">
     <div class="detail-meta">
       <span id="detail-timing" class="detail-timing"></span>
@@ -733,7 +728,7 @@ color:#7b5cc7;
     <ul id="detail-todos" class="detail-todos"></ul>
   </div>
 
-  <!-- ★確認用プレビュー切替（本番公開時は消してOK） -->
+  <!-- ★確認用プレビュー切替（本番公開時はこのdivごと消してOK） -->
   <div class="debug-bar">
     <span>見た目テスト：</span>
     <button type="button" onclick="initCRoadmap(new Date())">今日</button>
