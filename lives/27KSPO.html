@@ -665,9 +665,63 @@ color:#7b5cc7;
     <h1 class="site-subtitle">
 
     <p>CNBLUEのドーム公演がついに発表されましたね！！！<br>
-       記念すべき初ドームをみんなで盛り上げるために、<br>
-       日本からKSPO DOMEへ行くための準備を、今から一つずつ紹介します。<br>     
+       記念すべき初ドームをみんなで盛り上げるために、
+       日本からKSPO DOMEへ行くための準備を、今から一つずつ紹介します。<br>  
 </p>
+      <!-- CSSとJSの読み込み（<head>内や</body>直前などお好みの位置へ） -->
+<link rel="stylesheet" href="roadmap.css">
+<script src="roadmap.js" defer></script>
+
+<!-- ===== ROAD TO KSPO スケジュールロードマップ ===== -->
+<section class="kspo-roadmap-section">
+  <h2 class="roadmap-title">🏃‍♂️ ROAD TO KSPO DOME</h2>
+  <p class="roadmap-lead">トラック上のハードルをタップして準備をチェック！<br>期日を過ぎると自動でクリアになるよ◎</p>
+
+  <div class="c-track-wrapper">
+    <svg class="c-track-svg" viewBox="0 0 360 400" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M 330 58 L 135 58 C 45 58, 45 342, 135 342 L 330 342"
+            fill="none" stroke="#ffffff" stroke-width="88" stroke-linecap="round" />
+      <path d="M 330 58 L 135 58 C 45 58, 45 342, 135 342 L 330 342"
+            fill="none" stroke="#29b6f6" stroke-width="80" stroke-linecap="round" />
+      <path d="M 330 36 L 135 36 C 72 36, 72 364, 135 364 L 330 364"
+            fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" />
+      <path d="M 330 58 L 135 58 C 45 58, 45 342, 135 342 L 330 342"
+            fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-dasharray="6 6" />
+      <path d="M 330 80 L 135 80 C 18 80, 18 320, 135 320 L 330 320"
+            fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" />
+    </svg>
+
+    <div class="track-marker start-marker">
+      <span class="marker-tag">START</span>
+      <span class="marker-sub">準備開始</span>
+    </div>
+
+    <div class="track-marker goal-marker">
+      <span class="marker-tag goal-tag">🏁 GOAL</span>
+      <span class="marker-sub">2/20 当日！</span>
+    </div>
+
+    <div id="c-hurdles-layer" class="c-hurdles-layer"></div>
+  </div>
+
+  <div id="hurdle-detail-card" class="hurdle-detail-card">
+    <div class="detail-header">
+      <span id="detail-timing" class="detail-timing"></span>
+      <span id="detail-status" class="detail-status"></span>
+    </div>
+    <h3 id="detail-title" class="detail-title"></h3>
+    <ul id="detail-todos" class="detail-todos"></ul>
+  </div>
+
+  <!-- ★確認用プレビュー切替（本番公開時は消してOK） -->
+  <div class="debug-bar">
+    <span>見た目テスト：</span>
+    <button type="button" onclick="initCRoadmap(new Date())">今日</button>
+    <button type="button" onclick="initCRoadmap(new Date('2027-01-15'))">1ヶ月前</button>
+    <button type="button" onclick="initCRoadmap(new Date('2027-02-18'))">2日前</button>
+  </div>
+</section>
+
     </h1>
 <div class="live-toolbar">
 
