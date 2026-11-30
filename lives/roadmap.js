@@ -100,8 +100,7 @@ function showHurdleDetail(index) {
 
 function initCRoadmap(referenceDate) {
   const group = document.getElementById('svg-hurdles-group');
-  if (!group) return;
-  group.innerHTML = '';
+や  group.innerHTML = '';
 
   const diffMs = GOAL_DATE.getTime() - referenceDate.getTime();
   currentDaysLeft = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
