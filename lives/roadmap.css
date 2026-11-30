@@ -10,14 +10,11 @@
 }
 
 .roadmap-title {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
-  color: #2b2f3a;
-  border-left: 5px solid #6b7cff;
-  padding-left: 10px;
-  margin: 0 0 8px;
-  line-height: 1.4;
-  letter-spacing: 0.04em;
+  letter-spacing: 2px;
+  color: #6b7cff;
+  margin: 0 0 14px;
 }
 
 .roadmap-desc {
