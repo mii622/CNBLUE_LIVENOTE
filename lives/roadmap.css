@@ -1,46 +1,40 @@
 .kspo-roadmap-section {
   width: 100%;
-  margin: 28px 0 36px;
+  margin: 24px 0 28px;
   box-sizing: border-box;
+  font-family: 'Noto Sans JP', sans-serif;
 }
 
-/* ===== タイトル周り（#CNBLUEとKSPOに行こう GUIDE と統一） ===== */
+/* タイトルは元の .card h2 / .ks-guide-title と揃えたテイスト */
 .roadmap-head {
-  margin-bottom: 14px;
-}
-
-.roadmap-kicker {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #5b8cb5;
-  letter-spacing: 0.04em;
-  margin-bottom: 2px;
+  margin-bottom: 12px;
 }
 
 .roadmap-title {
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: #2c4a63;
-  letter-spacing: 0.03em;
+  font-size: 16px;
+  font-weight: 700;
+  color: #2b2f3a;
+  border-left: 5px solid #6b7cff;
+  padding-left: 10px;
   margin: 0 0 8px;
-  line-height: 1.3;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
 }
 
 .roadmap-desc {
   text-align: left;
-  font-size: 0.82rem;
-  color: #8492a0;
-  line-height: 1.6;
+  font-size: 13px;
+  color: #8b93a3;
+  line-height: 1.7;
   margin: 0;
 }
 
-/* ===== 枠なしのC字トラックステージ ===== */
+/* 枠なしの押しつぶしたC字トラック */
 .c-track-stage {
   position: relative;
   width: 100%;
   aspect-ratio: 360 / 300;
-  margin: 8px 0 14px;
+  margin: 10px 0 14px;
 }
 
 .c-track-svg {
@@ -53,10 +47,10 @@
 .track-label {
   position: absolute;
   right: 2.5%;
-  font-size: 0.65rem;
-  font-weight: 800;
+  font-size: 11px;
+  font-weight: 700;
   letter-spacing: 0.08em;
-  color: #4f7fa3;
+  color: #5b78c7;
   pointer-events: none;
 }
 .start-label {
@@ -64,10 +58,10 @@
 }
 .goal-label {
   bottom: 0%;
-  color: #c87a45;
+  color: #6b7cff;
 }
 
-/* ===== ハードル配置レイヤー ===== */
+/* ハードル配置レイヤー */
 .c-hurdles-layer {
   position: absolute;
   inset: 0;
@@ -87,50 +81,50 @@
   align-items: center;
   transition: transform 0.16s ease;
   -webkit-tap-highlight-color: transparent;
+  font-family: 'Noto Sans JP', sans-serif;
 }
 
 .hurdle-gate:active {
   transform: translate(-50%, -46%) scale(0.97);
 }
 
-/* ハードル上部の横バー（白×くすみコーラル） */
+/* ハードル横バー（白×サイト馴染みのラベンダーブルー〜ソフトコーラル） */
 .hurdle-crossbar {
   position: relative;
   min-width: 78px;
   padding: 4px 10px;
   background: #ffffff;
-  border: 2px solid #e0826d;
-  border-radius: 5px;
-  box-shadow: 0 3px 8px rgba(44, 74, 99, 0.16);
+  border: 2px solid #7d96ff;
+  border-radius: 6px;
+  box-shadow: 0 6px 14px rgba(107, 124, 255, 0.16);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
   z-index: 2;
 }
 
-/* バー両端の縞模様アクセント */
+/* バー両端のアクセント */
 .hurdle-crossbar::before,
 .hurdle-crossbar::after {
   content: "";
-  width: 5px;
+  width: 4px;
   height: 12px;
-  background: #e0826d;
+  background: #8ea5ff;
   border-radius: 1px;
   flex-shrink: 0;
 }
 
 .hurdle-text {
-  font-size: 0.7rem;
-  font-weight: 800;
-  color: #2c4a63;
+  font-size: 11px;
+  font-weight: 700;
+  color: #3f4655;
   white-space: nowrap;
-  letter-spacing: 0.01em;
 }
 
 /* ハードル下の2本の脚（支柱＋土台） */
 .hurdle-legs {
-  width: 64px;
+  width: 62px;
   height: 10px;
   display: flex;
   justify-content: space-between;
@@ -141,9 +135,9 @@
 .hurdle-leg {
   width: 3px;
   height: 10px;
-  background: #dce6ef;
-  border-left: 1px solid #9cb3c9;
-  border-right: 1px solid #9cb3c9;
+  background: #eef4ff;
+  border-left: 1px solid #9bb7ff;
+  border-right: 1px solid #9bb7ff;
   position: relative;
 }
 
@@ -154,47 +148,46 @@
   left: -3px;
   width: 9px;
   height: 2.5px;
-  background: #7f9bb5;
+  background: #7d96ff;
   border-radius: 1px;
 }
 
-/* 選択中ハードルの強調 */
+/* 選択中ハードル */
 .hurdle-gate.is-active .hurdle-crossbar {
-  border-color: #d96b52;
-  background: #fffaf8;
-  box-shadow: 0 0 0 3px rgba(224, 130, 109, 0.28), 0 4px 10px rgba(44, 74, 99, 0.2);
+  border-color: #6b7cff;
+  background: #f5f7ff;
+  box-shadow: 0 0 0 3px rgba(107, 124, 255, 0.22), 0 8px 16px rgba(107, 124, 255, 0.2);
 }
 
-/* クリア済みハードル（落ち着いたセージグリーン＋少し倒れた雰囲気） */
+/* クリア済みハードル（やわらかいミントブルーグレー） */
 .hurdle-gate.is-cleared .hurdle-crossbar {
-  background: #f3f9f5;
-  border-color: #7ab393;
-  box-shadow: 0 2px 5px rgba(44, 74, 99, 0.1);
+  background: #f2f8ff;
+  border-color: #6cb4ee;
+  box-shadow: 0 4px 10px rgba(20, 146, 255, 0.1);
 }
 .hurdle-gate.is-cleared .hurdle-crossbar::before,
 .hurdle-gate.is-cleared .hurdle-crossbar::after {
-  background: #7ab393;
+  background: #6cb4ee;
 }
 .hurdle-gate.is-cleared .hurdle-text {
-  color: #4b7d62;
+  color: #3a6ea5;
 }
 .hurdle-gate.is-cleared .hurdle-legs {
   height: 6px;
-  opacity: 0.75;
+  opacity: 0.7;
 }
 .hurdle-gate.is-cleared .hurdle-leg {
   height: 6px;
 }
 
-/* ===== 詳細カード（下のガイドカードと同じクリーンな白カード調） ===== */
+/* 詳細カード（元の .card と完全一致） */
 .hurdle-detail-card {
-  width: 100%;
-  box-sizing: border-box;
   background: #ffffff;
-  border: 1px solid #dce7f0;
   border-radius: 16px;
-  padding: 16px 18px;
-  box-shadow: 0 4px 14px rgba(44, 74, 99, 0.06);
+  padding: 20px 22px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f3f4f6;
+  box-sizing: border-box;
 }
 
 .detail-meta {
@@ -206,40 +199,40 @@
 }
 
 .detail-timing {
-  font-size: 0.76rem;
+  font-size: 12px;
   font-weight: 700;
-  color: #5b8cb5;
+  color: #6b7cff;
 }
 
 .detail-status {
-  font-size: 0.7rem;
+  font-size: 11px;
   font-weight: 700;
-  padding: 2px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
-  background: #fdf1ee;
-  color: #c96650;
+  background: #eef4ff;
+  color: #6b7cff;
 }
 .detail-status.is-cleared {
-  background: #eaf5ef;
-  color: #467d5e;
+  background: #e6f3ff;
+  color: #1492ff;
 }
 
 .detail-title {
-  font-size: 0.98rem;
-  font-weight: 800;
-  color: #2c4a63;
-  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #3f4655;
+  margin: 0 0 10px;
 }
 
 .detail-todos {
   margin: 0;
-  padding-left: 1.2em;
-  font-size: 0.84rem;
-  color: #4a5b6c;
-  line-height: 1.65;
+  padding-left: 20px;
+  font-size: 14px;
+  color: #666;
+  line-height: 1.75;
 }
 .detail-todos li {
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 .detail-todos li:last-child {
   margin-bottom: 0;
@@ -249,15 +242,16 @@
 .debug-bar {
   margin-top: 10px;
   text-align: center;
-  font-size: 0.72rem;
-  color: #8492a0;
+  font-size: 11px;
+  color: #888;
 }
 .debug-bar button {
-  font-size: 0.7rem;
+  font-size: 11px;
   padding: 3px 8px;
   margin: 0 2px;
-  border: 1px solid #dce7f0;
-  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
   background: #fff;
-  color: #4a5b6c;
+  color: #666;
+  cursor: pointer;
 }
