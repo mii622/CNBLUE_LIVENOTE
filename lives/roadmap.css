@@ -108,13 +108,12 @@
 
 /* 詳細カード（元の .card と完全一致） */
 .hurdle-detail-card {
-  width: 100%;
-  background: #ffffff;
+   background: #fff;
   border-radius: 16px;
-  padding: 20px 22px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+  margin-bottom: 10px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.05);
   border: 1px solid #f3f4f6;
-  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .detail-meta {
