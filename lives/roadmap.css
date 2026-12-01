@@ -109,13 +109,17 @@
 }
 
 /* 詳細カード（元の .card と完全一致） */
+/* 詳細カード（下のガイドカードと同じ左寄せ・余白） */
 .hurdle-detail-card {
-   background: #fff;
+  width: 100%;
+  background: #fff;
   border-radius: 16px;
+  padding: 18px 20px;
   margin-bottom: 10px;
   box-shadow: 0 6px 16px rgba(0,0,0,0.05);
   border: 1px solid #f3f4f6;
-  overflow: hidden;
+  text-align: left;
+  box-sizing: border-box;
 }
 
 .detail-meta {
@@ -123,7 +127,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .detail-timing {
@@ -146,21 +150,24 @@
 }
 
 .detail-title {
+  text-align: left;
   font-size: 15px;
   font-weight: 700;
   color: #3f4655;
-  margin: 0 0 10px;
+  margin: 0 0 8px 0;
 }
 
 .detail-todos {
+  text-align: left;
   margin: 0;
-  padding-left: 20px;
-  font-size: 14px;
+  padding-left: 18px;
+  font-size: 13px;
   color: #666;
   line-height: 1.75;
 }
 .detail-todos li {
-  margin-bottom: 5px;
+  text-align: left;
+  margin-bottom: 4px;
 }
 .detail-todos li:last-child {
   margin-bottom: 0;
