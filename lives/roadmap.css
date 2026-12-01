@@ -6,10 +6,12 @@
 }
 
 .roadmap-head {
+  text-align: left;
   margin-bottom: 12px;
 }
 
 .roadmap-title {
+  text-align: left;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
