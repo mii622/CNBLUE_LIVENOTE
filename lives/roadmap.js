@@ -20,9 +20,9 @@ const C_HURDLES_DATA = [
     shortLabel: '1ヶ月前',
     timingLabel: '1ヶ月前目安（1月下旬〜）',
     title: '必須アプリ・支払い・通信の準備',
-    x: 162,
-    y: 104,
-    angle: -42,
+    x: 195,
+    y: 78,
+    angle: -22,
     todos: [
       'NAVERマップ・Papago・WOWPASSを入れておく',
       'Wiseやクレカ（海外利用制限の解除確認も！）の準備',
@@ -35,7 +35,7 @@ const C_HURDLES_DATA = [
     timingLabel: '2週間前目安（2月上旬〜）',
     title: '防寒グッズ・持ち物チェック',
     x: 162,
-    y: 216,
+    y: 206,
     angle: 42,
     todos: [
       'ロングダウン・手袋・ネックウォーマーなど極寒対策',
