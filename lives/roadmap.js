@@ -1,12 +1,6 @@
 const GOAL_DATE = new Date('2027-02-20T00:00:00+09:00');
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-// viewBox="0 0 800 320" のトラック線上に配置する座標（x, y）と向き（angle：ハードルの横バーの傾き度）
-// 上ストレート：y=62, angle=0
-// 左カーブ（中心 240, 160, 半径 98）：
-//   上部カーブ付近 (165, 98, angle=-38)
-//   下部カーブ付近 (165, 222, angle=38)
-// 下ストレート：y=258, angle=0
 const C_HURDLES_DATA = [
   {
     daysBefore: 60,
@@ -17,7 +11,7 @@ const C_HURDLES_DATA = [
     y: 62,
     angle: 0,
     todos: [
-      '迷ったらまずキャンセル無料のホテルを仮押さえ！',
+      'まずはキャンセル無料のホテルを仮押さえ！',
       '航空券の比較・予約（パスポート有効期限も確認）'
     ]
   },
@@ -44,7 +38,7 @@ const C_HURDLES_DATA = [
     y: 216,
     angle: 42,
     todos: [
-      'ロングダウン・手袋・ネックウォーマーなど防寒対策',
+      'ロングダウン・手袋・ネックウォーマーなど極寒対策',
       'モバイルバッテリー・変換プラグ・ゴミ袋などの準備',
       '掛け声の予習もスタート！'
     ]
@@ -67,10 +61,11 @@ const C_HURDLES_DATA = [
 
 let currentDaysLeft = 0;
 let activeIndex = 0;
+let isRendering = false;
 
 function createSvgEl(tag, attrs = {}) {
   const el = document.createElementNS(SVG_NS, tag);
-  Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+  Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
   return el;
 }
 
@@ -79,12 +74,11 @@ function showHurdleDetail(index) {
   const item = C_HURDLES_DATA[index];
   const isCleared = currentDaysLeft < item.daysBefore;
 
-  document.querySelectorAll('.svg-hurdle-btn').forEach((el, i) => {
-    el.classList.toggle('is-active', i === index);
-  });
-
-  // 選択リングの再描画
-  initCRoadmap._rerenderSelection?.();
+  if (!isRendering) {
+    isRendering = true;
+    initCRoadmap._rerenderSelection?.();
+    isRendering = false;
+  }
 
   document.getElementById('detail-timing').textContent = item.timingLabel;
   const statusEl = document.getElementById('detail-status');
@@ -98,23 +92,59 @@ function showHurdleDetail(index) {
     item.todos.map(t => `<li>${t}</li>`).join('');
 }
 
+function drawHurdleBar(gate, isCleared) {
+  const accentColor = isCleared ? '#6cb4ee' : '#e88d7a';
+  const barGroup = createSvgEl('g', {
+    transform: isCleared ? 'translate(0, 2) rotate(-14)' : 'translate(0, 0)'
+  });
+
+  // バー本体（白）
+  barGroup.appendChild(createSvgEl('rect', {
+    x: -22,
+    y: -9,
+    width: 44,
+    height: 8,
+    rx: 2,
+    fill: '#ffffff',
+    stroke: '#3f4655',
+    'stroke-width': 1.4
+  }));
+
+  // 縞模様アクセント（パターンの代わりに直接描画）
+  [-16, -4, 8].forEach((sx) => {
+    barGroup.appendChild(createSvgEl('rect', {
+      x: sx,
+      y: -8,
+      width: 6,
+      height: 6,
+      fill: accentColor
+    }));
+  });
+
+  gate.appendChild(barGroup);
+}
+
 function initCRoadmap(referenceDate) {
   const group = document.getElementById('svg-hurdles-group');
-や  group.innerHTML = '';
+  if (!group) return;
 
   const diffMs = GOAL_DATE.getTime() - referenceDate.getTime();
   currentDaysLeft = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
 
   let defaultActive = 0;
+  C_HURDLES_DATA.forEach((item, index) => {
+    const isCleared = currentDaysLeft < item.daysBefore;
+    if (isCleared && index + 1 < C_HURDLES_DATA.length) {
+      defaultActive = index + 1;
+    }
+  });
+  activeIndex = defaultActive;
 
   const drawAll = () => {
     group.innerHTML = '';
 
     C_HURDLES_DATA.forEach((item, index) => {
       const isCleared = currentDaysLeft < item.daysBefore;
-      if (isCleared && index + 1 < C_HURDLES_DATA.length && referenceDate) {
-        defaultActive = index + 1;
-      }
 
       const g = createSvgEl('g', {
         class: `svg-hurdle-btn${isCleared ? ' is-cleared' : ''}${activeIndex === index ? ' is-active' : ''}`,
@@ -123,7 +153,6 @@ function initCRoadmap(referenceDate) {
         'aria-label': `${item.shortLabel}：${item.title}`
       });
 
-      // トラック線上にハードル本体（横バー＋左右の脚）を描画
       const gate = createSvgEl('g', {
         transform: `translate(${item.x}, ${item.y}) rotate(${item.angle})`
       });
@@ -147,22 +176,11 @@ function initCRoadmap(referenceDate) {
       gate.appendChild(createSvgEl('line', { x1: 16, y1: -4, x2: 16, y2: 10, class: 'svg-hurdle-leg' }));
       gate.appendChild(createSvgEl('line', { x1: 10, y1: 10, x2: 22, y2: 10, class: 'svg-hurdle-foot' }));
 
-      // 上部ストライプバー（クリア時は少し傾ける演出）
-      const barTransform = isCleared ? 'translate(0, 2) rotate(-14)' : 'translate(0, 0)';
-      gate.appendChild(createSvgEl('rect', {
-        x: -22,
-        y: -9,
-        width: 44,
-        height: 8,
-        rx: 2,
-        transform: barTransform,
-        fill: isCleared ? 'url(#hurdleStripeCleared)' : 'url(#hurdleStripeActive)',
-        class: 'svg-hurdle-bar'
-      }));
-
+      // バー描画
+      drawHurdleBar(gate, isCleared);
       g.appendChild(gate);
 
-      // ハードルのすぐ下に時期ラベル（水平で読みやすく配置）
+      // ハードルのすぐ下に時期ラベル
       const pillY = item.y + 22;
       const pill = createSvgEl('g', { transform: `translate(${item.x}, ${pillY})` });
       pill.appendChild(createSvgEl('rect', {
@@ -184,7 +202,6 @@ function initCRoadmap(referenceDate) {
       g.appendChild(pill);
 
       g.addEventListener('click', () => {
-        activeIndex = index;
         showHurdleDetail(index);
       });
 
@@ -192,9 +209,10 @@ function initCRoadmap(referenceDate) {
     });
   };
 
-  activeIndex = defaultActive;
   initCRoadmap._rerenderSelection = drawAll;
+  isRendering = true;
   drawAll();
+  isRendering = false;
   showHurdleDetail(activeIndex);
 }
 
