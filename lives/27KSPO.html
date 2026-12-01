@@ -668,13 +668,11 @@ color:#7b5cc7;
        記念すべき初ドームをみんなで盛り上げるために、
        日本からKSPO DOMEへ行くための準備を、今から一つずつ紹介します。<br>  
 </p>
-<!-- CSSとJSの読み込み（未追加なら<head>などに記載） -->
+<!-- CSSとJSの読み込み（基本は<head>内などに置くのがおすすめ） -->
 <link rel="stylesheet" href="roadmap.css">
 <script src="roadmap.js" defer></script>
 
 <!-- ===== ROADMAP TO KSPO DOME ===== -->
-<section class="kspo-roadmap-section">
-    
 <section class="kspo-roadmap-section">
   <div class="roadmap-head">
     <h2 class="roadmap-title">ROADMAP TO KSPO DOME</h2>
@@ -686,20 +684,6 @@ color:#7b5cc7;
   <!-- C字トラック＋ハードル一体ステージ -->
   <div class="c-track-stage">
     <svg id="c-track-svg" class="c-track-svg" viewBox="0 0 800 320" width="100%" height="auto" aria-label="陸上トラックのロードマップ">
-      <defs>
-        <!-- 未クリアのハードルバー模様（白×ソフトコーラル） -->
-        <pattern id="hurdleStripeActive" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="7" height="14" fill="#ffffff" />
-          <rect x="7" width="7" height="14" fill="#e88d7a" />
-        </pattern>
-
-        <!-- クリア済みのハードルバー模様（白×アイスブルー） -->
-        <pattern id="hurdleStripeCleared" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="7" height="14" fill="#ffffff" />
-          <rect x="7" width="7" height="14" fill="#6cb4ee" />
-        </pattern>
-      </defs>
-
       <!-- トラック本体（押しつぶしたC字：右上START → 左カーブ → 右下GOAL） -->
       <path d="M 740 62 L 240 62 A 98 98 0 0 0 240 258 L 740 258"
             fill="none" stroke="#8fb3e8" stroke-width="84" stroke-linecap="butt" />
@@ -752,7 +736,6 @@ color:#7b5cc7;
     <button type="button" onclick="initCRoadmap(new Date('2027-02-18'))">2日前</button>
   </div>
 </section>
-
 
     </h1>
 <div class="live-toolbar">
