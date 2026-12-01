@@ -5,7 +5,7 @@ const C_HURDLES_DATA = [
   {
     daysBefore: 60,
     shortLabel: '2ヶ月前',
-    timingLabel: '約2ヶ月前目安（12月中旬〜）',
+    timingLabel: '約2ヶ月前目安（12月〜）',
     title: 'ホテル・飛行機の確保',
     x: 540,
     y: 62,
@@ -24,9 +24,9 @@ const C_HURDLES_DATA = [
     y: 78,
     angle: 60, // 左上カーブのレーンを横切る向き
     todos: [
-      'NAVERマップ・Papago・WOWPASSを入れておく',
+      'NAVERマップ・Papago・WOWPASSをダウンロード',
       'Wiseやクレカ（海外利用制限の解除確認も！）の準備',
-      'eSIMやWi-Fiの予約、ペンライトの電池確認'
+      'eSIMやWi-Fiの予約'
     ]
   },
   {
@@ -38,9 +38,8 @@ const C_HURDLES_DATA = [
     y: 206,
     angle: -30, // 左下カーブのレーンを横切る向き
     todos: [
-      'ロングダウン・手袋・ネックウォーマーなど極寒対策',
-      'モバイルバッテリー・変換プラグ・ゴミ袋などの準備',
-      '掛け声の予習もスタート！'
+      '防寒対策・パッキングの準備',
+      '空港⇔ホテル/家の移動手段を確認'
     ]
   },
   {
@@ -52,9 +51,10 @@ const C_HURDLES_DATA = [
     y: 258,
     angle: 90, // 下の横レーンを垂直に横切る向き
     todos: [
-      '韓国の電子入国申告（e-Arrival card）の申請（3日前からOK）',
+      '韓国の電子入国申告（e-Arrival card）の申請（入国当日含め3日前からOK）',
       'たびレジ・Visit Japan Webの登録',
-      'デジタルチケットの表示確認＆パスポートをカバンへ！'
+      'チケット予約画面を再確認',
+      '当日のスケジュールをチェック！'
     ]
   }
 ];
@@ -95,14 +95,14 @@ function showHurdleDetail(index) {
 function drawHurdleBar(gate, isCleared) {
   const accentColor = isCleared ? '#6cb4ee' : '#e88d7a';
   const barGroup = createSvgEl('g', {
-    transform: isCleared ? 'translate(0, 2) rotate(-14)' : 'translate(0, 0)'
+    transform: isCleared ? 'translate(0, 2) rotate(-12)' : 'translate(0, 0)'
   });
 
-  // バー本体（白）
+  // バー本体（長さを 44 → 72 に拡大！）
   barGroup.appendChild(createSvgEl('rect', {
-    x: -22,
+    x: -36,
     y: -9,
-    width: 44,
+    width: 72,
     height: 8,
     rx: 2,
     fill: '#ffffff',
@@ -110,8 +110,8 @@ function drawHurdleBar(gate, isCleared) {
     'stroke-width': 1.4
   }));
 
-  // 縞模様アクセント（パターンの代わりに直接描画）
-  [-16, -4, 8].forEach((sx) => {
+  // 縞模様アクセント（長さに合わせて5本に増量）
+  [-28, -16, -4, 8, 20].forEach((sx) => {
     barGroup.appendChild(createSvgEl('rect', {
       x: sx,
       y: -8,
@@ -157,24 +157,24 @@ function initCRoadmap(referenceDate) {
         transform: `translate(${item.x}, ${item.y}) rotate(${item.angle})`
       });
 
-      if (activeIndex === index) {
+            if (activeIndex === index) {
         gate.appendChild(createSvgEl('rect', {
-          x: -26,
+          x: -40,
           y: -14,
-          width: 52,
+          width: 80,
           height: 28,
           rx: 8,
           class: 'svg-hurdle-active-ring'
         }));
       }
 
-      // 左脚＆ベース
-      gate.appendChild(createSvgEl('line', { x1: -16, y1: -4, x2: -16, y2: 10, class: 'svg-hurdle-leg' }));
-      gate.appendChild(createSvgEl('line', { x1: -22, y1: 10, x2: -10, y2: 10, class: 'svg-hurdle-foot' }));
+      // 左脚＆ベース（外側に移動）
+      gate.appendChild(createSvgEl('line', { x1: -28, y1: -4, x2: -28, y2: 10, class: 'svg-hurdle-leg' }));
+      gate.appendChild(createSvgEl('line', { x1: -34, y1: 10, x2: -22, y2: 10, class: 'svg-hurdle-foot' }));
 
-      // 右脚＆ベース
-      gate.appendChild(createSvgEl('line', { x1: 16, y1: -4, x2: 16, y2: 10, class: 'svg-hurdle-leg' }));
-      gate.appendChild(createSvgEl('line', { x1: 10, y1: 10, x2: 22, y2: 10, class: 'svg-hurdle-foot' }));
+      // 右脚＆ベース（外側に移動）
+      gate.appendChild(createSvgEl('line', { x1: 28, y1: -4, x2: 28, y2: 10, class: 'svg-hurdle-leg' }));
+      gate.appendChild(createSvgEl('line', { x1: 22, y1: 10, x2: 34, y2: 10, class: 'svg-hurdle-foot' }));
 
       // バー描画
       drawHurdleBar(gate, isCleared);
