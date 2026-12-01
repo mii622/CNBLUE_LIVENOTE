@@ -3,7 +3,7 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 
 const C_HURDLES_DATA = [
   {
-    daysBefore: 60,
+    daysBefore: 75,
     shortLabel: '2ヶ月前',
     timingLabel: '約2ヶ月前目安（12月〜）',
     title: 'ホテル・飛行機の確保',
