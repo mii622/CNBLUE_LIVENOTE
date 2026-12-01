@@ -9,7 +9,7 @@ const C_HURDLES_DATA = [
     title: 'ホテル・飛行機の確保',
     x: 540,
     y: 62,
-    angle: 0,
+    angle: 90, // 上の横レーンを垂直に横切る向き
     todos: [
       'まずはキャンセル無料のホテルを仮押さえ！',
       '航空券の比較・予約（パスポート有効期限も確認）'
@@ -22,7 +22,7 @@ const C_HURDLES_DATA = [
     title: '必須アプリ・支払い・通信の準備',
     x: 195,
     y: 78,
-    angle: -22,
+    angle: 60, // 左上カーブのレーンを横切る向き
     todos: [
       'NAVERマップ・Papago・WOWPASSを入れておく',
       'Wiseやクレカ（海外利用制限の解除確認も！）の準備',
@@ -36,7 +36,7 @@ const C_HURDLES_DATA = [
     title: '防寒グッズ・持ち物チェック',
     x: 162,
     y: 206,
-    angle: 42,
+    angle: -30, // 左下カーブのレーンを横切る向き
     todos: [
       'ロングダウン・手袋・ネックウォーマーなど極寒対策',
       'モバイルバッテリー・変換プラグ・ゴミ袋などの準備',
@@ -50,7 +50,7 @@ const C_HURDLES_DATA = [
     title: '入国手続き・最終確認',
     x: 540,
     y: 258,
-    angle: 0,
+    angle: 90, // 下の横レーンを垂直に横切る向き
     todos: [
       '韓国の電子入国申告（e-Arrival card）の申請（3日前からOK）',
       'たびレジ・Visit Japan Webの登録',
