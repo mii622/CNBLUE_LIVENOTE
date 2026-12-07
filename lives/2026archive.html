@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 LIVE ARCHIVE | CNBLUE</title>
+  <!-- Google Fonts: Space Grotesk (細め) & Noto Sans JP & IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Bベース配色 + 深みのある青 */
+      --bg-color: #F2F2F0;
+      --ink-color: #111111;
+      --sub-ink: #6E6E73;
+      --line-color: #111111;
+      --muted-line: #D4D4D0;
+      --accent-blue: #0A369D; /* 深みのあるロイヤル・コバルトブルー */
+      --accent-blue-hover: #072670;
+
+      /* フォント設定（Aベース・細め） */
+      --font-en: 'Space Grotesk', sans-serif;
+      --font-jp: 'Noto Sans JP', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--ink-color);
+      font-family: var(--font-jp);
+      font-weight: 400;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      padding: 40px 20px 80px;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* ヘッダー部分（韓国音楽雑誌風） */
+    header {
+      border-top: 2px solid var(--line-color);
+      border-bottom: 1px solid var(--line-color);
+      padding: 20px 0 28px;
+      margin-bottom: 40px;
+    }
+
+    .issue-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--accent-blue);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: var(--font-en);
+      font-weight: 400; /* 細めで上品に */
+      font-size: clamp(32px, 8vw, 46px);
+      line-height: 1.08;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--sub-ink);
+      letter-spacing: 0.02em;
+    }
+
+    /* ツアーリスト全体 */
+    .archive-list {
+      border-top: 1px solid var(--line-color);
+    }
+
+    .tour-item {
+      border-bottom: 1px solid var(--line-color);
+      padding: 24px 0;
+    }
+
+    .tour-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-en);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--sub-ink);
+      margin-bottom: 6px;
+    }
+
+    .tour-index {
+      font-family: var(--font-mono);
+      color: var(--accent-blue);
+      font-weight: 500;
+    }
+
+    .tour-title {
+      font-family: var(--font-en), var(--font-jp);
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    /* ボタンエリア */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-en);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      padding: 10px 16px;
+      border: 1px solid var(--line-color);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: transparent;
+      color: var(--ink-color);
+    }
+
+    /* PLAY SETLIST ボタン（深みのある青でアクセント） */
+    .btn-play {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .btn-play:hover {
+      background-color: var(--accent-blue-hover);
+      border-color: var(--accent-blue-hover);
+    }
+
+    /* VIEW SETLIST アコーディオンボタン */
+    .btn-toggle {
+      flex: 1;
+      min-width: 150px;
+      justify-content: space-between;
+    }
+
+    .btn-toggle:hover {
+      background-color: rgba(17, 17, 17, 0.05);
+    }
+
+    .btn-toggle[aria-expanded="true"] {
+      background-color: var(--ink-color);
+      color: #FFFFFF;
+    }
+
+    .toggle-icon {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      transition: transform 0.25s ease;
+    }
+
+    .btn-toggle[aria-expanded="true"] .toggle-icon {
+      transform: rotate(45deg);
+    }
+
+    /* アコーディオン中身（セットリスト） */
+    .setlist-panel {
+      display: none;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--muted-line);
+    }
+
+    .setlist-panel.is-open {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .song-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .song-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    .song-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sub-ink);
+      min-width: 22px;
+    }
+
+    .encore-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 0 12px;
+      font-family: var(--font-en);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--accent-blue);
+    }
+
+    .encore-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--muted-line);
+    }
+
+    .venue-note {
+      font-size: 11px;
+      color: var(--sub-ink);
+      margin-left: 6px;
+    }
+
+    /* 最後の集計・ハイライトセクション */
+    .stats-section {
+      margin-top: 56px;
+      border-top: 2px solid var(--line-color);
+      border-bottom: 2px solid var(--line-color);
+      padding: 28px 0;
+    }
+
+    .stats-header {
+      margin-bottom: 22px;
+    }
+
+    .stats-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+
+    .stats-title {
+      font-family: var(--font-en);
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+
+    .stats-desc {
+      font-size: 12px;
+      color: var(--sub-ink);
+      margin-top: 4px;
+    }
+
+    .ranking-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ranking-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ranking-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .ranking-song {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 15px;
+    }
+
+    .rank-num {
+      font-family: var(--font-en);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--accent-blue);
+    }
+
+    .play-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sub-ink);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 4px;
+      background-color: var(--muted-line);
+      position: relative;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background-color: var(--accent-blue);
+    }
+
+    .badge-all {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      padding: 1px 6px;
+      border: 1px solid var(--accent-blue);
+      color: var(--accent-blue);
+      margin-left: 8px;
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--sub-ink);
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- ヘッダー -->
+    <header>
+      <div class="issue-tag">
+        <span>ARCHIVE // JAPAN TOURS</span>
+        <span>CNBLUE</span>
+      </div>
+      <h1>2026 LIVE ARCHIVE</h1>
+      <p class="subtitle">2026年に日本で開催されたCNBLUEライブのセットリストをまとめました</p>
+    </header>
+
+    <!-- ツアー一覧 -->
+    <main class="archive-list">
+
+      <!-- ツアー 01 -->
+      <article class="tour-item">
+        <div class="tour-meta">
+          <span class="tour-index">01</span>
+          <span>/</span>
+          <span>2026/04</span>
+        </div>
+        <h2 class="tour-title">CNBLUE JAPAN TOUR 2026 - SPRING TITLE</h2>
+        
+        <div class="action-row">
+          <!-- プレイリスト等のリンクボタン -->
+          <a href="#" class="btn btn-play" target="_blank" rel="noopener">PLAY SETLIST ▶</a>
+          <!-- アコーディオン開閉ボタン -->
+          <button type="button" class="btn btn-toggle" aria-expanded="false">
+            <span>VIEW SETLIST</span>
+            <span class="toggle-icon">+</span>
+          </button>
+        </div>
+
+        <div class="setlist-panel">
+          <ol class="song-list">
+            <li><span class="song-num">01</span><span>曲タイトルが入ります</span></li>
+            <li><span class="song-num">02</span><span>曲タイトルが入ります</span></li>
+            <li><span class="song-num">03</span><span>曲タイトルが入ります</span></li>
+            <li><span class="song-num">04</span><span>曲タイトルが入ります</span></li>
+          </ol>
+
+          <div class="encore-divider">ENCORE</div>
+          <ol class="song-list">
+            <li><span class="song-num">EN1</span><span>アンコール共通曲</span></li>
+            <li><span class="song-num">EN2</span><span>公演限定曲<span class="venue-note">(東京公演のみ)</span></span></li>
+            <li><span class="song-num">EN3</span><span>公演限定曲<span class="venue-note">(大阪公演のみ)</span></span></li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- ツアー 02 -->
+      <article class="tour-item">
+        <div class="tour-meta">
+          <span class="tour-index">02</span>
+          <span>/</span>
+          <span>2026/08</span>
+        </div>
+        <h2 class="tour-title">CNBLUE SUMMER LIVE 2026 - SUMMER TITLE</h2>
+        
+        <div class="action-row">
+          <a href="#" class="btn btn-play" target="_blank" rel="noopener">PLAY SETLIST ▶</a>
+          <button type="button" class="btn btn-toggle" aria-expanded="false">
+            <span>VIEW SETLIST</span>
+            <span class="toggle-icon">+</span>
+          </button>
+        </div>
+
+        <div class="setlist-panel">
+          <ol class="song-list">
+            <li><span class="song-num">01</span><span>曲タイトルが入ります</span></li>
+            <li><span class="song-num">02</span><span>曲タイトルが入ります</span></li>
+            <li><span class="song-num">03</span><span>曲タイトルが入ります</span></li>
+          </ol>
+
+          <div class="encore-divider">ENCORE</div>
+          <ol class="song-list">
+            <li><span class="song-num">EN1</span><span>アンコール曲</span></li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- ツアー 03 -->
+      <article class="tour-item">
+        <div class="tour-meta">
+          <span class="tour-index">03</span>
+          <span>/</span>
+          <span>2026/11</span>
+        </div>
+        <h2 class="tour-title">CNBLUE AUTUMN ARENA TOUR 2026</h2>
+        
+        <div class="action-row">
+          <a href="#" class="btn btn-play" target="_blank" rel="noopener">PLAY SETLIST ▶</a>
+          <button type="button" class="btn btn-toggle" aria-expanded="false">
+            <span>VIEW SETLIST</span>
+            <span class="toggle-icon">+</span>
+          </button>
+        </div>
+
+        <div class="setlist-panel">
+          <ol class="song-list">
+            <li><span class="song-num">01</span><span>曲タイトルが入ります</span></li>
+            <li><span class="song-num">02</span><span>曲タイトルが入ります</span></li>
+            <li><span class="song-num">03</span><span>曲タイトルが入ります</span></li>
+          </ol>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- 一番演奏された曲セクション -->
+    <section class="stats-section">
+      <div class="stats-header">
+        <div class="stats-label">2026 SETLIST DATA // HIGHLIGHTS</div>
+        <h2 class="stats-title">MOST PLAYED SONGS</h2>
+        <p class="stats-desc">2026年の日本ライブで最も多く演奏された楽曲</p>
+      </div>
+
+      <ul class="ranking-list">
+        <li class="ranking-item">
+          <div class="ranking-top">
+            <div class="ranking-song">
+              <span class="rank-num">01</span>
+              <span>曲タイトル A<span class="badge-all">ALL TOURS</span></span>
+            </div>
+            <span class="play-count">3 / 3 TOURS</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: 100%;"></div>
+          </div>
+        </li>
+
+        <li class="ranking-item">
+          <div class="ranking-top">
+            <div class="ranking-song">
+              <span class="rank-num">02</span>
+              <span>曲タイトル B</span>
+            </div>
+            <span class="play-count">2 / 3 TOURS</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: 66.6%;"></div>
+          </div>
+        </li>
+
+        <li class="ranking-item">
+          <div class="ranking-top">
+            <div class="ranking-song">
+              <span class="rank-num">03</span>
+              <span>曲タイトル C</span>
+            </div>
+            <span class="play-count">2 / 3 TOURS</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: 66.6%;"></div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      2026 LIVE ARCHIVE
+    </footer>
+  </div>
+
+  <script>
+    // アコーディオン開閉処理
+    document.querySelectorAll('.btn-toggle').forEach(button => {
+      button.addEventListener('click', () => {
+        const isExpanded = button.getAttribute('aria-expanded') === 'true';
+        const panel = button.closest('.tour-item').querySelector('.setlist-panel');
+        
+        button.setAttribute('aria-expanded', !isExpanded);
+        panel.classList.toggle('is-open', !isExpanded);
+      });
+    });
+  </script>
+
+</body>
+</html>
