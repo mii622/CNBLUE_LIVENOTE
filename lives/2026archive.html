@@ -31,6 +31,7 @@
       padding: 0;
     }
 
+    html,
     body {
       background-color: var(--bg-color);
       color: var(--ink-color);
@@ -38,8 +39,12 @@
       font-weight: 400;
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    body {
       padding: 28px 20px 80px;
-      overflow-x: hidden; /* はみ出した図形で横スクロールが出ないようにする */
     }
 
     .container {
@@ -55,6 +60,7 @@
       border-top: 1.5px solid var(--line-color);
       padding: 18px 0 28px;
       margin-bottom: 48px;
+      overflow: hidden; /* はみ出した円が横幅を広げないように切り抜く */
     }
 
     .header-top {
@@ -73,7 +79,7 @@
     .header-top .artist {
       color: var(--accent-blue);
       font-weight: 500;
-      background-color: var(--bg-color); /* 丸と重なっても読めるように小さく背景を敷く */
+      background-color: var(--bg-color);
       padding: 2px 6px;
     }
 
@@ -142,14 +148,13 @@
       grid-template-columns: 60px 1fr;
       gap: 16px;
       padding: 32px 0;
-      border-top: 1px solid var(--muted-line); /* 薄いグレーの細い線だけで軽やかに区切る */
+      border-top: 1px solid var(--muted-line);
     }
 
     .tour-item:last-child {
       border-bottom: 1px solid var(--muted-line);
     }
 
-    /* 左カラム：縦線なしの巨大ナンバリング */
     .tour-num-col {
       padding-top: 2px;
     }
@@ -163,7 +168,6 @@
       color: var(--accent-blue);
     }
 
-    /* 右カラム：コンテンツ */
     .tour-content-col {
       min-width: 0;
     }
@@ -533,6 +537,7 @@
           </div>
         </div>
       </article>
+
       <!-- ツアー 04 -->
       <article class="tour-item">
         <div class="tour-num-col">
@@ -560,10 +565,10 @@
         </div>
       </article>
       
- <!-- ツアー 05 -->
+      <!-- ツアー 05 -->
       <article class="tour-item">
         <div class="tour-num-col">
-          <span class="tour-index"> 05</span>
+          <span class="tour-index">05</span>
         </div>
         <div class="tour-content-col">
           <div class="tour-date">2026/11</div>
@@ -587,7 +592,7 @@
         </div>
       </article>
 
-       <!-- ツアー 06 -->
+      <!-- ツアー 06 -->
       <article class="tour-item">
         <div class="tour-num-col">
           <span class="tour-index">06</span>
@@ -613,6 +618,7 @@
           </div>
         </div>
       </article>
+
     </main>
 
     <!-- 一番演奏された曲セクション -->
