@@ -31,7 +31,7 @@
       padding: 0;
     }
 
-    html,
+        html,
     body {
       background-color: var(--bg-color);
       color: var(--ink-color);
@@ -39,11 +39,15 @@
       font-weight: 400;
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-      max-width: 100%;
+      margin: 0;
+      padding: 0;
     }
 
-    body {
+    /* 画面の横幅ぴったりでクリップする外枠（これで縮小も横スクロールも防ぐ） */
+    .page-wrapper {
+      position: relative;
+      width: 100%;
+      overflow-x: hidden;
       padding: 28px 20px 80px;
     }
 
@@ -53,43 +57,22 @@
     }
 
     /* =========================================
-       1. 表紙風ヘッダー（巨大タイポ＋大胆にはみ出す青い丸）
+       1. 表紙風ヘッダー
     ========================================= */
     header {
-      position: relative;
       border-top: 1.5px solid var(--line-color);
       padding: 18px 0 28px;
       margin-bottom: 48px;
-      overflow: hidden; /* はみ出した円が横幅を広げないように切り抜く */
+      /* ここにあった position: relative と overflow: hidden を削除！ */
     }
 
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      color: var(--sub-ink);
-      margin-bottom: 28px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .header-top .artist {
-      color: var(--accent-blue);
-      font-weight: 500;
-      background-color: var(--bg-color);
-      padding: 2px 6px;
-    }
-
-    /* 大胆にはみ出す青い正円＋極細リング */
+    /* 画面の右端から大胆にはみ出す青い正円＋極細リング */
     .graphic-circle {
       position: absolute;
-      top: -26px;
-      right: -36px;
-      width: 136px;
-      height: 136px;
+      top: 12px;     /* 上の余白に合わせて調整 */
+      right: -32px;  /* 画面の右端からちょうどよく見切れる位置 */
+      width: 132px;
+      height: 132px;
       border-radius: 50%;
       background-color: var(--accent-blue);
       z-index: 1;
@@ -99,11 +82,12 @@
     .graphic-circle::after {
       content: "";
       position: absolute;
-      inset: -18px;
+      inset: -16px;
       border-radius: 50%;
       border: 1px solid var(--line-color);
       opacity: 0.28;
     }
+
 
     h1 {
       position: relative;
@@ -423,17 +407,15 @@
   </style>
 </head>
 <body>
-
+ <div class="page-wrapper">
+    <!-- 丸をここに移動（画面右端基準になる） -->
+    <div class="graphic-circle" aria-hidden="true"></div>
   <div class="container">
     <!-- ヘッダー -->
     <header>
       <div class="header-top">
         <span>ISSUE 2026 // JAPAN TOURS</span>
       </div>
-
-      <!-- 大胆にはみ出す青い丸 -->
-      <div class="graphic-circle" aria-hidden="true"></div>
-
       <h1>
         <span class="year">2026</span>
         <span class="title-main">LIVE ARCHIVE</span>
@@ -676,6 +658,8 @@
       <span>2026 LIVE ARCHIVE</span>
     </footer>
   </div>
+   </div><!-- /.container -->
+    </div><!-- /.page-wrapper -->
 
   <script>
     document.querySelectorAll('.btn-toggle').forEach(button => {
