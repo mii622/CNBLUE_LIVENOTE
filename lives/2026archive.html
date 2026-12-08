@@ -93,28 +93,7 @@
       border: 1px solid var(--line-color);
       opacity: 0.28;
     }
-       /* 左端から半分見切れる二重線サークル（青＋グレー） */
-    .graphic-circle-sub {
-      position: absolute;
-      top: 260px;    /* ← 最初の横線の高さに合わせる（スマホで見ながら数px微調整してね！） */
-      left: -22px;   /* 円の幅(44px)の半分だけマイナスにして、左端からちょうど半分見切れさせる */
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1.5px solid var(--accent-blue);
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .graphic-circle-sub::after {
-      content: "";
-      position: absolute;
-      inset: -7px;
-      border-radius: 50%;
-      border: 1px solid var(--sub-ink);
-      opacity: 0.45;
-    }
-
+    
     h1 {
       position: relative;
       z-index: 2;
@@ -327,11 +306,35 @@
     /* =========================================
        3. 最後の集計セクション
     ========================================= */
-    .stats-section {
+        .stats-section {
+      position: relative; /* 集計コーナーの罫線（top: 0）を基準にする */
       margin-top: 64px;
       padding: 32px 0;
       border-top: 1.5px solid var(--line-color);
       border-bottom: 1.5px solid var(--line-color);
+    }
+
+    /* 集計コーナーの始まりの罫線に中心を合わせる二重円（青＋グレー） */
+    .graphic-circle-sub {
+      position: absolute;
+      top: 0;              /* .stats-section の上端＝集計コーナーの一番上の罫線 */
+      left: -22px;         /* 画面左端から半分見切れる位置（円が44pxなら -22px） */
+      transform: translateY(-50%); /* 円の高さの半分だけ上にずらして、中心を罫線に合わせる */
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-blue);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .graphic-circle-sub::after {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      border: 1px solid var(--sub-ink);
+      opacity: 0.45;
     }
 
     .stats-header {
@@ -436,9 +439,6 @@
   <div class="page-wrapper">
     <!-- 右上の青い丸 -->
     <div class="graphic-circle" aria-hidden="true"></div>
-    <!-- 左端から半分見切れる二重円（ここに移動！） -->
-    <div class="graphic-circle-sub" aria-hidden="true"></div>
-
     <div class="container">
 
   <div class="container">
@@ -640,6 +640,9 @@
 
     <!-- 一番演奏された曲セクション -->
     <section class="stats-section">
+    <!-- 左端から半分見切れる二重円（ここに移動！） -->
+    <div class="graphic-circle-sub" aria-hidden="true"></div>
+      
       <div class="stats-header">
         <div class="stats-label">2026 SETLIST DATA // HIGHLIGHTS</div>
         <h2 class="stats-title">MOST PLAYED SONGS</h2>
