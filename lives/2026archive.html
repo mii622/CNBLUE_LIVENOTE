@@ -387,6 +387,376 @@
 
     .bar-track {
       width: 100%;
+    :root {
+      /* カスタム配色 */
+      --bg-color: #F2F2F0;
+      --ink-color: #1D1D1F;
+      --sub-ink: #6E6E73;
+      --line-color: #1D1D1F;
+      --muted-line: #D4D4D0;
+      --accent-blue: #023BBF;
+      --accent-blue-hover: #192C5C;
+
+      /* フォント設定（細め・エディトリアル） */
+      --font-en: 'Space Grotesk', sans-serif;
+      --font-jp: 'Noto Sans JP', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--ink-color);
+      font-family: var(--font-jp);
+      font-weight: 400;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      padding: 28px 20px 80px;
+      overflow-x: hidden; /* はみ出した図形で横スクロールが出ないようにする */
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* 1. 表紙風ヘッダー（巨大タイポ＋大胆にはみ出す青い丸） */
+    header {
+      position: relative;
+      border-top: 1.5px solid var(--line-color);
+      padding: 18px 0 28px;
+      margin-bottom: 48px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--sub-ink);
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .header-top .artist {
+      color: var(--accent-blue);
+      font-weight: 500;
+      background-color: var(--bg-color);
+      padding: 2px 6px;
+    }
+
+    /* 大胆にはみ出す青い正円＋極細リング */
+    .graphic-circle {
+      position: absolute;
+      top: -26px;
+      right: -36px;
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      background-color: var(--accent-blue);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .graphic-circle::after {
+      content: "";
+      position: absolute;
+      inset: -18px;
+      border-radius: 50%;
+      border: 1px solid var(--line-color);
+      opacity: 0.28;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-en);
+      font-weight: 300;
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    h1 .year {
+      display: block;
+      font-size: clamp(60px, 17vw, 100px);
+    }
+
+    h1 .title-main {
+      display: block;
+      font-size: clamp(38px, 10.5vw, 64px);
+      letter-spacing: 0.01em;
+    }
+
+    .subtitle {
+      position: relative;
+      z-index: 2;
+      font-size: 12.5px;
+      font-weight: 300;
+      color: var(--sub-ink);
+      letter-spacing: 0.02em;
+    }
+
+    /* 2. 縦線なし・余白で魅せる巨大ナンバリング一覧 */
+    .archive-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tour-item {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 16px;
+      padding: 32px 0;
+      border-top: 1px solid var(--muted-line);
+    }
+
+    .tour-item:last-child {
+      border-bottom: 1px solid var(--muted-line);
+    }
+
+    .tour-num-col {
+      padding-top: 2px;
+    }
+
+    .tour-index {
+      font-family: var(--font-en);
+      font-weight: 300;
+      font-size: 44px;
+      line-height: 0.85;
+      letter-spacing: -0.03em;
+      color: var(--accent-blue);
+    }
+
+    .tour-content-col {
+      min-width: 0;
+    }
+
+    .tour-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--sub-ink);
+      margin-bottom: 6px;
+    }
+
+    .tour-title {
+      font-family: var(--font-en), var(--font-jp);
+      font-size: 17.5px;
+      font-weight: 400;
+      line-height: 1.45;
+      letter-spacing: 0.01em;
+      margin-bottom: 20px;
+    }
+
+    /* ボタンエリア */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-en);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      padding: 9px 14px;
+      border: 1px solid var(--line-color);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: transparent;
+      color: var(--ink-color);
+    }
+
+    .btn-play {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .btn-play:hover {
+      background-color: var(--accent-blue-hover);
+      border-color: var(--accent-blue-hover);
+    }
+
+    .btn-toggle {
+      flex: 1;
+      min-width: 140px;
+      justify-content: space-between;
+    }
+
+    .btn-toggle:hover {
+      background-color: rgba(29, 29, 31, 0.05);
+    }
+
+    .btn-toggle[aria-expanded="true"] {
+      background-color: var(--ink-color);
+      color: #FFFFFF;
+    }
+
+    .toggle-icon {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      transition: transform 0.25s ease;
+    }
+
+    .btn-toggle[aria-expanded="true"] .toggle-icon {
+      transform: rotate(45deg);
+    }
+
+    /* アコーディオン中身（セットリスト） */
+    .setlist-panel {
+      display: none;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--muted-line);
+    }
+
+    .setlist-panel.is-open {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .song-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .song-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 400;
+    }
+
+    .song-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--sub-ink);
+      min-width: 24px;
+    }
+
+    .encore-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 0 12px;
+      font-family: var(--font-en);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--accent-blue);
+    }
+
+    .encore-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--muted-line);
+    }
+
+    .venue-note {
+      font-size: 11px;
+      color: var(--sub-ink);
+      margin-left: 6px;
+    }
+
+    /* 3. 最後の集計セクション */
+    .stats-section {
+      margin-top: 64px;
+      padding: 32px 0;
+      border-top: 1.5px solid var(--line-color);
+      border-bottom: 1.5px solid var(--line-color);
+    }
+
+    .stats-header {
+      margin-bottom: 26px;
+    }
+
+    .stats-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+
+    .stats-title {
+      font-family: var(--font-en);
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+
+    .stats-desc {
+      font-size: 12px;
+      color: var(--sub-ink);
+      margin-top: 6px;
+    }
+
+    .ranking-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .ranking-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ranking-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .ranking-song {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 14.5px;
+    }
+
+    .rank-num {
+      font-family: var(--font-en);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--accent-blue);
+    }
+
+    .play-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--sub-ink);
+    }
+
+    .bar-track {
+      width: 100%;
       height: 3px;
       background-color: var(--muted-line);
     }
