@@ -38,7 +38,8 @@
       font-weight: 400;
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
-      padding: 28px 18px 80px;
+      padding: 28px 20px 80px;
+      overflow-x: hidden; /* はみ出した図形で横スクロールが出ないようにする */
     }
 
     .container {
@@ -47,15 +48,13 @@
     }
 
     /* =========================================
-       1. 表紙風ヘッダー（巨大タイポ＋青い図形1つ）
+       1. 表紙風ヘッダー（巨大タイポ＋大胆にはみ出す青い丸）
     ========================================= */
     header {
       position: relative;
-      border-top: 2px solid var(--line-color);
-      border-bottom: 1px solid var(--line-color);
-      padding: 16px 0 28px;
-      margin-bottom: 44px;
-      overflow: hidden;
+      border-top: 1.5px solid var(--line-color);
+      padding: 18px 0 28px;
+      margin-bottom: 48px;
     }
 
     .header-top {
@@ -66,7 +65,7 @@
       font-size: 11px;
       letter-spacing: 0.14em;
       color: var(--sub-ink);
-      margin-bottom: 24px;
+      margin-bottom: 28px;
       position: relative;
       z-index: 2;
     }
@@ -74,15 +73,17 @@
     .header-top .artist {
       color: var(--accent-blue);
       font-weight: 500;
+      background-color: var(--bg-color); /* 丸と重なっても読めるように小さく背景を敷く */
+      padding: 2px 6px;
     }
 
-    /* ワンポイント図形：青い正円＋極細リング */
+    /* 大胆にはみ出す青い正円＋極細リング */
     .graphic-circle {
       position: absolute;
-      top: 44px;
-      right: 4px;
-      width: 68px;
-      height: 68px;
+      top: -26px;
+      right: -36px;
+      width: 136px;
+      height: 136px;
       border-radius: 50%;
       background-color: var(--accent-blue);
       z-index: 1;
@@ -92,25 +93,25 @@
     .graphic-circle::after {
       content: "";
       position: absolute;
-      inset: -12px;
+      inset: -18px;
       border-radius: 50%;
       border: 1px solid var(--line-color);
-      opacity: 0.35;
+      opacity: 0.28;
     }
 
     h1 {
       position: relative;
       z-index: 2;
       font-family: var(--font-en);
-      font-weight: 300; /* 細身にして巨大化するとモード感が出る */
+      font-weight: 300;
       line-height: 0.94;
       letter-spacing: -0.02em;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     h1 .year {
       display: block;
-      font-size: clamp(56px, 16vw, 96px);
+      font-size: clamp(60px, 17vw, 100px);
     }
 
     h1 .title-main {
@@ -126,44 +127,45 @@
       font-weight: 300;
       color: var(--sub-ink);
       letter-spacing: 0.02em;
-      padding-top: 14px;
-      border-top: 1px solid var(--muted-line);
     }
 
     /* =========================================
-       2. 巨大ナンバリング＋縦グリッドのツアー一覧
+       2. 縦線なし・余白で魅せる巨大ナンバリング一覧
     ========================================= */
     .archive-list {
-      border-top: 1px solid var(--line-color);
+      display: flex;
+      flex-direction: column;
     }
 
     .tour-item {
       display: grid;
-      grid-template-columns: 64px 1fr;
-      border-bottom: 1px solid var(--line-color);
+      grid-template-columns: 60px 1fr;
+      gap: 16px;
+      padding: 32px 0;
+      border-top: 1px solid var(--muted-line); /* 薄いグレーの細い線だけで軽やかに区切る */
     }
 
-    /* 左カラム：巨大ナンバリング */
+    .tour-item:last-child {
+      border-bottom: 1px solid var(--muted-line);
+    }
+
+    /* 左カラム：縦線なしの巨大ナンバリング */
     .tour-num-col {
-      border-right: 1px solid var(--line-color);
-      padding: 20px 10px 20px 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      padding-top: 2px;
     }
 
     .tour-index {
       font-family: var(--font-en);
       font-weight: 300;
-      font-size: 42px;
-      line-height: 0.9;
+      font-size: 44px;
+      line-height: 0.85;
       letter-spacing: -0.03em;
       color: var(--accent-blue);
     }
 
     /* 右カラム：コンテンツ */
     .tour-content-col {
-      padding: 20px 0 24px 18px;
+      min-width: 0;
     }
 
     .tour-date {
@@ -176,11 +178,11 @@
 
     .tour-title {
       font-family: var(--font-en), var(--font-jp);
-      font-size: 17px;
+      font-size: 17.5px;
       font-weight: 400;
       line-height: 1.45;
       letter-spacing: 0.01em;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     /* ボタンエリア */
@@ -247,8 +249,8 @@
     /* アコーディオン中身（セットリスト） */
     .setlist-panel {
       display: none;
-      margin-top: 18px;
-      padding-top: 16px;
+      margin-top: 20px;
+      padding-top: 18px;
       border-top: 1px dashed var(--muted-line);
     }
 
@@ -312,14 +314,14 @@
        3. 最後の集計セクション
     ========================================= */
     .stats-section {
-      margin-top: 56px;
-      border-top: 2px solid var(--line-color);
-      border-bottom: 2px solid var(--line-color);
-      padding: 28px 0;
+      margin-top: 64px;
+      padding: 32px 0;
+      border-top: 1.5px solid var(--line-color);
+      border-bottom: 1.5px solid var(--line-color);
     }
 
     .stats-header {
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
     .stats-label {
@@ -348,7 +350,7 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
     }
 
     .ranking-item {
@@ -366,7 +368,7 @@
     .ranking-song {
       display: flex;
       align-items: baseline;
-      gap: 10px;
+      gap: 12px;
       font-size: 14.5px;
     }
 
@@ -406,7 +408,7 @@
     }
 
     footer {
-      margin-top: 28px;
+      margin-top: 32px;
       display: flex;
       justify-content: space-between;
       font-family: var(--font-mono);
@@ -426,7 +428,7 @@
         <span class="artist">CNBLUE</span>
       </div>
 
-      <!-- アクセント図形（1つだけ配置） -->
+      <!-- 大胆にはみ出す青い丸 -->
       <div class="graphic-circle" aria-hidden="true"></div>
 
       <h1>
@@ -436,7 +438,7 @@
       <p class="subtitle">2026年に日本で開催されたCNBLUEライブのセットリストをまとめました</p>
     </header>
 
-    <!-- ツアー一覧（巨大ナンバリング＋2カラム） -->
+    <!-- ツアー一覧（縦線なし・余白で区切るレイアウト） -->
     <main class="archive-list">
 
       <!-- ツアー 01 -->
