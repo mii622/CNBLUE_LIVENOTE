@@ -94,7 +94,26 @@
       border: 1px solid var(--line-color);
       opacity: 0.28;
     }
+    /* 左下エリアの小さめ二重線サークル（青＋グレー） */
+    .graphic-circle-sub {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-blue); /* 内側：青の線 */
+      margin: -22px 0 22px 2px; /* ちょうど区切り線の上に少し重なる位置 */
+      pointer-events: none;
+      z-index: 2;
+    }
 
+    .graphic-circle-sub::after {
+      content: "";
+      position: absolute;
+      inset: -7px; /* 外側のグレー円との間隔 */
+      border-radius: 50%;
+      border: 1px solid var(--sub-ink); /* 外側：グレーの線 */
+      opacity: 0.45;
+    }
 
     h1 {
       position: relative;
@@ -429,6 +448,13 @@
       </h1>
       <p class="subtitle">2026年に日本で開催されたCNBLUEライブのセットリストをまとめました</p>
     </header>
+      </header>
+
+      <!-- 追加：小さめの青とグレーの二重線サークル -->
+      <div class="graphic-circle-sub" aria-hidden="true"></div>
+
+      <!-- ツアー一覧 -->
+      <main class="archive-list">
 
     <!-- ツアー一覧（縦線なし・余白で区切るレイアウト） -->
     <main class="archive-list">
