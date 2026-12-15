@@ -26,6 +26,13 @@
       --font-jp: 'Noto Sans JP', sans-serif;
       --font-mono: 'IBM Plex Mono', monospace;
     }
+    /* 画面の横幅ぴったりでクリップする外枠（これで縮小も横スクロールも防ぐ） */
+    .page-wrapper {
+      position: relative;
+      width: 100%;
+      overflow-x: hidden;
+      padding: 28px 20px 80px;
+    }
 
     * {
       box-sizing: border-box;
@@ -43,14 +50,6 @@
       -webkit-font-smoothing: antialiased;
       margin: 0;
       padding: 0;
-    }
-
-    /* 画面の横幅ぴったりでクリップする外枠（これで縮小も横スクロールも防ぐ） */
-    .page-wrapper {
-      position: relative;
-      width: 100%;
-      overflow-x: hidden;
-      padding: 28px 20px 80px;
     }
 
     .container {
