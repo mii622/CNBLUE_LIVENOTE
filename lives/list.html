@@ -156,17 +156,17 @@ body {
   color: #666;
   margin-top: 4px;
 }
-/* アーカイブカード特別仕様（ふちなし・画像なし・うっすらブルーグレー背景・間隔狭めの二重丸） */
+/* アーカイブカード特別仕様 */
 .live-item.archive-card {
   position: relative;
   overflow: hidden;
-  background: #f2f5fc; /* うっすいブルーグレー */
+  background: linear-gradient(135deg, #eef3ff 0%, #e1e9fc 100%); /* ページ背景よりワントーン濃いブルーグレー */
   border: none;
   padding: 18px 16px;
 }
 
 .live-item.archive-card:hover {
-  background: #e6ecfa;
+  background: linear-gradient(135deg, #e5ecff 0%, #d5e1fb 100%);
 }
 
 /* 右上の二重丸グラフィック（線のみ・間隔狭め・見切れ） */
@@ -177,17 +177,37 @@ body {
   width: 84px;
   height: 84px;
   border-radius: 50%;
-  border: 1.5px solid rgba(2, 59, 191, 0.28); /* 外側：青の線 */
+  border: 1.5px solid rgba(2, 59, 191, 0.32);
   pointer-events: none;
 }
 
 .archive-graphic::after {
   content: "";
   position: absolute;
-  inset: 7px; /* 14px → 7px にして間隔を半分に狭めたよ */
+  inset: 7px;
   border-radius: 50%;
-  border: 1.5px solid rgba(29, 29, 31, 0.16); /* 内側：グレーの線 */
+  border: 1.5px solid rgba(29, 29, 31, 0.18);
 }
+
+.live-item.archive-card .live-text {
+  position: relative;
+  z-index: 1;
+}
+
+/* SUMMARYバッジ復活 */
+.archive-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #023BBF;
+  background: rgba(255, 255, 255, 0.75); /* カード色の上で映える白ベースに */
+  padding: 3px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+  width: fit-content;
+}
+
 
 /* =====================
    SP調整
