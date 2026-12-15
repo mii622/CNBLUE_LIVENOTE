@@ -26,6 +26,12 @@
       --font-jp: 'Noto Sans JP', sans-serif;
       --font-mono: 'IBM Plex Mono', monospace;
     }
+    .site-clip {
+     position: relative;
+     width: 100%;
+     overflow-x: clip;
+    }
+
     /* 画面の横幅ぴったりでクリップする外枠（これで縮小も横スクロールも防ぐ） */
     .page-wrapper {
       position: relative;
@@ -443,6 +449,7 @@
   </style>
 </head>
    <body>
+<div class="site-clip">
   <!-- ✔ 共通ヘッダー -->
 <div id="header"></div>
   <div class="graphic-circle" aria-hidden="true"></div>
@@ -867,6 +874,7 @@
   </div>
    </div><!-- /.container -->
     </div><!-- /.page-wrapper -->
+</div>
 
   <script>
     document.querySelectorAll('.btn-toggle').forEach(button => {
