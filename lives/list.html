@@ -157,68 +157,42 @@ body {
   margin-top: 4px;
 }
 /* アーカイブカード特別仕様 */
+/* アーカイブカード特別仕様（ふちなし・画像なし・背景に二重丸） */
 .live-item.archive-card {
-  background: linear-gradient(135deg, #ffffff 0%, #f1f4ff 100%);
-  border: 1px solid rgba(2, 59, 191, 0.22);
-  box-shadow: 0 10px 24px rgba(2, 59, 191, 0.08);
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border: none;
+  padding: 18px 16px;
 }
 
 .live-item.archive-card:hover {
-  background: linear-gradient(135deg, #f5f7ff 0%, #e3eaff 100%);
+  background: #eaf0ff;
 }
 
-.archive-thumb {
-  position: relative;
-  overflow: hidden;
-  width: 170px;
-  height: 120px;
-  border-radius: 12px;
-  flex-shrink: 0;
-  background-color: #F2F2F0;
-  border: 1px solid rgba(29, 29, 31, 0.12);
-  padding: 10px 12px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  color: #1D1D1F;
+/* 右上の二重丸グラフィック（線のみ・見切れ） */
+.archive-graphic {
+  position: absolute;
+  top: -22px;
+  right: -22px;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(2, 59, 191, 0.28); /* 外側：青の線 */
+  pointer-events: none;
 }
 
-.archive-thumb::after {
+.archive-graphic::after {
   content: "";
   position: absolute;
-  top: -14px;
-  right: -14px;
-  width: 52px;
-  height: 52px;
+  inset: 14px;
   border-radius: 50%;
-  background-color: #023BBF;
-  opacity: 0.9;
+  border: 1.5px solid rgba(29, 29, 31, 0.16); /* 内側：グレーの線 */
 }
 
-.archive-thumb-tag {
+.live-item.archive-card .live-text {
   position: relative;
   z-index: 1;
-  font-size: 9px;
-  letter-spacing: 0.12em;
-  color: #023BBF;
-  font-weight: 700;
-}
-
-.archive-thumb-title {
-  position: relative;
-  z-index: 1;
-  font-size: 15px;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-weight: 400;
-}
-
-.archive-thumb-title span {
-  display: block;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  margin-top: 2px;
 }
 
 .archive-badge {
@@ -230,7 +204,7 @@ body {
   background: rgba(2, 59, 191, 0.08);
   padding: 2px 7px;
   border-radius: 999px;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
   width: fit-content;
 }
 
@@ -275,15 +249,12 @@ body {
 <div class="section">2026</div>
 
 <div class="live-list">
-     <a href="2026archive.html" class="live-item archive-card">
-    <div class="archive-thumb" aria-hidden="true">
-      <div class="archive-thumb-tag">ISSUE 2026</div>
-      <div class="archive-thumb-title">2026<span>LIVE ARCHIVE</span></div>
-    </div>
+        <a href="2026archive.html" class="live-item archive-card">
+    <div class="archive-graphic" aria-hidden="true"></div>
     <div class="live-text">
       <span class="archive-badge">SUMMARY</span>
       <div class="live-title">2026 LIVE ARCHIVE</div>
-      <div class="live-sub">2026年日本公演まとめ</div>
+      <div class="live-sub">2026年日本公演セトリまとめ・演奏回数ランキング</div>
     </div>
    </a>
 
