@@ -77,7 +77,7 @@
 /* 画面の右端から大胆にはみ出す青い正円＋極細リング */
 .graphic-circle {
   position: absolute;
-  top: 12px;      /* MENUボタンの高さに合わせてここを微調整してね */
+  top: -20px;      /* MENUボタンの高さに合わせてここを微調整してね */
   right: -32px;   /* 画面の右端からちょうどよく見切れる位置 */
   width: 132px;
   height: 132px;
@@ -435,14 +435,10 @@
       color: var(--sub-ink);
       letter-spacing: 0.08em;
     }
-    /* メニューを開いた後のリストを細くする */
-#header ul li,
-#header ul li a,
-#header nav a,
-#header nav li {
-  font-family: var(--font-jp), sans-serif !important;
+.side-nav a {
   font-weight: 400 !important;
 }
+
   </style>
 </head>
    <body>
