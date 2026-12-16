@@ -19,7 +19,7 @@
       --navy-dark: #0f172a;
       --text-main: #1e293b;
       --text-muted: #64748b;
-      --track-width: 44px; /* 左端トラックの幅 */
+      --track-width: 30px; /* スリム化した左端トラックの幅 */
     }
 
     * {
@@ -42,7 +42,7 @@
     }
 
     /* =========================================
-       左端固定：陸上トラック＆目次ナビゲーション
+       左端固定：水色ベースの陸上トラック＆目次
     ========================================= */
     .track-sidebar {
       position: fixed;
@@ -50,8 +50,8 @@
       left: 0;
       width: var(--track-width);
       height: 100vh;
-      background-color: var(--navy-dark);
-      border-right: 1px solid rgba(255, 255, 255, 0.15);
+      background: linear-gradient(180deg, #38bdf8 0%, #0ea5e9 100%);
+      border-right: 1px solid rgba(255, 255, 255, 0.4);
       z-index: 100;
       display: flex;
       flex-direction: column;
@@ -60,50 +60,55 @@
       user-select: none;
     }
 
-    /* レーンの2本線デザイン */
+    /* レーンの白い2本線デザイン */
     .track-lane {
       position: relative;
-      width: 22px;
+      width: 14px;
       height: 100%;
-      border-left: 1.5px dashed rgba(255, 255, 255, 0.25);
-      border-right: 1.5px dashed rgba(255, 255, 255, 0.25);
+      border-left: 1px dashed rgba(255, 255, 255, 0.65);
+      border-right: 1px dashed rgba(255, 255, 255, 0.65);
     }
 
-    /* スクロールで伸びる水色の軌跡 */
+    /* スクロールで伸びる白い軌跡ライン */
     .track-progress {
       position: absolute;
       top: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 4px;
+      width: 2.5px;
       height: 0%;
-      background: linear-gradient(180deg, var(--sky-light), var(--sky-main));
+      background-color: #ffffff;
       border-radius: 99px;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
       transition: height 0.08s ease-out;
     }
 
-    /* 現在地を示すランナーアイコン */
-    .track-runner {
+    /* 現在地を示す白い旗アイコン */
+    .track-flag {
       position: absolute;
       top: 0%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 26px;
-      height: 26px;
-      background-color: var(--sky-main);
-      color: var(--navy-dark);
-      border: 2px solid #ffffff;
+      width: 20px;
+      height: 20px;
+      background-color: var(--blue-main);
+      border: 1.5px solid #ffffff;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
-      box-shadow: 0 2px 8px rgba(56, 189, 248, 0.6);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
       z-index: 10;
       transition: top 0.08s ease-out;
     }
 
-    /* 目次チェックポイント（距離ピン） */
+    .track-flag svg {
+      width: 11px;
+      height: 11px;
+      fill: #ffffff;
+    }
+
+    /* 目次チェックポイント（数字なしのシンプルドット） */
     .track-checkpoint {
       position: absolute;
       left: 50%;
@@ -112,35 +117,31 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 6px; /* タップ領域を広めに確保 */
+      padding: 8px; /* タップ領域を確保 */
       z-index: 5;
     }
 
     .checkpoint-dot {
-      width: 8px;
-      height: 8px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background-color: rgba(255, 255, 255, 0.35);
+      background-color: rgba(255, 255, 255, 0.45);
       transition: all 0.3s ease;
     }
 
-    .checkpoint-label {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 8px;
-      font-weight: 800;
-      color: rgba(255, 255, 255, 0.5);
-      margin-top: 2px;
-      letter-spacing: 0.02em;
-      transition: color 0.3s ease;
-    }
-
     .track-checkpoint.active .checkpoint-dot {
-      background-color: var(--sky-light);
-      transform: scale(1.3);
+      background-color: #ffffff;
+      transform: scale(1.4);
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
     }
 
-    .track-checkpoint.active .checkpoint-label {
+    .checkpoint-goal-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 7px;
+      font-weight: 800;
       color: #ffffff;
+      margin-top: 3px;
+      letter-spacing: 0.02em;
     }
 
     /* =========================================
@@ -257,7 +258,7 @@
       line-height: 1.7;
     }
 
-    /* 写真プレースホルダー（画像を入れるときはimgタグに差し替え） */
+    /* 写真プレースホルダー */
     .photo-card {
       margin: 24px 0;
     }
@@ -335,29 +336,29 @@
       text-align: center;
     }
 
-    /* チェッカーフラッグ風のゴールテープライン */
+    /* 水色×白のゴールテープライン */
     .finish-tape {
-      height: 14px;
+      height: 12px;
       width: 100%;
       background-image: repeating-linear-gradient(
         45deg,
-        var(--navy-dark) 0,
-        var(--navy-dark) 10px,
+        var(--sky-main) 0,
         var(--sky-main) 10px,
-        var(--sky-main) 20px
+        #ffffff 10px,
+        #ffffff 20px
       );
+      border: 1px solid var(--sky-light);
       border-radius: 4px;
       margin-bottom: 32px;
-      opacity: 0.35;
+      opacity: 0.45;
       transform: scaleX(0.95);
       transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* ゴール到達時のアクティブ演出 */
     .finish-section.reached .finish-tape {
       opacity: 1;
       transform: scaleX(1);
-      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.4);
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35);
     }
 
     .finish-badge {
@@ -405,32 +406,34 @@
 </head>
 <body>
 
-  <!-- 左端：スクロール連動トラック＆目次 -->
+  <!-- 左端：水色ベース＆白ラインのスリムトラック -->
   <aside class="track-sidebar" aria-label="Track Navigation">
     <div class="track-lane">
       <div class="track-progress" id="trackProgress"></div>
-      <div class="track-runner" id="trackRunner">🏃</div>
+      
+      <!-- 現在地を示す白い旗アイコン -->
+      <div class="track-flag" id="trackFlag">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 3v18h2v-7h11l-2.5-4.5L18 5H7V3H5z"/>
+        </svg>
+      </div>
 
-      <!-- 目次チェックポイント（セクションのIDと紐付け） -->
-      <a href="#start" class="track-checkpoint active" style="top: 2%;" data-target="start">
+      <!-- 目次チェックポイント（数字なしドット） -->
+      <a href="#start" class="track-checkpoint active" style="top: 2%;" data-target="start" aria-label="Start">
         <span class="checkpoint-dot"></span>
-        <span class="checkpoint-label">0m</span>
       </a>
-      <a href="#day1" class="track-checkpoint" style="top: 28%;" data-target="day1">
+      <a href="#day1" class="track-checkpoint" style="top: 28%;" data-target="day1" aria-label="Section 1">
         <span class="checkpoint-dot"></span>
-        <span class="checkpoint-label">100m</span>
       </a>
-      <a href="#highlights" class="track-checkpoint" style="top: 54%;" data-target="highlights">
+      <a href="#highlights" class="track-checkpoint" style="top: 54%;" data-target="highlights" aria-label="Section 2">
         <span class="checkpoint-dot"></span>
-        <span class="checkpoint-label">200m</span>
       </a>
-      <a href="#day2" class="track-checkpoint" style="top: 78%;" data-target="day2">
+      <a href="#day2" class="track-checkpoint" style="top: 78%;" data-target="day2" aria-label="Section 3">
         <span class="checkpoint-dot"></span>
-        <span class="checkpoint-label">300m</span>
       </a>
-      <a href="#finish" class="track-checkpoint" style="top: 98%;" data-target="finish">
+      <a href="#finish" class="track-checkpoint" style="top: 98%;" data-target="finish" aria-label="Goal">
         <span class="checkpoint-dot"></span>
-        <span class="checkpoint-label">GOAL</span>
+        <span class="checkpoint-goal-label">GOAL</span>
       </a>
     </div>
   </aside>
@@ -448,7 +451,7 @@
     <!-- LANE 01：開演前・会場入り -->
     <section class="report-section" id="lane1">
       <div class="lane-header">
-        <div class="lane-badge">LANE 01 // 0m — STARTING LINE</div>
+        <div class="lane-badge">LANE 01 // STARTING LINE</div>
         <h2 class="section-title">ついにたどり着いたKSPO DOME</h2>
       </div>
 
@@ -457,16 +460,15 @@
       </p>
 
       <div class="photo-card">
-        <!-- 写真を載せるときは下のdivを <img src="写真パス.jpg" alt=""> に差し替え -->
         <div class="photo-placeholder">PHOTO SPACE (16:10)</div>
         <p class="photo-caption">会場前のバナーと青空。ここまで来た実感が湧いた瞬間。</p>
       </div>
     </section>
 
-    <!-- LANE 02：DAY 1 / 開幕の衝撃 -->
+    <!-- LANE 02：開幕の衝撃 -->
     <section class="report-section" id="day1">
       <div class="lane-header">
-        <div class="lane-badge">LANE 02 // 100m — KICK OFF</div>
+        <div class="lane-badge">LANE 02 // KICK OFF</div>
         <h2 class="section-title">暗転した瞬間の鳥肌と1曲目</h2>
       </div>
 
@@ -485,7 +487,7 @@
     <!-- LANE 03：印象に残った曲・MC -->
     <section class="report-section" id="highlights">
       <div class="lane-header">
-        <div class="lane-badge">LANE 03 // 200m — CLIMAX & MC</div>
+        <div class="lane-badge">LANE 03 // CLIMAX & MC</div>
         <h2 class="section-title">絶対忘れたくない景色と言葉</h2>
       </div>
 
@@ -493,7 +495,6 @@
         （ここに印象的だったMCのニュアンスや、ペンライトの海が綺麗だった曲の記憶をメモ感覚で書くよ。）
       </p>
 
-      <!-- 特に刺さった曲だけピックアップするミニセトリ枠（不要なら丸ごと消してOK） -->
       <div class="setlist-card">
         <h3>MEMORABLE TRACKS</h3>
         <ul class="setlist-list">
@@ -507,7 +508,7 @@
     <!-- LANE 04：後半戦・アンコール -->
     <section class="report-section" id="day2">
       <div class="lane-header">
-        <div class="lane-badge">LANE 04 // 300m — LAST SPURT</div>
+        <div class="lane-badge">LANE 04 // LAST SPURT</div>
         <h2 class="section-title">会場がひとつになったラストスパート</h2>
       </div>
 
@@ -519,7 +520,7 @@
     <!-- GOAL：FINISH LINE -->
     <footer class="finish-section" id="finish">
       <div class="finish-tape"></div>
-      <span class="finish-badge">400m — FINISH LINE</span>
+      <span class="finish-badge">FINISH LINE</span>
       <h2 class="finish-title">GOAL & NEW START</h2>
       <p class="finish-message">
         （ここに終演後の余韻と締めくくりの言葉を書くよ！ROAD TO KSPOのゴールであり、また次のライブへ走り出すスタートライン。）
@@ -531,22 +532,19 @@
 
   <script>
     const trackProgress = document.getElementById('trackProgress');
-    const trackRunner = document.getElementById('trackRunner');
+    const trackFlag = document.getElementById('trackFlag');
     const finishSection = document.getElementById('finish');
     const checkpoints = document.querySelectorAll('.track-checkpoint');
 
-    // スクロール進捗に合わせてトラックとランナーを動かす
     function updateTrack() {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       
-      // 0%〜100%の割合を計算
       const progress = docHeight > 0 ? Math.min(Math.max((scrollTop / docHeight) * 100, 0), 100) : 0;
 
       trackProgress.style.height = `${progress}%`;
-      trackRunner.style.top = `${progress}%`;
+      trackFlag.style.top = `${progress}%`;
 
-      // 目次チェックポイントのアクティブ切り替え
       checkpoints.forEach((cp) => {
         const cpTop = parseFloat(cp.style.top);
         if (progress >= cpTop - 5) {
@@ -556,7 +554,6 @@
         }
       });
 
-      // ゴールライン到達演出（95%以上で発火）
       if (progress >= 95) {
         finishSection.classList.add('reached');
       } else {
@@ -564,7 +561,6 @@
       }
     }
 
-    // スムーズに描画するためのイベント設定
     let ticking = false;
     window.addEventListener('scroll', () => {
       if (!ticking) {
@@ -576,7 +572,6 @@
       }
     }, { passive: true });
 
-    // 初期表示時にも位置を合わせる
     window.addEventListener('resize', updateTrack);
     updateTrack();
   </script>
