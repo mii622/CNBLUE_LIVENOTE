@@ -408,7 +408,6 @@
   <!-- 左端：水色ベース＆白実線のスリムトラック -->
   <aside class="track-sidebar" aria-label="Track Navigation">
     <div class="track-lane">
-      <div class="track-progress" id="trackProgress"></div>
       
       <!-- 現在地を示す白い旗アイコン -->
       <div class="track-flag" id="trackFlag">
@@ -530,7 +529,6 @@
   </main>
 
   <script>
-    const trackProgress = document.getElementById('trackProgress');
     const trackFlag = document.getElementById('trackFlag');
     const finishSection = document.getElementById('finish');
     const checkpoints = document.querySelectorAll('.track-checkpoint');
@@ -541,7 +539,6 @@
       
       const progress = docHeight > 0 ? Math.min(Math.max((scrollTop / docHeight) * 100, 0), 100) : 0;
 
-      trackProgress.style.height = `${progress}%`;
       trackFlag.style.top = `${progress}%`;
 
       checkpoints.forEach((cp) => {
