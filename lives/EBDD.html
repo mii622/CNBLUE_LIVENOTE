@@ -60,26 +60,25 @@
       user-select: none;
     }
 
-    /* レーンの白い2本線デザイン */
+    /* レーンの白い2本実線デザイン */
     .track-lane {
       position: relative;
-      width: 14px;
+      width: 15px;
       height: 100%;
-      border-left: 1px dashed rgba(255, 255, 255, 0.65);
-      border-right: 1px dashed rgba(255, 255, 255, 0.65);
+      border-left: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-right: 1.5px solid rgba(255, 255, 255, 0.85);
     }
 
-    /* スクロールで伸びる白い軌跡ライン */
+    /* スクロールで伸びる軌跡ライン（白線と被らないよう濃いネイビーに変更） */
     .track-progress {
       position: absolute;
       top: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 2.5px;
+      width: 3px;
       height: 0%;
-      background-color: #ffffff;
+      background-color: var(--navy-dark);
       border-radius: 99px;
-      box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
       transition: height 0.08s ease-out;
     }
 
@@ -91,13 +90,13 @@
       transform: translate(-50%, -50%);
       width: 20px;
       height: 20px;
-      background-color: var(--blue-main);
+      background-color: var(--navy-dark);
       border: 1.5px solid #ffffff;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.3);
       z-index: 10;
       transition: top 0.08s ease-out;
     }
@@ -125,14 +124,14 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background-color: rgba(255, 255, 255, 0.45);
+      background-color: rgba(255, 255, 255, 0.65);
       transition: all 0.3s ease;
     }
 
     .track-checkpoint.active .checkpoint-dot {
       background-color: #ffffff;
-      transform: scale(1.4);
-      box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+      transform: scale(1.35);
+      box-shadow: 0 0 6px rgba(15, 23, 42, 0.45);
     }
 
     .checkpoint-goal-label {
@@ -406,7 +405,7 @@
 </head>
 <body>
 
-  <!-- 左端：水色ベース＆白ラインのスリムトラック -->
+  <!-- 左端：水色ベース＆白実線のスリムトラック -->
   <aside class="track-sidebar" aria-label="Track Navigation">
     <div class="track-lane">
       <div class="track-progress" id="trackProgress"></div>
