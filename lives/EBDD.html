@@ -113,8 +113,8 @@
       padding: 0 20px;
     }
 
-    /* =========================================
-       ヒーロー（画像イメージ再現タイトルエリア）
+     /* =========================================
+       ヒーロー（斜体なし＆潰れ防止タイトルエリア）
     ========================================= */
     .hero {
       padding: 52px 0 40px;
@@ -131,7 +131,7 @@
 
     .hero-tag {
       font-family: 'Montserrat', sans-serif;
-      font-style: italic;
+      font-style: normal;
       font-size: clamp(10px, 2.8vw, 12px);
       font-weight: 700;
       letter-spacing: 0.14em;
@@ -146,18 +146,18 @@
       background: linear-gradient(90deg, var(--blue-main) 0%, rgba(2, 132, 199, 0.35) 70%, transparent 100%);
     }
 
-    /* 中央：力強い斜体ハングルタイトル */
+    /* 中央：力強いハングルタイトル（斜体なし・上下余裕あり） */
     .hero-title {
       font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif;
-      font-size: clamp(54px, 16vw, 88px);
+      font-size: clamp(46px, 14vw, 80px);
       font-weight: 900;
-      font-style: italic;
-      line-height: 1.02;
+      font-style: normal;
+      line-height: 1.22;
       color: var(--navy-dark);
       letter-spacing: 0.02em;
-      transform: skewX(-6deg);
-      transform-origin: left center;
-      margin: 4px 0 12px;
+      transform: none;
+      padding: 4px 0;
+      margin: 2px 0 10px;
     }
 
     /* 下部：LIVE REPORT + 横線 + 4芒星 */
@@ -170,7 +170,7 @@
 
     .hero-sub {
       font-family: 'Montserrat', sans-serif;
-      font-style: italic;
+      font-style: normal;
       font-size: clamp(12px, 3.4vw, 15px);
       font-weight: 800;
       letter-spacing: 0.18em;
@@ -195,7 +195,7 @@
     /* 日付・会場メタ情報 */
     .hero-meta {
       font-family: 'Montserrat', sans-serif;
-      font-style: italic;
+      font-style: normal;
       font-size: clamp(10.5px, 2.9vw, 12.5px);
       font-weight: 600;
       color: var(--text-muted);
