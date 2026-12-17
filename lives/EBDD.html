@@ -210,6 +210,95 @@
     .hero-bottom-line {
       flex: 1;
       height: 1.5px;
+    /* =========================================
+       ヒーロー（呼吸とまとまりを調整）
+    ========================================= */
+    .hero {
+      padding: 52px 0 32px; /* 下の余白を少し引き締め */
+      border-bottom: 1px solid #dde5ee;
+    }
+
+    /* 上部：CNBLUE LIVE ARCHIVE + フェードアウトする横線 */
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .hero-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-style: normal;
+      font-size: clamp(10px, 2.8vw, 12px);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--blue-main);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .hero-top-line {
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--blue-main) 0%, rgba(2, 132, 199, 0.35) 70%, transparent 100%);
+    }
+
+    /* タイトルと横2段テキスト（上下に呼吸を作る） */
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0 20px; /* ここを広げて上下にゆとりを！ */
+      flex-wrap: wrap;
+    }
+
+    /* 中央：Hakgyoansim Jiugae フォント */
+    .hero-title {
+      font-family: 'HakgyoansimJiugaeR', 'Noto Sans KR', sans-serif;
+      font-size: clamp(38px, 11.5vw, 68px);
+      font-weight: normal;
+      font-style: normal;
+      line-height: 1.15;
+      color: var(--navy-dark);
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+
+    /* 横に並べる細めの2段テキスト */
+    .hero-catch {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(10px, 2.7vw, 13px);
+      font-weight: 400;
+      line-height: 1.45;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      border-left: 1.5px solid var(--sky-main);
+      padding-left: 10px;
+      white-space: nowrap;
+    }
+
+    /* 下部：LIVE REPORT + 横線 + 4芒星 */
+    .hero-bottom-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px; /* 日付との距離を少し縮めてまとまり感を出す */
+    }
+
+    .hero-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-style: normal;
+      font-size: clamp(12px, 3.4vw, 15px);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--blue-main);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .hero-bottom-line {
+      flex: 1;
+      height: 1.5px;
       background: linear-gradient(90deg, transparent 0%, rgba(2, 132, 199, 0.35) 30%, var(--blue-main) 100%);
     }
 
@@ -230,34 +319,49 @@
       letter-spacing: 0.12em;
     }
 
-    /* セクション共通 */
+    /* =========================================
+       セクション共通＆雑誌風LANE見出し
+    ========================================= */
     .report-section {
-      padding: 48px 0;
+      padding: 40px 0 48px; /* 上の余白を少し詰めて本文開始をテンポよく */
       border-bottom: 1px solid #dde5ee;
     }
 
     .lane-header {
-      margin-bottom: 24px;
+      margin-bottom: 20px;
+      border-left: 3px solid var(--sky-main);
+      padding-left: 12px;
     }
 
+    /* LANE番号を大きく、英語サブを小さく添える */
     .lane-badge {
-      display: inline-flex;
-      align-items: center;
+      display: flex;
+      align-items: baseline;
       gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .lane-num {
       font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
+      font-size: 20px;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.04em;
       color: var(--blue-main);
-      background-color: var(--bg-soft);
-      padding: 4px 10px;
-      border-left: 3px solid var(--sky-main);
-      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    .lane-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
     }
 
     .section-title {
       font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       color: var(--navy-dark);
       line-height: 1.35;
@@ -453,7 +557,10 @@
     <!-- LANE 01：開演前・会場入り -->
     <section class="report-section" id="lane1">
       <div class="lane-header">
-        <div class="lane-badge">LANE 01 // STARTING LINE</div>
+        <div class="lane-badge">
+           <span class="lane-num">LANE 01</span>
+          <span class="lane-sub">STARTING LINE</span>
+        </div>
         <h2 class="section-title">ついにたどり着いたKSPO DOME</h2>
       </div>
 
@@ -470,7 +577,10 @@
     <!-- LANE 02：開幕の衝撃 -->
     <section class="report-section" id="day1">
       <div class="lane-header">
-        <div class="lane-badge">LANE 02 // KICK OFF</div>
+        <div class="lane-badge">
+          <span class="lane-num">LANE 02</span>
+          <span class="lane-sub">KICK OFF</span>
+        </div>
         <h2 class="section-title">暗転した瞬間の鳥肌と1曲目</h2>
       </div>
 
@@ -489,7 +599,10 @@
     <!-- LANE 03：印象に残った曲・MC -->
     <section class="report-section" id="highlights">
       <div class="lane-header">
-        <div class="lane-badge">LANE 03 // CLIMAX & MC</div>
+        <div class="lane-badge">
+          <span class="lane-num">LANE 03</span>
+          <span class="lane-sub">CLIMAX & MC</span>
+        </div>
         <h2 class="section-title">絶対忘れたくない景色と言葉</h2>
       </div>
 
@@ -510,7 +623,10 @@
     <!-- LANE 04：後半戦・アンコール -->
     <section class="report-section" id="day2">
       <div class="lane-header">
-        <div class="lane-badge">LANE 04 // LAST SPURT</div>
+        <div class="lane-badge">
+           <span class="lane-num">LANE 04</span>
+          <span class="lane-sub">LAST SPURT</span>
+        </div>
         <h2 class="section-title">会場がひとつになったラストスパート</h2>
       </div>
 
