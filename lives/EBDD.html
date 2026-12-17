@@ -56,11 +56,11 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 24px 0;
+      padding: 0; /* 上下余白をなくして上端から線を引く */
       user-select: none;
     }
 
-    /* レーンの白い2本実線デザイン */
+    /* レーンの白い2本実線デザイン（画面上端〜下端まで通す） */
     .track-lane {
       position: relative;
       width: 15px;
@@ -69,32 +69,7 @@
       border-right: 1.5px solid rgba(255, 255, 255, 0.85);
     }
 
-    /* 現在地を示す白い旗アイコン */
-    .track-flag {
-      position: absolute;
-      top: 0%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 20px;
-      height: 20px;
-      background-color: #314c7f;
-      border: 1.5px solid #ffffff;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.3);
-      z-index: 10;
-      transition: top 0.08s ease-out;
-    }
-
-    .track-flag svg {
-      width: 11px;
-      height: 11px;
-      fill: #ffffff;
-    }
-
-    /* 目次チェックポイント（数字なしのシンプルドット） */
+    /* 目次チェックポイント（控えめな白丸） */
     .track-checkpoint {
       position: absolute;
       left: 50%;
@@ -118,7 +93,6 @@
     .track-checkpoint.active .checkpoint-dot {
       background-color: rgba(255, 255, 255, 0.85);
       transform: scale(1.15);
-      box-shadow: none;
     }
 
     .checkpoint-goal-label {
@@ -347,15 +321,7 @@
   <!-- 左端：水色ベース＆白実線のスリムトラック -->
   <aside class="track-sidebar" aria-label="Track Navigation">
     <div class="track-lane">
-      
-      <!-- 現在地を示す白い旗アイコン -->
-      <div class="track-flag" id="trackFlag">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M5 3v18h2v-7h11l-2.5-4.5L18 5H7V3H5z"/>
-        </svg>
-      </div>
-
-      <!-- 目次チェックポイント（数字なしドット） -->
+      <!-- 目次チェックポイント（控えめな白丸） -->
       <a href="#start" class="track-checkpoint active" style="top: 2%;" data-target="start" aria-label="Start">
         <span class="checkpoint-dot"></span>
       </a>
@@ -466,16 +432,12 @@
   </main>
 
   <script>
-    const trackFlag = document.getElementById('trackFlag');
     const checkpoints = document.querySelectorAll('.track-checkpoint');
 
-    function updateTrack() {
+    function updateCheckpoints() {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      
       const progress = docHeight > 0 ? Math.min(Math.max((scrollTop / docHeight) * 100, 0), 100) : 0;
-
-      trackFlag.style.top = `${progress}%`;
 
       checkpoints.forEach((cp) => {
         const cpTop = parseFloat(cp.style.top);
@@ -491,15 +453,15 @@
     window.addEventListener('scroll', () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          updateTrack();
+          updateCheckpoints();
           ticking = false;
         });
         ticking = true;
       }
     }, { passive: true });
 
-    window.addEventListener('resize', updateTrack);
-    updateTrack();
+    window.addEventListener('resize', updateCheckpoints);
+    updateCheckpoints();
   </script>
 </body>
 </html>
