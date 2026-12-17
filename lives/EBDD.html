@@ -313,59 +313,6 @@
       font-size: 12px;
       min-width: 24px;
     }
-
-    /* =========================================
-       ゴールエリア：FINISH LINE
-    ========================================= */
-    .finish-section {
-      padding: 64px 0 88px;
-      text-align: center;
-    }
-
-    /* 水色×白のゴールテープライン */
-    .finish-tape {
-      height: 12px;
-      width: 100%;
-      background-image: repeating-linear-gradient(
-        45deg,
-        var(--sky-main) 0,
-        var(--sky-main) 10px,
-        #ffffff 10px,
-        #ffffff 20px
-      );
-      border: 1px solid var(--sky-light);
-      border-radius: 4px;
-      margin-bottom: 32px;
-      opacity: 0.45;
-      transform: scaleX(0.95);
-      transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .finish-section.reached .finish-tape {
-      opacity: 1;
-      transform: scaleX(1);
-      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35);
-    }
-
-    .finish-badge {
-      display: inline-block;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.18em;
-      color: #ffffff;
-      background-color: var(--navy-dark);
-      padding: 6px 16px;
-      border-radius: 99px;
-      margin-bottom: 16px;
-      transition: background-color 0.4s ease, transform 0.4s ease;
-    }
-
-    .finish-section.reached .finish-badge {
-      background-color: var(--blue-main);
-      transform: scale(1.06);
-    }
-
     .finish-title {
       font-family: 'Montserrat', sans-serif;
       font-size: 32px;
@@ -503,9 +450,6 @@
     </section>
 
     <!-- GOAL：FINISH LINE -->
-    <footer class="finish-section" id="finish">
-      <div class="finish-tape"></div>
-      <span class="finish-badge">FINISH LINE</span>
       <h2 class="finish-title">GOAL & NEW START</h2>
       <p class="finish-message">
         （ここに終演後の余韻と締めくくりの言葉を書くよ！ROAD TO KSPOのゴールであり、また次のライブへ走り出すスタートライン。）
