@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ROAD TO KSPO — LIVE ARCHIVE</title>
-  <!-- 洗練された英字＆日本語フォント -->
+  <title>에바뛰콘 LIVE REPORT — CNBLUE LIVE ARCHIVE</title>
+  <!-- 洗練された英字・韓国語・日本語フォント -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,800;1,800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Montserrat:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@700;900&display=swap" rel="stylesheet">
   
   <style>
     :root {
-      --bg-white: #ffffff;
-      --bg-soft: #f4f8fc;
+      --bg-white: #f8f9fa;
+      --bg-soft: #eef4f9;
       --sky-light: #bae6fd;
       --sky-main: #38bdf8;
       --blue-main: #0284c7;
-      --navy-dark: #0f172a;
+      --navy-dark: #0f294a;
       --text-main: #1e293b;
-      --text-muted: #64748b;
+      --text-muted: #475569;
       --track-width: 30px; /* スリム化した左端トラックの幅 */
     }
 
@@ -110,52 +110,102 @@
     .container {
       max-width: 640px;
       margin: 0 auto;
-      padding: 0 22px;
+      padding: 0 20px;
     }
 
-    /* ヒーロー（タイトルエリア） */
+    /* =========================================
+       ヒーロー（画像イメージ再現タイトルエリア）
+    ========================================= */
     .hero {
-      padding: 56px 0 44px;
-      border-bottom: 1px solid #e2e8f0;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #dde5ee;
+    }
+
+    /* 上部：CNBLUE LIVE ARCHIVE + フェードアウトする横線 */
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
     }
 
     .hero-tag {
       font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      font-weight: 800;
+      font-style: italic;
+      font-size: clamp(10px, 2.8vw, 12px);
+      font-weight: 700;
       letter-spacing: 0.14em;
       color: var(--blue-main);
       text-transform: uppercase;
-      margin-bottom: 12px;
-      display: block;
+      white-space: nowrap;
     }
 
+    .hero-top-line {
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--blue-main) 0%, rgba(2, 132, 199, 0.35) 70%, transparent 100%);
+    }
+
+    /* 中央：力強い斜体ハングルタイトル */
     .hero-title {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(34px, 9vw, 48px);
-      font-weight: 800;
-      line-height: 1.05;
+      font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif;
+      font-size: clamp(54px, 16vw, 88px);
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1.02;
       color: var(--navy-dark);
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+      transform: skewX(-6deg);
+      transform-origin: left center;
+      margin: 4px 0 12px;
     }
 
-    .hero-title span {
+    /* 下部：LIVE REPORT + 横線 + 4芒星 */
+    .hero-bottom-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-style: italic;
+      font-size: clamp(12px, 3.4vw, 15px);
+      font-weight: 800;
+      letter-spacing: 0.18em;
       color: var(--blue-main);
+      text-transform: uppercase;
+      white-space: nowrap;
     }
 
+    .hero-bottom-line {
+      flex: 1;
+      height: 1.5px;
+      background-color: var(--blue-main);
+    }
+
+    .hero-star {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      fill: var(--blue-main);
+    }
+
+    /* 日付・会場メタ情報 */
     .hero-meta {
       font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
+      font-style: italic;
+      font-size: clamp(10.5px, 2.9vw, 12.5px);
       font-weight: 600;
       color: var(--text-muted);
-      letter-spacing: 0.05em;
+      letter-spacing: 0.12em;
     }
 
     /* セクション共通 */
     .report-section {
       padding: 48px 0;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid #dde5ee;
     }
 
     .lane-header {
@@ -346,9 +396,23 @@
 
     <!-- タイトルエリア -->
     <header class="hero" id="start">
-      <span class="hero-tag">LIVE ARCHIVE — KSPO DOME</span>
-      <h1 class="hero-title">ROAD TO<br><span>KSPO</span></h1>
-      <p class="hero-meta">2027.02.20 — OLYMPIC GYMNASTICS ARENA</p>
+      <div class="hero-top-row">
+        <span class="hero-tag">CNBLUE LIVE ARCHIVE</span>
+        <span class="hero-top-line" aria-hidden="true"></span>
+      </div>
+
+      <h1 class="hero-title">에바뛰콘</h1>
+
+      <div class="hero-bottom-row">
+        <span class="hero-sub">LIVE REPORT</span>
+        <span class="hero-bottom-line" aria-hidden="true"></span>
+        <!-- 4芒星キラキラアイコン -->
+        <svg class="hero-star" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+        </svg>
+      </div>
+
+      <p class="hero-meta">2027.02.20 — 02.21 | KSPO DOME</p>
     </header>
 
     <!-- LANE 01：開演前・会場入り -->
