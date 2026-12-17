@@ -10,6 +10,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Montserrat:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@700;900&display=swap" rel="stylesheet">
   
   <style>
+    @font-face {
+  font-family: 'HakgyoansimJiugaeR';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2307-2@1.0/HakgyoansimJiugaeR.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
     :root {
       --bg-white: #f8f9fa;
       --bg-soft: #eef4f9;
@@ -146,18 +153,38 @@
       background: linear-gradient(90deg, var(--blue-main) 0%, rgba(2, 132, 199, 0.35) 70%, transparent 100%);
     }
 
-    /* 中央：力強いハングルタイトル（斜体なし・上下余裕あり） */
+       /* タイトルと横2段テキストを横並びにするコンテナ */
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 4px 0 12px;
+      flex-wrap: wrap; /* 画面がすごく狭いときは自然に折り返す */
+    }
+
+    /* 中央：Hakgyoansim Jiugae フォント */
     .hero-title {
-      font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif;
-      font-size: clamp(46px, 14vw, 80px);
-      font-weight: 400;
+      font-family: 'HakgyoansimJiugaeR', 'Noto Sans KR', sans-serif;
+      font-size: clamp(38px, 11.5vw, 68px);
+      font-weight: normal; /* 専用フォントなので太字指定しない */
       font-style: normal;
-      line-height: 1.22;
+      line-height: 1.15;
       color: var(--navy-dark);
       letter-spacing: 0.02em;
-      transform: none;
-      padding: 4px 0;
-      margin: 2px 0 10px;
+      margin: 0;
+    }
+
+    /* 横に並べる細めの2段テキスト */
+    .hero-catch {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(10px, 2.7vw, 13px);
+      font-weight: 400; /* 細め */
+      line-height: 1.45;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      border-left: 1.5px solid var(--sky-main);
+      padding-left: 10px;
+      white-space: nowrap;
     }
 
     /* 下部：LIVE REPORT + 横線 + 4芒星 */
@@ -394,14 +421,21 @@
   <!-- メインコンテンツ -->
   <main class="container">
 
-    <!-- タイトルエリア -->
+        <!-- タイトルエリア -->
     <header class="hero" id="start">
       <div class="hero-top-row">
         <span class="hero-tag">CNBLUE LIVE ARCHIVE</span>
         <span class="hero-top-line" aria-hidden="true"></span>
       </div>
 
-      <h1 class="hero-title">에바뛰콘</h1>
+      <!-- タイトル＋横の2段テキスト -->
+      <div class="hero-title-row">
+        <h1 class="hero-title">에바뛰콘</h1>
+        <p class="hero-catch">
+          KEEP DREAMIN'<br>
+          KEEP RUNNIN'
+        </p>
+      </div>
 
       <div class="hero-bottom-row">
         <span class="hero-sub">LIVE REPORT</span>
@@ -411,6 +445,10 @@
           <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
         </svg>
       </div>
+
+      <p class="hero-meta">2027.02.20 — 02.21 | KSPO DOME</p>
+    </header>
+
 
       <p class="hero-meta">2027.02.20 — 02.21 | KSPO DOME</p>
     </header>
