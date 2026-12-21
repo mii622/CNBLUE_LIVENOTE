@@ -1,26 +1,27 @@
+
 /* =========================================================
    CNBLUE LIVE NOTE | COMMON CSS
    全ページ共通のベース・カラー・タイポグラフィ・共通パーツ
 ========================================================= */
 
 :root {
-  --brand-blue: #afcbda;
-  --brand-blue-deep: #789db5;
-  --brand-blue-dark: #456579;
-  --brand-blue-pale: #eaf2f6;
+  --brand-blue: #b9d3eb;
+  --brand-blue-deep: #91b6d8;
+  --brand-blue-dark: #536f8d;
+  --brand-blue-pale: #edf5fc;
 
-  --color-text: #344b5b;
-  --color-text-sub: #71818b;
-  --color-background: #f6f9fb;
+  --color-text: #344b63;
+  --color-text-sub: #748397;
+  --color-background: #f7faff;
   --color-surface: #ffffff;
-  --color-border: #e3edf2;
+  --color-border: #e8eff7;
 
   --font-main: "Noto Sans JP", sans-serif;
   --font-title: "Boogaloo", sans-serif;
 
   --radius-card: 16px;
-  --shadow-card: 0 5px 18px rgba(55, 85, 105, 0.07);
-  --shadow-card-hover: 0 9px 24px rgba(55, 85, 105, 0.11);
+  --shadow-card: 0 5px 18px rgba(75, 112, 150, 0.07);
+  --shadow-card-hover: 0 9px 24px rgba(75, 112, 150, 0.11);
 }
 
 /* BASE */
@@ -33,7 +34,7 @@ body {
   margin: 0;
   font-family: var(--font-main);
   color: var(--color-text);
-  background: linear-gradient(180deg, #fbfcfd 0%, var(--color-background) 100%);
+  background: linear-gradient(180deg, #fcfdff 0%, var(--color-background) 100%);
   line-height: 1.7;
 }
 
@@ -47,8 +48,7 @@ img {
   max-width: 100%;
 }
 
-/* HEADER TITLE
-   header.html 側で使用している場合も共通で適用 */
+/* HEADER TITLE */
 .main-title {
   position: relative;
   padding: 22px 0 10px;
@@ -102,7 +102,7 @@ img {
   overflow: hidden;
   margin-bottom: 14px;
   padding-bottom: 12px;
-  border: 1px solid var(--color-border);
+  border: none;
   border-radius: var(--radius-card);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
