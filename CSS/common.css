@@ -1,0 +1,176 @@
+/* =========================================================
+   CNBLUE LIVE NOTE | COMMON CSS
+   全ページ共通のベース・カラー・タイポグラフィ・共通パーツ
+========================================================= */
+
+:root {
+  --brand-blue: #afcbda;
+  --brand-blue-deep: #789db5;
+  --brand-blue-dark: #456579;
+  --brand-blue-pale: #eaf2f6;
+
+  --color-text: #344b5b;
+  --color-text-sub: #71818b;
+  --color-background: #f6f9fb;
+  --color-surface: #ffffff;
+  --color-border: #e3edf2;
+
+  --font-main: "Noto Sans JP", sans-serif;
+  --font-title: "Boogaloo", sans-serif;
+
+  --radius-card: 16px;
+  --shadow-card: 0 5px 18px rgba(55, 85, 105, 0.07);
+  --shadow-card-hover: 0 9px 24px rgba(55, 85, 105, 0.11);
+}
+
+/* BASE */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 18px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  color: var(--color-text);
+  background: linear-gradient(180deg, #fbfcfd 0%, var(--color-background) 100%);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  font-family: var(--font-main);
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* HEADER TITLE
+   header.html 側で使用している場合も共通で適用 */
+.main-title {
+  position: relative;
+  padding: 22px 0 10px;
+  color: var(--brand-blue-dark);
+  font-family: var(--font-title);
+  font-size: 28px;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.main-title::after {
+  display: block;
+  width: 68px;
+  height: 2px;
+  margin: 8px auto 0;
+  border-radius: 2px;
+  background: var(--brand-blue-deep);
+  content: "";
+  opacity: 0.65;
+}
+
+/* COMMON LAYOUT */
+.container {
+  width: 100%;
+  max-width: 900px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+/* SECTION HEADING */
+.section {
+  margin: 26px 4px 11px;
+  padding: 2px 0 2px 11px;
+  border-left: 3px solid var(--brand-blue-deep);
+  color: var(--brand-blue-dark);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  line-height: 1.5;
+}
+
+.section + .card {
+  margin-top: 8px;
+}
+
+/* COMMON CARD */
+.card {
+  overflow: hidden;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-1px);
+}
+
+.card-body {
+  padding: 14px;
+}
+
+.title {
+  font-family: var(--font-main);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sub {
+  margin-top: 4px;
+  color: var(--color-text-sub);
+  font-family: var(--font-main);
+  font-size: 12px;
+}
+
+/* COMMON OUTLINE BUTTON */
+.btn-outline {
+  display: block;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--brand-blue-deep);
+  border-radius: 999px;
+  color: var(--brand-blue-dark);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-outline:hover {
+  background: var(--brand-blue-deep);
+  color: #fff;
+}
+
+.btn-outline:active {
+  transform: scale(0.98);
+}
+
+/* ACCESSIBILITY */
+a:focus-visible {
+  outline: 2px solid var(--brand-blue-dark);
+  outline-offset: 3px;
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
