@@ -1,3 +1,4 @@
+
 /* =========================================================
    CNBLUE LIVE NOTE | HOME CSS
    HOMEページ専用レイアウト・カード・メニュー
@@ -42,7 +43,7 @@
   min-height: 64px;
   padding: 18px;
   overflow: hidden;
-  border: 1px solid rgba(120, 157, 181, 0.18);
+  border: none;
   border-radius: 16px;
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
@@ -57,7 +58,7 @@
 .special-card {
   margin-bottom: 10px;
   border: 0;
-  background: linear-gradient(125deg, #789db5 0%, #afcbda 100%);
+  background: linear-gradient(125deg, #91b6d8 0%, #b9d3eb 100%);
   color: #fff;
 }
 
@@ -130,17 +131,17 @@
   height: 58px;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(120, 157, 181, 0.13);
+  border: none;
   border-radius: 50%;
-  background: linear-gradient(145deg, #fff 0%, #eaf2f6 100%);
-  box-shadow: 0 4px 12px rgba(55, 85, 105, 0.08);
+  background: linear-gradient(145deg, #ffffff 0%, #edf5fc 100%);
+  box-shadow: 0 4px 12px rgba(75, 112, 150, 0.08);
   color: var(--brand-blue-dark);
   font-size: 21px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .quick-item:hover i {
-  box-shadow: 0 7px 16px rgba(55, 85, 105, 0.13);
+  box-shadow: 0 7px 16px rgba(75, 112, 150, 0.13);
   transform: translateY(-2px);
 }
 
@@ -157,8 +158,8 @@
 }
 
 .quick-item:nth-child(3) i {
-  background: linear-gradient(145deg, #f2fbfd, #e0f1f4);
-  color: #5b9aaa;
+  background: linear-gradient(145deg, #f3f9ff, #e3effb);
+  color: #648db8;
 }
 
 .quick-item:nth-child(4) i {
@@ -249,7 +250,7 @@
   margin-bottom: 14px;
   padding: 14px;
   overflow: hidden;
-  border: 1px solid #f0e5eb;
+  border: none;
   border-radius: 18px;
   background: linear-gradient(135deg, #fff 0%, #fff9fc 100%);
   box-shadow: var(--shadow-card);
