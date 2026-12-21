@@ -1,37 +1,48 @@
+
+/* ========================================
+   CNBLUE LIVE NOTE
+   2027 KSPO DOME ROADMAP
+   ======================================== */
+
+/* ---------- ロードマップ全体 ---------- */
+
 .kspo-roadmap-section {
   width: 100%;
-  margin: 24px 0 28px;
+  margin: 30px 0 28px;
   box-sizing: border-box;
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
 }
+
+/* ---------- 見出し ---------- */
 
 .roadmap-head {
   text-align: left;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .roadmap-title {
   text-align: left;
   font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: #6b7cff;
-  margin: 0 0 14px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #397FC4;
+  margin: 0 0 12px;
 }
 
 .roadmap-desc {
   text-align: left;
   font-size: 13px;
-  color: #8b93a3;
-  line-height: 1.7;
+  color: #536273;
+  line-height: 1.8;
   margin: 0;
 }
 
-/* トラックステージ：SVGがそのまま幅100%で高さ自動調整されるから枠ズレなし */
+/* ---------- トラック ---------- */
+
 .c-track-stage {
   position: relative;
   width: 100%;
-  margin: 8px 0 14px;
+  margin: 10px 0 14px;
 }
 
 .c-track-svg {
@@ -41,86 +52,100 @@
   overflow: hidden;
 }
 
+/* SVG内のスタート・ゴール表示 */
+
 .svg-track-label {
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
   font-size: 12px;
   font-weight: 700;
-  fill: #5b78c7;
+  fill: #397FC4;
   letter-spacing: 1px;
 }
 
 .svg-goal-label {
-  fill: #6b7cff;
+  fill: #245B91;
 }
 
-/* SVG内ハードルグループ */
+/* ---------- ハードル ---------- */
+
 .svg-hurdle-btn {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
+/* ハードルのバー */
+
 .svg-hurdle-bar {
-  stroke: #3f4655;
-  stroke-width: 1.5;
+  stroke: #397FC4;
+  stroke-width: 1.8;
   transition: opacity 0.2s ease;
 }
 
 .svg-hurdle-leg {
-  stroke: #6f8299;
+  stroke: #6F91B3;
   stroke-width: 2.5;
   stroke-linecap: round;
 }
 
 .svg-hurdle-foot {
-  stroke: #6f8299;
+  stroke: #6F91B3;
   stroke-width: 2.5;
   stroke-linecap: round;
 }
 
+/* ハードルのラベル */
+
 .svg-hurdle-pill {
-  fill: #ffffff;
-  stroke: #7d96ff;
+  fill: #FFFFFF;
+  stroke: #78B8F5;
   stroke-width: 1.5;
 }
 
 .svg-hurdle-label {
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
   font-size: 11px;
   font-weight: 700;
-  fill: #3f4655;
+  fill: #465363;
 }
 
-/* 選択中ハードルのリング */
+/* 選択中のハードル */
+
 .svg-hurdle-active-ring {
   fill: none;
-  stroke: #6b7cff;
+  stroke: #397FC4;
   stroke-width: 2.5;
   stroke-dasharray: 4 3;
 }
 
 /* クリア済みハードル */
+
 .svg-hurdle-btn.is-cleared .svg-hurdle-pill {
-  fill: #eef7ff;
-  stroke: #6cb4ee;
+  fill: #EAF5FF;
+  stroke: #78B8F5;
 }
 
 .svg-hurdle-btn.is-cleared .svg-hurdle-label {
-  fill: #3a6ea5;
+  fill: #245B91;
 }
 
-/* 詳細カード（元の .card と完全一致） */
-/* 詳細カード（下のガイドカードと同じ左寄せ・余白） */
+/* ---------- ハードル詳細カード ---------- */
+
 .hurdle-detail-card {
   width: 100%;
-  background: #fff;
-  border-radius: 16px;
   padding: 18px 20px;
   margin-bottom: 10px;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.05);
-  border: 1px solid #f3f4f6;
+
+  background: #FFFFFF;
+  border: 1px solid #E8EEF4;
+  border-radius: 16px;
+
+  box-shadow: 0 4px 14px rgba(45, 73, 102, 0.055);
+
   text-align: left;
   box-sizing: border-box;
 }
+
+/* 日付・ステータス */
 
 .detail-meta {
   display: flex;
@@ -133,60 +158,116 @@
 .detail-timing {
   font-size: 12px;
   font-weight: 700;
-  color: #6b7cff;
+  color: #397FC4;
 }
 
 .detail-status {
   font-size: 11px;
   font-weight: 700;
   padding: 3px 10px;
+
   border-radius: 999px;
-  background: #eef4ff;
-  color: #6b7cff;
+  background: #F0F6FC;
+  color: #397FC4;
 }
+
 .detail-status.is-cleared {
-  background: #e6f3ff;
-  color: #1492ff;
+  background: #E8F6EF;
+  color: #4D9975;
 }
+
+/* タイトル */
 
 .detail-title {
   text-align: left;
   font-size: 15px;
   font-weight: 700;
-  color: #3f4655;
-  margin: 0 0 8px 0;
+  color: #263F5C;
+  line-height: 1.6;
+  margin: 0 0 8px;
 }
+
+/* ToDoリスト */
 
 .detail-todos {
   text-align: left;
   margin: 0;
   padding-left: 18px;
+
   font-size: 13px;
-  color: #666;
-  line-height: 1.75;
+  color: #465363;
+  line-height: 1.8;
 }
+
 .detail-todos li {
   text-align: left;
   margin-bottom: 4px;
 }
+
 .detail-todos li:last-child {
   margin-bottom: 0;
 }
 
-/* テスト用バー */
+/* ---------- テスト用バー ---------- */
+
 .debug-bar {
   margin-top: 10px;
   text-align: center;
   font-size: 11px;
-  color: #888;
+  color: #8796A6;
 }
+
 .debug-bar button {
+  font-family: inherit;
   font-size: 11px;
-  padding: 3px 8px;
+  padding: 4px 10px;
   margin: 0 2px;
-  border: 1px solid #e5e7eb;
+
+  border: 1px solid #E3EAF1;
   border-radius: 999px;
-  background: #fff;
-  color: #666;
+  background: #FFFFFF;
+  color: #627080;
+
   cursor: pointer;
+}
+
+.debug-bar button:hover {
+  background: #F3F8FD;
+  border-color: #B9D9F5;
+}
+
+/* ---------- スマートフォン ---------- */
+
+@media screen and (max-width: 600px) {
+
+  .kspo-roadmap-section {
+    margin: 26px 0 26px;
+  }
+
+  .roadmap-title {
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+
+  .roadmap-desc {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .c-track-stage {
+    margin: 8px 0 12px;
+  }
+
+  .hurdle-detail-card {
+    padding: 16px 18px;
+    border-radius: 16px;
+  }
+
+  .detail-title {
+    font-size: 14px;
+  }
+
+  .detail-todos {
+    font-size: 13px;
+  }
 }
