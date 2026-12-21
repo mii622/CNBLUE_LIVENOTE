@@ -1,18 +1,21 @@
 
 /* =========================================================
    CNBLUE LIVE NOTE | HOME CSS
-   HOMEページ専用レイアウト・カード・メニュー
+   HOMEページ専用デザイン
 ========================================================= */
 
-/* INTRO */
+/* INTRO
+   説明文を短く、ロゴの延長として見せる */
 .site-subtitle {
-  max-width: 90%;
-  margin: 12px auto 14px;
-  color: var(--color-text-sub);
-  font-family: var(--font-main);
-  font-size: 0.88rem;
-  line-height: 1.9;
+  max-width: 100%;
+  margin: 2px auto 22px;
+  color: var(--brand-blue-dark);
+  font-family: var(--font-title);
+  font-size: 13px;
+  letter-spacing: 2.5px;
+  line-height: 1.5;
   text-align: center;
+  opacity: 0.85;
 }
 
 /* HERO */
@@ -26,48 +29,83 @@
 .hero img {
   display: block;
   width: 100%;
-  height: 90%;
+  height: 100%;
   object-fit: cover;
 }
 
-/* KSPO FEATURE */
+/* KSPO FEATURE
+   HOMEのメインコンテンツとして大きく見せる */
 .top-menu {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin: 16px;
+  margin: 24px 0 34px;
 }
 
 .menu-card {
+  position: relative;
   display: block;
-  min-height: 64px;
-  padding: 18px;
+  min-height: 72px;
+  box-sizing: border-box;
+  padding: 20px 22px;
   overflow: hidden;
   border: none;
-  border-radius: 16px;
-  background: var(--color-surface);
+  border-radius: 14px;
+  background: #fff;
   box-shadow: var(--shadow-card);
   color: inherit;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
 }
 
 .menu-card:active {
   transform: scale(0.985);
 }
 
+/* SPECIAL FEATURE */
 .special-card {
-  margin-bottom: 10px;
-  border: 0;
-  background: linear-gradient(125deg, #91b6d8 0%, #b9d3eb 100%);
+  min-height: 140px;
+  margin-bottom: 0;
+  padding: 22px 24px;
+  background: linear-gradient(
+    115deg,
+    #91b6d8 0%,
+    #b9d3eb 100%
+  );
   color: #fff;
 }
 
+.special-card::after {
+  position: absolute;
+  right: 20px;
+  bottom: -35px;
+  color: rgba(255, 255, 255, 0.16);
+  content: "SEOUL";
+  font-family: var(--font-title);
+  font-size: 76px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.special-card .menu-title {
+  position: relative;
+  z-index: 1;
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+
 .special-card .menu-sub {
-  color: rgba(255, 255, 255, 0.94);
+  position: relative;
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.95);
 }
 
 .menu-title {
-  margin-bottom: 4px;
+  margin-bottom: 5px;
   font-size: 16px;
   font-weight: 700;
   line-height: 1.5;
@@ -80,34 +118,39 @@
 }
 
 .days-badge {
+  position: relative;
+  z-index: 1;
   display: inline-block;
-  margin-bottom: 9px;
+  margin-bottom: 10px;
   padding: 4px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
-  font-size: 11px;
+  background: rgba(255, 255, 255, 0.17);
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.8px;
+  letter-spacing: 1px;
 }
 
-/* QUICK MENU */
+/* QUICK MENU
+   カードではなく、アイコンナビゲーション */
 .quick-menu {
-  margin: 30px 0;
+  margin: 38px 0 42px;
 }
 
 .quick-menu h2 {
-  margin-bottom: 14px;
+  margin: 0 0 20px;
   color: var(--brand-blue-dark);
-  font-size: 14px;
-  letter-spacing: 1.8px;
+  font-family: var(--font-title);
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: 2px;
 }
 
 .quick-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px 12px;
-  padding: 0 14px;
+  gap: 22px 12px;
+  padding: 0 8px;
 }
 
 .quick-item {
@@ -115,7 +158,7 @@
   flex-direction: column;
   align-items: center;
   gap: 9px;
-  padding: 8px 0;
+  padding: 4px 0;
   color: var(--color-text);
   text-align: center;
   transition: transform 0.2s ease;
@@ -127,83 +170,91 @@
 
 .quick-item i {
   display: flex;
-  width: 58px;
-  height: 58px;
+  width: 56px;
+  height: 56px;
   align-items: center;
   justify-content: center;
   border: none;
   border-radius: 50%;
-  background: linear-gradient(145deg, #ffffff 0%, #edf5fc 100%);
-  box-shadow: 0 4px 12px rgba(75, 112, 150, 0.08);
+  background: var(--brand-blue-pale);
   color: var(--brand-blue-dark);
   font-size: 21px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .quick-item:hover i {
-  box-shadow: 0 7px 16px rgba(75, 112, 150, 0.13);
-  transform: translateY(-2px);
+  background: #dceafa;
+  transform: translateY(-3px);
 }
 
 .quick-item span {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   line-height: 1.45;
 }
 
-/* Keep a hint of the original individual icon colors */
+/* ORIGINAL ACCENT COLORS */
 .quick-item:nth-child(2) i {
-  background: linear-gradient(145deg, #fffaf1, #f8edda);
+  background: #fbf3e7;
   color: #b88742;
 }
 
 .quick-item:nth-child(3) i {
-  background: linear-gradient(145deg, #f3f9ff, #e3effb);
+  background: #e9f3fc;
   color: #648db8;
 }
 
 .quick-item:nth-child(4) i {
-  background: linear-gradient(145deg, #f5faf5, #e7f1e8);
+  background: #edf4ed;
   color: #6c9877;
 }
 
 .quick-item:nth-child(5) i {
-  background: linear-gradient(145deg, #fff7fa, #f6e8ef);
+  background: #f8edf2;
   color: #bd7898;
 }
 
 .quick-item:nth-child(6) i {
-  background: linear-gradient(145deg, #f7f8f9, #e9edef);
+  background: #eef1f4;
   color: #52616a;
 }
 
-/* LIVE LIST */
+/* LIVE LIST
+   写真と文字を組み合わせた編集的なリスト */
 .live-list {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 7px 12px 14px;
+  gap: 0;
+  padding: 0;
 }
 
 .live-item {
   display: flex;
   align-items: center;
-  gap: 13px;
-  padding: 10px;
-  border-radius: 12px;
-  transition: background 0.2s ease, transform 0.2s ease;
+  gap: 16px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  transition: background 0.2s ease;
+}
+
+.live-item:first-child {
+  padding-top: 4px;
+}
+
+.live-item:last-child {
+  border-bottom: none;
 }
 
 .live-item:hover {
-  background: var(--brand-blue-pale);
-  transform: translateX(2px);
+  background: transparent;
 }
 
 .live-item img {
-  width: 110px;
-  height: 72px;
-  flex: 0 0 110px;
-  border-radius: 9px;
+  width: 118px;
+  height: 78px;
+  flex: 0 0 118px;
+  border-radius: 7px;
   object-fit: cover;
 }
 
@@ -223,50 +274,56 @@
   color: var(--color-text);
   font-size: 13px;
   font-weight: 700;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .live-sub {
-  margin-top: 5px;
+  margin-top: 6px;
   color: var(--brand-blue-dark);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
+  letter-spacing: 0.4px;
 }
 
-/* Small content cards */
+/* SMALL CONTENT
+   余計な箱をつくらず、テキストを読みやすく */
 .small-card {
-  padding: 15px 16px 16px;
+  padding: 2px 0 8px;
   color: var(--color-text);
   font-size: 13px;
-  line-height: 1.85;
+  line-height: 1.9;
 }
 
-/* QUIZ */
+/* QUIZ
+   ここだけ少し違う表情のアクセントブロック */
 .quiz-card {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 14px;
-  padding: 14px;
+  gap: 16px;
+  margin: 12px 0 24px;
+  padding: 16px;
   overflow: hidden;
   border: none;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #fff 0%, #fff9fc 100%);
-  box-shadow: var(--shadow-card);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  border-radius: 14px;
+  background: linear-gradient(
+    120deg,
+    #fff 0%,
+    #fff7fa 100%
+  );
+  box-shadow: 0 4px 16px rgba(160, 105, 135, 0.07);
+  transition: transform 0.2s ease;
 }
 
 .quiz-card:hover {
-  box-shadow: var(--shadow-card-hover);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .quiz-card img {
   width: 88px;
   aspect-ratio: 1 / 1;
   flex: 0 0 88px;
-  border-radius: 14px;
+  border-radius: 10px;
   object-fit: cover;
 }
 
@@ -276,23 +333,25 @@
 }
 
 .quiz-label {
-  margin: 0 0 10px;
-  color: var(--color-text);
-  font-size: 12px;
+  margin: 0 0 8px;
+  color: var(--color-text-sub);
+  font-size: 11px;
   line-height: 1.7;
 }
 
 .quiz-title {
   margin-bottom: 10px;
   overflow: hidden;
+  color: var(--color-text);
   font-size: 14px;
+  font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .quiz-btn {
   display: inline-block;
-  padding: 8px 13px;
+  padding: 7px 13px;
   border: 1px solid #bd7898;
   border-radius: 999px;
   color: #a65f82;
@@ -311,7 +370,7 @@
 
 /* SNS */
 .sns-text {
-  margin: 0 0 13px;
+  margin: 0 0 14px;
   color: var(--color-text-sub);
   font-family: var(--font-main);
   font-size: 12px;
@@ -323,18 +382,18 @@
   align-items: center;
   gap: 8px;
   margin: 3px 5px 3px 0;
-  padding: 9px 14px;
+  padding: 9px 15px;
   border-radius: 999px;
-  background: #20272c;
+  background: #26313b;
   color: #fff;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   text-decoration: none;
   transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .sns-button:hover {
-  background: #000;
+  background: #111a22;
   transform: translateY(-2px);
 }
 
@@ -357,26 +416,45 @@
     min-height: 180px;
   }
 
+  .top-menu {
+    margin: 20px 0 30px;
+  }
+
+  .special-card {
+    min-height: 132px;
+    padding: 19px 20px;
+  }
+
+  .special-card::after {
+    right: 12px;
+    bottom: -22px;
+    font-size: 62px;
+  }
+
+  .quick-menu {
+    margin: 32px 0 36px;
+  }
+
   .quick-grid {
-    gap: 13px 8px;
-    padding: 0 8px;
+    gap: 19px 8px;
+    padding: 0 4px;
   }
 
   .quick-item i {
-    width: 54px;
-    height: 54px;
-    font-size: 20px;
+    width: 52px;
+    height: 52px;
+    font-size: 19px;
   }
 
   .live-item {
-    gap: 10px;
-    padding: 8px 6px;
+    gap: 12px;
+    padding: 12px 2px;
   }
 
   .live-item img {
-    width: 96px;
-    height: 66px;
-    flex-basis: 96px;
+    width: 98px;
+    height: 68px;
+    flex-basis: 98px;
   }
 
   .live-title {
@@ -384,7 +462,7 @@
   }
 
   .quiz-card {
-    gap: 11px;
+    gap: 12px;
     padding: 12px;
   }
 
