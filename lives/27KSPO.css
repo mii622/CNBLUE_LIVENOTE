@@ -839,3 +839,90 @@ body {
     letter-spacing: 3px;
   }
 }
+
+/* ========================================
+   KSPO DESIGN TUNING
+   ======================================== */
+
+/* ---------- タイトル ---------- */
+
+.tour-name {
+  font-family: "M PLUS 1p", "Noto Sans JP", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  line-height: 1.45;
+  color: #263F5C;
+
+  display: inline-block;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+/* タイトル下のアクセントライン */
+.tour-name::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+
+  width: 48px;
+  height: 3px;
+  border-radius: 999px;
+  background: #78B8F5;
+}
+
+/* ---------- 6個のショートカット ---------- */
+
+.live-toolbar {
+  margin: 30px 0 34px;
+  padding: 12px 0 18px;
+}
+
+.live-toolbar-grid {
+  row-gap: 30px;
+}
+
+/* ---------- 持ち物追加ボタン ---------- */
+
+#addBtn {
+  background: #397FC4;
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 3px 8px rgba(57, 127, 196, 0.18);
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#addBtn:hover {
+  background: #245B91;
+  box-shadow: 0 5px 12px rgba(57, 127, 196, 0.22);
+}
+
+#addBtn:active {
+  transform: scale(0.97);
+}
+
+#addBtn:focus-visible {
+  outline: 2px solid #78B8F5;
+  outline-offset: 3px;
+}
+
+/* ---------- スマートフォン ---------- */
+
+@media screen and (max-width: 600px) {
+  .live-toolbar {
+    padding: 14px 0 20px;
+  }
+
+  .live-toolbar-grid {
+    row-gap: 28px;
+  }
+
+  .tour-name {
+    letter-spacing: 0.3px;
+    padding-bottom: 9px;
+  }
+}
