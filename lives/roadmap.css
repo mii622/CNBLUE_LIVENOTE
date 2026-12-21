@@ -4,11 +4,14 @@
    2027 KSPO DOME ROADMAP
    ======================================== */
 
+
 /* ---------- ロードマップ全体 ---------- */
 
 .kspo-roadmap-section {
   width: 100%;
-  margin: 30px 0 28px;
+  margin: 42px 0 30px;
+  padding-top: 24px;
+  border-top: 1px solid #E5EDF5;
   box-sizing: border-box;
   font-family: "Noto Sans JP", sans-serif;
 }
@@ -17,7 +20,7 @@
 
 .roadmap-head {
   text-align: left;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .roadmap-title {
