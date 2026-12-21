@@ -1,20 +1,33 @@
-
 /* =========================
    HERO
 ========================= */
 
 .hero {
-  width: min(100% - 32px, 1100px);
-  margin: 18px auto 0;
+  width: 100%;
+  margin: 0 auto;
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: 0;
 }
 
 .hero img {
+  display: block;
   width: 100%;
   height: clamp(210px, 34vw, 390px);
   object-fit: cover;
   object-position: center;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .hero {
+    width: 100%;
+    margin-top: 0;
+    border-radius: 0;
+  }
+
+  .hero img {
+    height: 220px;
+  }
 }
 
 /* =========================
