@@ -11,8 +11,9 @@
   --color-surface: #ffffff;
   --color-border: #e4edf6;
 
-  --font-main: "Noto Sans JP", sans-serif;
-  --font-display: "Boogaloo", cursive;
+  
+--font-main: "Noto Sans JP", sans-serif;
+--font-display: "Noto Sans JP", sans-serif;
 
   --radius-small: 10px;
   --radius-medium: 16px;
