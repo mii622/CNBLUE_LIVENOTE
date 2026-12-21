@@ -886,3 +886,42 @@ body {
   display: none !important;
   content: none !important;
 }
+/* ========================================
+   KSPO SECTION LABELS
+   INDEX / GUIDE
+======================================== */
+
+.toolbar-section-label,
+.ks-guide-title {
+  display: table;
+  width: max-content;
+  max-width: 100%;
+  box-sizing: border-box;
+
+  margin: 0 0 18px;
+  margin-left: calc((100vw - 100%) / -2);
+
+  padding: 10px 30px 10px
+    calc((100vw - 100%) / 2 + 20px);
+
+  background: #E5F2FF;
+  color: #245B91;
+
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1.6;
+
+  border-radius: 0;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - 16px) 100%,
+    0 100%
+  );
+}
+
+/* INDEXの余白 */
+.toolbar-section-label {
+  margin-bottom: 22px;
+}
