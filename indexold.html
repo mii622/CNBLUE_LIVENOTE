@@ -1,14 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description"
-content="CNBLUEのライブに参加する全ての人向け、会場情報やグッズ計算、おすすめ曲などのまとめサイト。初めてでも楽しめる！">
+<meta name="description" content="CNBLUEのライブ情報、セトリ、会場情報、グッズ計算や初心者向けガイドをまとめた非公式ファンサイト。">
 
 <!-- OGP -->
 <meta property="og:title" content="HOME | CNBLUE LIVE NOTE">
-<meta property="og:description" content=HOME">
+<meta property="og:description" content="CNBLUEのライブをもっと楽しむための情報ノート。">
 <meta property="og:image" content="https://mii622.github.io/CNBLUE_LIVENOTE/images/ogp/top.jpg">
 <meta property="og:url" content="https://mii622.github.io/CNBLUE_LIVENOTE/index.html">
 <meta property="og:type" content="website">
@@ -16,28 +16,28 @@ content="CNBLUEのライブに参加する全ての人向け、会場情報や�
 <!-- Twitter/X -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="HOME | CNBLUE LIVE NOTE">
-<meta name="twitter:description" content="HOME">
+<meta name="twitter:description" content="CNBLUEのライブをもっと楽しむための情報ノート。">
 <meta name="twitter:image" content="https://mii622.github.io/CNBLUE_LIVENOTE/images/ogp/top.jpg">
 
-   <!-- Google tag (gtag.js) -->
+<!-- Google tag -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QZG2G4761S"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-QZG2G4761S');
 </script>
+
 <link rel="manifest" href="/CNBLUE_LIVENOTE/manifest.json">
-<meta name="theme-color" content="#afcbda">
+<meta name="theme-color" content="#b9d3eb">
 <title>CNBLUE LIVE NOTE</title>
 
-<!-- フォント -->
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Boogaloo&display=swap" rel="stylesheet">
-<!-- アイコン -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Boogaloo&display=swap" rel="stylesheet">
+
+<!-- Icons -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <link rel="stylesheet" href="CSS/common.css">
@@ -46,223 +46,269 @@ content="CNBLUEのライブに参加する全ての人向け、会場情報や�
 
 <body>
 
-<!-- ヘッダー読み込み -->
 <div id="header"></div>
 
+<main>
+
   <!-- HERO -->
-  <div class="hero">
-    <img src="images/top.jpg">
+  <section class="hero">
+    <img src="images/top.jpg" alt="CNBLUE LIVE NOTE">
+  </section>
+
+  <div class="home-intro">
+    <p class="intro-kicker">WELCOME TO CNBLUE LIVE NOTE</p>
+    <h1>CNBLUEのライブを、もっと楽しもう。</h1>
+    <p class="intro-text">
+      ライブ情報やセトリ、会場メモ、準備に役立つツールなど。<br class="pc-only">
+      BOICE目線で、ゆるくまとめている非公式ファンサイトです。
+    </p>
   </div>
-   
-      
-<h1 class="site-subtitle">
-CNBLUEのライブ情報、セトリ、初心者向けガイドなどを
-ゆるくまとめている非公式ファンサイトです♡
-</h1>
-<section class="top-menu">
 
- <a href="lives/27KSPO.html"
-   class="menu-card special-card">
-<div id="days-left" class="days-badge"></div>
-  <div class="menu-title">
-    #CNBLUEとKSPOに行こう </div>
-  <div class="menu-sub">
-    KSPO DOME公演に向けて一緒に準備する →</div>
- </a>
-</section>
-   
-<!-- Quick Menu -->
-<div class="container">
-  <!-- LIVE -->
-  <div class="section"">QUICK MENU</div>
-  <div class="quick-grid">
-    <a href="#live" class="quick-item">
-      <i class="fa-solid fa-music"></i>
-      <span>ライブ情報</span>
+  <!-- KSPO FEATURE -->
+  <section class="feature-wrap">
+    <a href="lives/27KSPO.html" class="kspo-feature">
+      <div class="kspo-topline">
+        <span class="kspo-tag">SPECIAL PROJECT</span>
+        <span class="kspo-edition">SEOUL · 2027</span>
+      </div>
+
+      <div class="kspo-main">
+        <p class="kspo-eyebrow">LET'S GO TO</p>
+        <h2>SEOUL</h2>
+        <p class="kspo-title">#CNBLUEとKSPOに行こう</p>
+        <p class="kspo-description">
+          KSPO DOME公演に向けて、一緒に準備しよう！
+        </p>
+      </div>
+
+      <div class="kspo-bottom">
+        <div id="days-left" class="days-badge"></div>
+        <span class="kspo-link">CHECK THE GUIDE <i class="fa-solid fa-arrow-right"></i></span>
+      </div>
+      <span class="kspo-deco" aria-hidden="true">SEOUL</span>
     </a>
+  </section>
 
-    <a href="#goods" class="quick-item">
-      <i class="fa-solid fa-calculator"></i>
-      <span>グッズ計算</span>
-    </a>
+  <!-- QUICK ACCESS -->
+  <section class="home-section quick-section">
+    <div class="section-heading">
+      <div>
+        <p class="section-en">QUICK ACCESS</p>
+        <h2>目的から探す</h2>
+      </div>
+      <p class="section-note">気になるコンテンツへすぐアクセス</p>
+    </div>
 
-    <a href="#venues" class="quick-item">
-      <i class="fa-solid fa-location-dot"></i>
-      <span>会場メモ</span>
-    </a>
-
-     <a href="#packing" class="quick-item">
-      <i class="fa-solid fa-suitcase"></i>
-      <span>持ち物リスト</span>
-     </a>
-
-    <a href="#guide" class="quick-item">
-      <i class="fa-solid fa-circle-question"></i>
-      <span>初心者ガイド</span>
-    </a>
-
-    <a href="#sns" class="quick-item">
-      <i class="fa-brands fa-x-twitter"></i>
-      <span>SNS</span>
-    </a>
-  </div>
-</div>
-</section>
-
-<div class="container">
-  <!-- LIVE -->
-  <div id="live" class="section">LIVE</div>
-  <div class="card">
-<div class="live-list">
-    <a href="/CNBLUE_LIVENOTE/lives/26kingdom.html" class="live-item">
-        <img src="images/26kingdom.jpg" class="kingdom-image">
-        <div class="live-text">
-          <div class="live-title">2026 FNC KINGDOM-THE FLOATING BAZAAR-</div>
-          <div class="live-sub">公演情報</div>
-        </div>
-    </a>
-         <a href="/CNBLUE_LIVENOTE/lives/UVERCN2026.html" class="live-item">
-        <img src="images/UVERCN2026.jpg">
-        <div class="live-text">
-          <div class="live-title">UVERworld LIVE 2026 at LaLa arena TOKYO-BAY<br>
-         UVERworld&CNBLUE</div>
-          <div class="live-sub">セトリ・レポ</div>
-        </div>
+    <nav class="quick-grid" aria-label="コンテンツメニュー">
+      <a href="#live" class="quick-item">
+        <span class="quick-icon"><i class="fa-solid fa-music"></i></span>
+        <span class="quick-label">ライブ情報</span>
+        <span class="quick-arrow">→</span>
       </a>
-         <a href="/CNBLUE_LIVENOTE/lives/FULLCIRCLE.html" class="live-item">
-        <img src="images/FULLCIRCLE.jpg">
+
+      <a href="#goods" class="quick-item">
+        <span class="quick-icon"><i class="fa-solid fa-calculator"></i></span>
+        <span class="quick-label">グッズ計算</span>
+        <span class="quick-arrow">→</span>
+      </a>
+
+      <a href="#venues" class="quick-item">
+        <span class="quick-icon"><i class="fa-solid fa-location-dot"></i></span>
+        <span class="quick-label">会場メモ</span>
+        <span class="quick-arrow">→</span>
+      </a>
+
+      <a href="#packing" class="quick-item">
+        <span class="quick-icon"><i class="fa-solid fa-suitcase"></i></span>
+        <span class="quick-label">持ち物リスト</span>
+        <span class="quick-arrow">→</span>
+      </a>
+
+      <a href="#guide" class="quick-item">
+        <span class="quick-icon"><i class="fa-solid fa-circle-question"></i></span>
+        <span class="quick-label">初心者ガイド</span>
+        <span class="quick-arrow">→</span>
+      </a>
+
+      <a href="#sns" class="quick-item">
+        <span class="quick-icon"><i class="fa-brands fa-x-twitter"></i></span>
+        <span class="quick-label">SNS</span>
+        <span class="quick-arrow">→</span>
+      </a>
+    </nav>
+  </section>
+
+  <!-- LIVE -->
+  <section id="live" class="home-section">
+    <div class="section-heading">
+      <div>
+        <p class="section-en">LIVE ARCHIVE</p>
+        <h2>ライブ情報</h2>
+      </div>
+      <a href="/CNBLUE_LIVENOTE/lives/list.html" class="heading-link">
+        ALL LIVE <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="live-list">
+
+      <a href="/CNBLUE_LIVENOTE/lives/26kingdom.html" class="live-item">
+        <img src="images/26kingdom.jpg" alt="2026 FNC KINGDOM">
         <div class="live-text">
-          <div class="live-title">CNBLUE AUTMN TOUR 2026 -FULL CIRCLE-</div>
-          <div class="live-sub">セトリ・レポ</div>
+          <span class="live-category">LIVE INFORMATION</span>
+          <h3>2026 FNC KINGDOM<br>THE FLOATING BAZAAR</h3>
+          <p>公演情報</p>
         </div>
-   </a>
+        <span class="item-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+      </a>
 
-    <a href="/CNBLUE_LIVENOTE/lives/list.html" class="btn-outline">
-      一覧を見る →
-    </a>
-     </div>
-     </div>
+      <a href="/CNBLUE_LIVENOTE/lives/UVERCN2026.html" class="live-item">
+        <img src="images/UVERCN2026.jpg" alt="UVERworld and CNBLUE">
+        <div class="live-text">
+          <span class="live-category">LIVE REPORT</span>
+          <h3>UVERworld LIVE 2026<br>UVERworld &amp; CNBLUE</h3>
+          <p>セトリ・レポ</p>
+        </div>
+        <span class="item-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+      </a>
 
-  <!-- GOODS -->
-  <div id="goods" class="section">GOODS</div>
+      <a href="/CNBLUE_LIVENOTE/lives/FULLCIRCLE.html" class="live-item">
+        <img src="images/FULLCIRCLE.jpg" alt="CNBLUE FULL CIRCLE">
+        <div class="live-text">
+          <span class="live-category">LIVE REPORT</span>
+          <h3>CNBLUE AUTUMN TOUR 2026<br>FULL CIRCLE</h3>
+          <p>セトリ・レポ</p>
+        </div>
+        <span class="item-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+      </a>
 
-  <div class="card small-card">
-    グッズ一覧と合計金額が計算できます!
-    <a href="/CNBLUE_LIVENOTE/Goods/index.html" class="btn-outline">
-      グッズ計算ツールはこちら →
-    </a>
-  </div>
+    </div>
+  </section>
 
-  <!-- VENUE -->
-  <div id="venues" class="section">VENUE</div>
+  <!-- TOOLS -->
+  <section class="home-section tools-section">
+    <div class="section-heading">
+      <div>
+        <p class="section-en">LIVE TOOLS</p>
+        <h2>ライブの準備に</h2>
+      </div>
+      <p class="section-note">参加前の準備をもっと便利に</p>
+    </div>
 
-  <div class="card small-card">
-    近くのカフェやアクセス情報など、実際に足を運んだオタク視点でのポイントをまとめています◎
-     <a href="/CNBLUE_LIVENOTE/venues/index.html" class="btn-outline">
-      会場まとめはこちら →
-        </a>
-  </div>
+    <div class="tools-grid">
 
-   <!-- PACKING -->
-  <div id="packing" class="section">PACKING LIST</div>
+      <a href="/CNBLUE_LIVENOTE/Goods/index.html" id="goods" class="tool-item">
+        <span class="tool-icon"><i class="fa-solid fa-calculator"></i></span>
+        <span class="tool-number">01 / GOODS</span>
+        <h3>グッズ計算</h3>
+        <p>グッズ一覧と合計金額をかんたん計算！</p>
+        <span class="tool-link">ツールを使う <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
 
-  <div class="card small-card">
-    自分だけの持ち物リストを作成できます📋ライブページがない公演も対応！
-     <a href="/CNBLUE_LIVENOTE/packing/index.html" class="btn-outline">
-      持ち物リストをつくる →
-        </a>
-  </div>
+      <a href="/CNBLUE_LIVENOTE/venues/index.html" id="venues" class="tool-item">
+        <span class="tool-icon"><i class="fa-solid fa-map-location-dot"></i></span>
+        <span class="tool-number">02 / VENUE</span>
+        <h3>会場メモ</h3>
+        <p>アクセスや近くのカフェなど、実際に足を運んだオタク目線の情報。</p>
+        <span class="tool-link">会場を探す <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
 
-  <!-- GUIDE -->
-  <div id="guide" class="section">GUIDE</div>
+      <a href="/CNBLUE_LIVENOTE/packing/index.html" id="packing" class="tool-item">
+        <span class="tool-icon"><i class="fa-solid fa-suitcase"></i></span>
+        <span class="tool-number">03 / PACKING</span>
+        <h3>持ち物リスト</h3>
+        <p>自分だけの持ち物リストを作成。ライブページがない公演にも対応！</p>
+        <span class="tool-link">リストをつくる <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
 
-  <div class="card small-card">
-    CNBLUEのライブに初めて行く!という方へ、ライブが3倍楽しくなるポイントをまとめました♡
-    <a href="/CNBLUE_LIVENOTE/guide/first.html" class="btn-outline">
-      CNBLUE初心者ガイド →
-    </a>
-<br>
-     FNC BAND KINGDOMが初めての方へ、ここさえ押さえればOK!なポイントをまとめました🎸
-    <a href="/CNBLUE_LIVENOTE/guide/bandkingdom.html" class="btn-outline">
-      FNC BAND KINGDOMガイド →
-    </a>
-<br>
-     他にも、ライブに何度も参加しているファンならではの視点でまとめたガイドを随時更新中です！
-   <a href="/CNBLUE_LIVENOTE/guide/index.html" class="btn-outline">
-      その他のガイドはこちら →
-        </a>
-  </div>
+      <a href="/CNBLUE_LIVENOTE/guide/first.html" id="guide" class="tool-item">
+        <span class="tool-icon"><i class="fa-solid fa-book-open"></i></span>
+        <span class="tool-number">04 / GUIDE</span>
+        <h3>初心者ガイド</h3>
+        <p>初めてのライブでも大丈夫。楽しむためのポイントをまとめました。</p>
+        <span class="tool-link">ガイドを読む <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
 
-<!-- VENUE -->
-   <div id="diagnosis" class="section">CNBLUE for Your Mood</div>
-  <div class="quiz-card">
-  <img src="images/quiz.jpg" alt="CNBLUE Quiz">
+    </div>
 
-  <div class="quiz-content">
-    <p class="quiz-label">5つの質問に答えると、今のあなたの気分にぴったりのCNBLUEが見つかります🩵</p>
+    <div class="guide-more">
+      <div>
+        <span class="guide-more-label">MORE GUIDES</span>
+        <p>FNC BAND KINGDOMや、ライブ参加に役立つガイドも更新中！</p>
+      </div>
+      <a href="/CNBLUE_LIVENOTE/guide/bandkingdom.html">BAND KINGDOMガイド</a>
+      <a href="/CNBLUE_LIVENOTE/guide/index.html">その他のガイド <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </section>
 
-    <a href="/CNBLUE_LIVENOTE/diagnosis/index.html"
-       class="quiz-btn">
-      さっそく診断してみる →
-    </a>
-  </div>
-     </div>
-   
+  <!-- DIAGNOSIS -->
+  <section id="diagnosis" class="mood-section">
+    <div class="mood-image">
+      <img src="images/quiz.jpg" alt="CNBLUE for Your Mood">
+    </div>
+    <div class="mood-content">
+      <p class="section-en">A LITTLE MUSIC FOR YOU</p>
+      <h2>CNBLUE<br>for Your Mood</h2>
+      <p class="mood-description">
+        5つの質問に答えると、今のあなたの気分にぴったりのCNBLUEが見つかります🩵
+      </p>
+      <a href="/CNBLUE_LIVENOTE/diagnosis/index.html" class="mood-button">
+        さっそく診断してみる <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </section>
+
   <!-- SNS -->
-<div id="sns" class="section">SNS & CONTACT</div>
+  <section id="sns" class="home-section sns-section">
+    <div class="section-heading">
+      <div>
+        <p class="section-en">FOLLOW & CONTACT</p>
+        <h2>SNS &amp; CONTACT</h2>
+      </div>
+    </div>
 
-<div class="card small-card">
+    <p class="sns-description">
+      リアルタイムのライブレポや更新情報はXで発信中。<br>
+      マシュマロでは感想・リクエスト・情報提供を受け付けています！
+    </p>
 
-  <p class="sns-text">
-    リアルタイムのライブレポや更新情報はXで発信しています📢<br>
-    マシュマロでは匿名で感想やリクエスト・情報提供を受け付けています🫶<br>
-    ご質問はどちらでも受け付けております！お気軽にどうぞ！
-  </p>
+    <div class="sns-links">
+      <a href="https://x.com/fumiJYH89" target="_blank" rel="noopener noreferrer" class="sns-link">
+        <i class="fa-brands fa-x-twitter"></i>
+        <span>Xを見る</span>
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </a>
 
-  <a href="https://x.com/fumiJYH89"
-     target="_blank"
-     class="sns-button">
-    <i class="fa-brands fa-x-twitter"></i>
-    Xを見る
-  </a>
+      <a href="https://marshmallow-qa.com/grx4ewqo9gtikjh" target="_blank" rel="noopener noreferrer" class="sns-link marshmallow-link">
+        <i class="fa-solid fa-envelope"></i>
+        <span>マシュマロを送る</span>
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </a>
+    </div>
+  </section>
 
-  <a href="https://marshmallow-qa.com/grx4ewqo9gtikjh"
-     target="_blank"
-     class="sns-button marshmallow-button">
-    <i class="fa-solid fa-envelope"></i>
-    マシュマロを送る
-  </a>
+</main>
 
-</div>
-</div>
+<!-- Countdown -->
 <script>
+const liveDate = new Date("2027-02-20T00:00:00");
+const today = new Date();
+const diff = Math.ceil((liveDate - today) / (1000 * 60 * 60 * 24));
 
-const liveDate =
-new Date("2027-02-20T00:00:00");
+let countdownText;
 
-const today =
-new Date();
-
-const diff =
-Math.ceil(
-(liveDate - today)
-/
-(1000 * 60 * 60 * 24)
-);
-
-let text;
-
-if(diff > 0){
-  text = `🏃🏻あと${diff}日！`;
-}else{
-  text = `🎉 本日開催`;
+if (diff > 0) {
+  countdownText = `🏃🏻 あと${diff}日！`;
+} else if (diff === 0) {
+  countdownText = "🎉 本日開催！";
+} else {
+  countdownText = "🎸 LIVE DAY";
 }
 
-document.getElementById("days-left")
-.textContent = text;
-
+document.getElementById("days-left").textContent = countdownText;
 </script>
-<!-- header.html読み込み -->
+
+<!-- Header -->
 <script>
 fetch("header.html")
   .then(res => res.text())
@@ -270,5 +316,6 @@ fetch("header.html")
     document.getElementById("header").innerHTML = data;
   });
 </script>
+
 </body>
 </html>
