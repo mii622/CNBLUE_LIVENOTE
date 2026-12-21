@@ -1,10 +1,14 @@
+
 /* =========================
    HERO
 ========================= */
 
 .hero {
-  width: 100%;
-  margin: 0 auto;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  margin-left: -50vw;
+
   overflow: hidden;
   border-radius: 0;
 }
@@ -12,21 +16,24 @@
 .hero img {
   display: block;
   width: 100%;
-  height: clamp(210px, 34vw, 390px);
-  object-fit: cover;
+  height: auto;
+
+  object-fit: contain;
   object-position: center;
 }
 
 /* MOBILE */
 @media (max-width: 600px) {
   .hero {
-    width: 100%;
+    width: 100vw;
+    margin-left: -50vw;
     margin-top: 0;
     border-radius: 0;
   }
 
   .hero img {
-    height: 220px;
+    width: 100%;
+    height: auto;
   }
 }
 
