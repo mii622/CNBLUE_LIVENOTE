@@ -5,8 +5,6 @@
   height: 34vw;
   min-height: 220px;
   max-height: 340px;
-　left: 50%;
-  transform: translateX(-50%);
 
   overflow:hidden;
 }
@@ -16,6 +14,7 @@
   height:90%;
   object-fit:cover;
   display:block;
+  object-position: center;
 }
 /* =========================
    INTRO
