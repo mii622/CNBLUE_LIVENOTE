@@ -874,3 +874,15 @@ body {
     letter-spacing: 3px;
   }
 }
+/* メインタイトル下の装飾を完全に非表示 */
+.tour-name {
+  border-bottom: none !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+
+.tour-name::before,
+.tour-name::after {
+  display: none !important;
+  content: none !important;
+}
