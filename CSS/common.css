@@ -1,187 +1,141 @@
 
-/* =========================================================
-   CNBLUE LIVE NOTE | COMMON CSS
-   共通カラー・タイポグラフィ・ベースレイアウト
-========================================================= */
-
 :root {
-  /* BRAND COLOR */
   --brand-blue: #b9d3eb;
   --brand-blue-deep: #91b6d8;
   --brand-blue-dark: #536f8d;
   --brand-blue-pale: #edf5fc;
 
-  /* TEXT & BACKGROUND */
   --color-text: #344b63;
   --color-text-sub: #748397;
   --color-background: #f7faff;
   --color-surface: #ffffff;
-  --color-border: #e8eff7;
+  --color-border: #e4edf6;
 
-  /* FONT */
   --font-main: "Noto Sans JP", sans-serif;
-  --font-title: "Boogaloo", sans-serif;
+  --font-display: "Boogaloo", cursive;
 
-  /* DECORATION */
-  --radius-card: 16px;
-  --shadow-card: 0 5px 18px rgba(75, 112, 150, 0.07);
-  --shadow-card-hover: 0 9px 24px rgba(75, 112, 150, 0.11);
+  --radius-small: 10px;
+  --radius-medium: 16px;
+  --radius-large: 22px;
+
+  --shadow-soft: 0 5px 20px rgba(70, 105, 140, 0.07);
 }
 
-/* BASE */
+* {
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 18px;
+  scroll-padding-top: 80px;
 }
 
 body {
   margin: 0;
-  font-family: var(--font-main);
-  color: var(--color-text);
   background: var(--color-background);
-  line-height: 1.75;
-  letter-spacing: 0.02em;
+  color: var(--color-text);
+  font-family: var(--font-main);
+  font-size: 14px;
+  line-height: 1.8;
 }
 
 a {
   color: inherit;
-  font-family: var(--font-main);
   text-decoration: none;
 }
 
 img {
+  display: block;
   max-width: 100%;
 }
 
-/* HEADER TITLE */
-.main-title {
-  position: relative;
-  margin: 0;
-  padding: 24px 0 12px;
-  color: var(--brand-blue-dark);
-  font-family: var(--font-title);
-  font-size: 30px;
-  font-weight: 400;
-  letter-spacing: 2px;
-  text-align: center;
+button,
+input,
+textarea {
+  font: inherit;
 }
 
-.main-title::after {
-  display: block;
-  width: 42px;
-  height: 2px;
-  margin: 9px auto 0;
-  border-radius: 2px;
-  background: var(--brand-blue-deep);
-  content: "";
-}
-
-/* COMMON LAYOUT */
-.container {
-  width: 100%;
-  max-width: 900px;
-  box-sizing: border-box;
-  margin: 0 auto;
-  padding: 24px 18px 40px;
-}
-
-/* SECTION HEADING */
-.section {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 42px 0 16px;
-  padding: 0;
-  border: none;
-  color: var(--brand-blue-dark);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  line-height: 1.5;
-}
-
-.section::before {
-  width: 4px;
-  height: 19px;
-  flex: 0 0 4px;
-  border-radius: 4px;
-  background: var(--brand-blue-deep);
-  content: "";
-}
-
-.section + .card {
-  margin-top: 0;
-}
-
-/* COMMON CARD
-   基本はフラット。必要なページだけ個別に装飾する */
-.card {
-  overflow: visible;
-  margin-bottom: 24px;
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  transition: none;
-}
-
-.card:hover {
-  box-shadow: none;
-  transform: none;
-}
-
-.card-body {
-  padding: 0;
-}
-
-.title {
-  color: var(--color-text);
-  font-family: var(--font-main);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.55;
-}
-
-.sub {
-  margin-top: 5px;
-  color: var(--color-text-sub);
-  font-family: var(--font-main);
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-/* COMMON OUTLINE BUTTON */
-.btn-outline {
-  display: inline-block;
-  margin-top: 14px;
-  padding: 9px 18px;
-  border: 1px solid var(--brand-blue-deep);
-  border-radius: 999px;
-  color: var(--brand-blue-dark);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.5;
-  text-align: center;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.btn-outline:hover {
-  background: var(--brand-blue-deep);
-  color: #fff;
-}
-
-.btn-outline:active {
-  transform: scale(0.98);
-}
-
-/* ACCESSIBILITY */
-a:focus-visible {
-  outline: 2px solid var(--brand-blue-dark);
+:focus-visible {
+  outline: 3px solid var(--brand-blue-deep);
   outline-offset: 4px;
 }
 
-/* REDUCED MOTION */
+main {
+  overflow: hidden;
+}
+
+.home-section {
+  width: min(100% - 40px, 960px);
+  margin: 0 auto;
+  padding: 58px 0;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.section-en {
+  margin: 0 0 3px;
+  color: var(--brand-blue-dark);
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 1.5px;
+  line-height: 1.2;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.section-note {
+  margin: 0 0 3px;
+  color: var(--color-text-sub);
+  font-size: 11px;
+}
+
+.heading-link {
+  flex-shrink: 0;
+  padding-bottom: 4px;
+  color: var(--brand-blue-dark);
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+
+.heading-link i {
+  margin-left: 5px;
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .home-section {
+    width: calc(100% - 36px);
+    padding: 42px 0;
+  }
+
+  .section-heading {
+    margin-bottom: 18px;
+  }
+
+  .section-heading h2 {
+    font-size: 19px;
+  }
+
+  .section-note {
+    max-width: 115px;
+    text-align: right;
+    font-size: 10px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
