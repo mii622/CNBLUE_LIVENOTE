@@ -1,24 +1,28 @@
 
 /* =========================================================
    CNBLUE LIVE NOTE | COMMON CSS
-   全ページ共通のベース・カラー・タイポグラフィ・共通パーツ
+   共通カラー・タイポグラフィ・ベースレイアウト
 ========================================================= */
 
 :root {
+  /* BRAND COLOR */
   --brand-blue: #b9d3eb;
   --brand-blue-deep: #91b6d8;
   --brand-blue-dark: #536f8d;
   --brand-blue-pale: #edf5fc;
 
+  /* TEXT & BACKGROUND */
   --color-text: #344b63;
   --color-text-sub: #748397;
   --color-background: #f7faff;
   --color-surface: #ffffff;
   --color-border: #e8eff7;
 
+  /* FONT */
   --font-main: "Noto Sans JP", sans-serif;
   --font-title: "Boogaloo", sans-serif;
 
+  /* DECORATION */
   --radius-card: 16px;
   --shadow-card: 0 5px 18px rgba(75, 112, 150, 0.07);
   --shadow-card-hover: 0 9px 24px rgba(75, 112, 150, 0.11);
@@ -34,8 +38,9 @@ body {
   margin: 0;
   font-family: var(--font-main);
   color: var(--color-text);
-  background: linear-gradient(180deg, #fcfdff 0%, var(--color-background) 100%);
-  line-height: 1.7;
+  background: var(--color-background);
+  line-height: 1.75;
+  letter-spacing: 0.02em;
 }
 
 a {
@@ -51,25 +56,24 @@ img {
 /* HEADER TITLE */
 .main-title {
   position: relative;
-  padding: 22px 0 10px;
+  margin: 0;
+  padding: 24px 0 12px;
   color: var(--brand-blue-dark);
   font-family: var(--font-title);
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 400;
-  font-style: normal;
   letter-spacing: 2px;
   text-align: center;
 }
 
 .main-title::after {
   display: block;
-  width: 68px;
+  width: 42px;
   height: 2px;
-  margin: 8px auto 0;
+  margin: 9px auto 0;
   border-radius: 2px;
   background: var(--brand-blue-deep);
   content: "";
-  opacity: 0.65;
 }
 
 /* COMMON LAYOUT */
@@ -78,72 +82,88 @@ img {
   max-width: 900px;
   box-sizing: border-box;
   margin: 0 auto;
-  padding: 20px 16px;
+  padding: 24px 18px 40px;
 }
 
 /* SECTION HEADING */
 .section {
-  margin: 26px 4px 11px;
-  padding: 2px 0 2px 11px;
-  border-left: 3px solid var(--brand-blue-deep);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 42px 0 16px;
+  padding: 0;
+  border: none;
   color: var(--brand-blue-dark);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: 1.2px;
+  letter-spacing: 1.4px;
   line-height: 1.5;
 }
 
-.section + .card {
-  margin-top: 8px;
+.section::before {
+  width: 4px;
+  height: 19px;
+  flex: 0 0 4px;
+  border-radius: 4px;
+  background: var(--brand-blue-deep);
+  content: "";
 }
 
-/* COMMON CARD */
+.section + .card {
+  margin-top: 0;
+}
+
+/* COMMON CARD
+   基本はフラット。必要なページだけ個別に装飾する */
 .card {
-  overflow: hidden;
-  margin-bottom: 14px;
-  padding-bottom: 12px;
+  overflow: visible;
+  margin-bottom: 24px;
+  padding: 0;
   border: none;
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: none;
 }
 
 .card:hover {
-  box-shadow: var(--shadow-card-hover);
-  transform: translateY(-1px);
+  box-shadow: none;
+  transform: none;
 }
 
 .card-body {
-  padding: 14px;
+  padding: 0;
 }
 
 .title {
+  color: var(--color-text);
   font-family: var(--font-main);
   font-size: 15px;
   font-weight: 700;
+  line-height: 1.55;
 }
 
 .sub {
-  margin-top: 4px;
+  margin-top: 5px;
   color: var(--color-text-sub);
   font-family: var(--font-main);
   font-size: 12px;
+  line-height: 1.6;
 }
 
 /* COMMON OUTLINE BUTTON */
 .btn-outline {
-  display: block;
-  margin-top: 12px;
-  padding: 10px 14px;
+  display: inline-block;
+  margin-top: 14px;
+  padding: 9px 18px;
   border: 1px solid var(--brand-blue-deep);
   border-radius: 999px;
   color: var(--brand-blue-dark);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.5;
   text-align: center;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .btn-outline:hover {
@@ -158,7 +178,7 @@ img {
 /* ACCESSIBILITY */
 a:focus-visible {
   outline: 2px solid var(--brand-blue-dark);
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 
 /* REDUCED MOTION */
