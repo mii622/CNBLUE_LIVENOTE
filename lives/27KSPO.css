@@ -31,17 +31,9 @@
 * {
   box-sizing: border-box;
 }
-
 body {
   font-family: "Noto Sans JP", sans-serif;
-
-  background: linear-gradient(
-    180deg,
-    #FCFDFE 0%,
-    #F7FAFD 55%,
-    #FCFDFE 100%
-  );
-
+  background: #FFFFFF;
   color: var(--kspo-text);
   margin: 0;
   padding: 0 20px 40px;
@@ -418,6 +410,7 @@ body {
   color: #627080;
 }
 
+
 /* ---------- ライブツールバー ---------- */
 
 .live-toolbar {
@@ -438,19 +431,20 @@ body {
 .live-toolbar-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px 12px;
+  gap: 22px 12px;
 }
 
 .toolbar-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-
-  width: 100%;
+  gap: 9px;
 
   color: var(--kspo-text);
   text-decoration: none;
+  cursor: pointer;
+
+  transition: transform 0.2s ease;
 }
 
 .toolbar-icon {
@@ -462,20 +456,15 @@ body {
   height: 58px;
   flex-shrink: 0;
 
-  /* 6つの丸の背景を統一 */
-  background: #E5F2FF;
-
-  /* 白い縁・内側の白い影をなくす */
-  border: none;
+  border: 1px solid rgba(70, 83, 99, 0.045);
   border-radius: 50%;
-  box-shadow: none;
 
-  font-size: 21px;
-  transition: transform 0.2s ease;
-}
+  box-shadow: 0 4px 12px rgba(45, 73, 102, 0.09);
 
-.toolbar-item:active .toolbar-icon {
-  transform: scale(0.92);
+  font-size: 22px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .toolbar-item span {
@@ -483,30 +472,74 @@ body {
   font-weight: 600;
 }
 
-/* ツールバーのアイコンカラー */
+/* 6色のパステルカラー */
 
 .live .toolbar-icon {
-  color: #397FC4;
+  background: #F0EAFE;
+  color: #806BC5;
 }
 
 .useful .toolbar-icon {
-  color: #398DBB;
+  background: #E8F6EF;
+  color: #4D9975;
 }
 
 .venue .toolbar-icon {
-  color: #2998BD;
+  background: #E8F4FC;
+  color: #398DBB;
 }
 
 .items .toolbar-icon {
-  color: #4A91C9;
+  background: #FFF1E8;
+  color: #C98254;
 }
 
 .difference .toolbar-icon {
-  color: #647FC0;
+  background: #FFF8DF;
+  color: #B18A36;
 }
 
 .travel .toolbar-icon {
-  color: #557EAA;
+  background: #FCECF2;
+  color: #C46C91;
+}
+
+/* 押せる感・ホバー */
+
+.toolbar-item:hover {
+  transform: translateY(-3px);
+}
+
+.toolbar-item:hover .toolbar-icon {
+  box-shadow: 0 7px 16px rgba(45, 73, 102, 0.13);
+}
+
+.toolbar-item:active {
+  transform: scale(0.96);
+}
+
+.toolbar-item:active .toolbar-icon {
+  transform: scale(0.94);
+}
+
+.toolbar-item:focus-visible {
+  outline: 2px solid var(--kspo-blue);
+  outline-offset: 5px;
+  border-radius: 12px;
+}
+
+/* スマートフォン */
+
+@media screen and (max-width: 600px) {
+  .live-toolbar-grid {
+    gap: 20px 8px;
+  }
+
+  .toolbar-icon {
+    width: 56px;
+    height: 56px;
+    font-size: 21px;
+  }
 }
 
 /* ---------- KSPO GUIDE ---------- */
