@@ -914,11 +914,11 @@ body {
 
   border-radius: 0;
   clip-path: polygon(
-    0 0,
-    100% 0,
-    calc(100% - 16px) 100%,
-    0 100%
-  );
+  0 0,
+  calc(100% - 16px) 0,
+  100% 100%,
+  0 100%
+);
 }
 
 /* INDEXの余白 */
