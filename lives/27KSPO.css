@@ -48,62 +48,120 @@ body {
   padding-top: 0;
 }
 
-/* ---------- メインタイトル ---------- */
+/* ========================================
+   KSPO PAGE HEADER DESIGN
+======================================== */
 
 .title-box {
-  text-align: center;
-  margin-bottom: 24px;
-  padding: 24px 16px 20px;
-}
-
-.page-label {
-  display: inline-block;
   position: relative;
-  margin-bottom: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 42px 20px 34px;
+  margin: 0 auto 18px;
 
-  color: var(--kspo-blue-dark);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 3px;
+  text-align: center;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(120, 184, 245, 0.10),
+      transparent 65%
+    ),
+    #FFFFFF;
 }
 
-.page-label::after {
+/* LIVE REPORT */
+.title-box .page-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  margin: 0 auto 24px;
+
+  color: #397FC4;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  line-height: 1.5;
+}
+
+/* 左右のライン */
+.title-box .page-label::before,
+.title-box .page-label::after {
   content: "";
   display: block;
-  width: 34px;
+  width: 28px;
   height: 2px;
-  margin: 8px auto 0;
-
-  background: var(--kspo-blue);
-  border-radius: 2px;
+  background: #78B8F5;
 }
 
-.tour-name {
+/* メインタイトル */
+.title-box .tour-name {
+  margin: 0 auto;
+
+  color: #263F5C;
+  font-family: "M PLUS 1p", sans-serif;
+  font-size: clamp(23px, 5vw, 34px);
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  line-height: 1.5;
+
+  border: none;
+  box-shadow: none;
+  text-decoration: none;
+}
+
+/* 日付・会場 */
+.title-box .tour-date {
   display: inline-block;
-  position: relative;
 
-  margin: 14px 0 8px;
-  padding-bottom: 0;
+  margin-top: 18px;
+  padding: 8px 18px;
 
-  font-family: "M PLUS 1p", "Noto Sans JP", sans-serif;
-  color: var(--kspo-navy);
-  font-size: clamp(22px, 5vw, 30px);
-  font-weight: 800;
-  letter-spacing: 0.5px;
-  line-height: 1.45;
-}
+  color: #397FC4;
+  background: #EAF5FF;
 
-/* タイトル下の装飾線は使用しない */
-.tour-name::after {
-  display: none;
-}
+  border: 1px solid #D9EDFF;
+  border-radius: 4px;
 
-.tour-date {
-  color: var(--kspo-muted);
   font-size: 12px;
-  letter-spacing: 1px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  line-height: 1.6;
 }
 
+/* スマートフォン */
+@media screen and (max-width: 600px) {
+
+  .title-box {
+    padding: 32px 12px 28px;
+    margin-bottom: 14px;
+  }
+
+  .title-box .page-label {
+    gap: 12px;
+    margin-bottom: 20px;
+    font-size: 11px;
+    letter-spacing: 3.5px;
+  }
+
+  .title-box .page-label::before,
+  .title-box .page-label::after {
+    width: 22px;
+  }
+
+  .title-box .tour-name {
+    font-size: 25px;
+    line-height: 1.5;
+  }
+
+  .title-box .tour-date {
+    margin-top: 16px;
+    padding: 7px 14px;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+}
 /* ---------- バナー ---------- */
 
 .banner {
