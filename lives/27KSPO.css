@@ -899,3 +899,63 @@ body {
 .toolbar-section-label {
   margin-bottom: 22px;
 }
+/* ========================================
+   HEADER & INTRO SPACING
+======================================== */
+
+/* タイトル周辺をコンパクトに */
+.title-box {
+  padding-bottom: 18px;
+  margin-bottom: 8px;
+}
+
+/* 日付とタイトルの間 */
+.title-box .tour-date {
+  margin-top: 12px;
+}
+
+/* 紹介文 */
+.site-subtitle {
+  margin-top: 10px;
+  margin-bottom: 0;
+  padding: 0 8px;
+}
+
+.site-subtitle p {
+  margin: 0;
+  color: #687583;
+  font-size: 13px;
+  line-height: 1.85;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* 紹介文からROADMAPまで */
+.kspo-roadmap-section {
+  margin-top: 44px;
+}
+
+@media screen and (max-width: 600px) {
+  .title-box {
+    padding-bottom: 16px;
+    margin-bottom: 6px;
+  }
+
+  .title-box .tour-date {
+    margin-top: 11px;
+  }
+
+  .site-subtitle {
+    margin-top: 8px;
+    padding: 0 4px;
+  }
+
+  .site-subtitle p {
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  .kspo-roadmap-section {
+    margin-top: 40px;
+  }
+}
