@@ -900,62 +900,50 @@ body {
   margin-bottom: 22px;
 }
 /* ========================================
-   HEADER & INTRO SPACING
+   KSPO HEADER / INTRO SPACING ADJUSTMENT
 ======================================== */
 
-/* タイトル周辺をコンパクトに */
-.title-box {
-  padding-bottom: 18px;
-  margin-bottom: 8px;
+/* タイトルと日付を近づける */
+.title-box .tour-name {
+  margin-bottom: 0 !important;
 }
 
-/* 日付とタイトルの間 */
 .title-box .tour-date {
-  margin-top: 12px;
+  margin-top: 6px !important;
 }
 
-/* 紹介文 */
+/* 紹介文を控えめに */
 .site-subtitle {
-  margin-top: 10px;
-  margin-bottom: 0;
+  margin-top: 8px !important;
+  margin-bottom: 0 !important;
   padding: 0 8px;
 }
 
 .site-subtitle p {
   margin: 0;
-  color: #687583;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.85;
+  color: #687583;
   font-weight: 400;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
-/* 紹介文からROADMAPまで */
+/* 紹介文とROADMAPの間だけ広げる */
 .kspo-roadmap-section {
-  margin-top: 44px;
+  margin-top: 52px !important;
 }
 
 @media screen and (max-width: 600px) {
-  .title-box {
-    padding-bottom: 16px;
-    margin-bottom: 6px;
-  }
-
   .title-box .tour-date {
-    margin-top: 11px;
-  }
-
-  .site-subtitle {
-    margin-top: 8px;
-    padding: 0 4px;
+    margin-top: 6px !important;
   }
 
   .site-subtitle p {
-    font-size: 13px;
+    font-size: 12px;
     line-height: 1.85;
   }
 
   .kspo-roadmap-section {
-    margin-top: 40px;
+    margin-top: 48px !important;
   }
 }
