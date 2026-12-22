@@ -21,33 +21,36 @@
 }
 
 .roadmap-title {
-  display: table;
-  width: max-content;
-  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
   box-sizing: border-box;
 
   margin: 0 0 14px;
-  margin-left: calc((100vw - 100%) / -2);
+  padding: 0 0 10px;
 
-  padding: 10px 30px 10px
-    calc((100vw - 100%) / 2 + 20px);
-
-  background: #E5F2FF;
-  color: #245B91;
+  background: none;
+  border-bottom: 1px solid #E3EAF1;
+  color: #263F5C;
 
   font-family: "Noto Sans JP", sans-serif;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
-  letter-spacing: 1.5px;
-  line-height: 1.6;
+  letter-spacing: 2px;
+  line-height: 1.5;
 
   border-radius: 0;
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    calc(100% - 16px) 100%,
-    0 100%
-  );
+  clip-path: none;
+}
+
+.roadmap-title::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 15px;
+  border-radius: 999px;
+  background: #78B8F5;
 }
 
 .roadmap-desc {
