@@ -209,7 +209,7 @@ body {
   line-height: 1.6;
 }
 
-.venue-link {
+.link {
   display: inline-block;
   color: #6B7CFF;
   font-size: 13px;
@@ -219,7 +219,7 @@ body {
   transition: opacity 0.2s;
 }
 
-.venue-link:hover {
+.link:hover {
   opacity: 0.7;
   text-decoration: underline;
 }
