@@ -1,23 +1,27 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <meta name="description"
 content="CNBLUEのライブ情報まとめ。セトリや会場情報、持ち物リストを紹介。">
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QZG2G4761S"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-QZG2G4761S');
 </script>
-<title>LIVE LIST</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<title>LIVE LIST | CNBLUE LIVE NOTE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 <!-- OGP -->
 <meta property="og:title" content="LIVE LIST | CNBLUE LIVE NOTE">
 <meta property="og:description" content="ライブ情報まとめ">
@@ -32,207 +36,350 @@ content="CNBLUEのライブ情報まとめ。セトリや会場情報、持ち�
 <meta name="twitter:image" content="https://mii622.github.io/CNBLUE_LIVENOTE/images/ogp/live.jpg">
 
 <link rel="manifest" href="/CNBLUE_LIVENOTE/manifest.json">
-<meta name="theme-color" content="#afcbda">
-<style>
+<meta name="theme-color" content="#B9D3EB">
 
-/* =====================
-   BASE
-===================== */
+<!-- 共通CSS -->
+<link rel="stylesheet" href="../CSS/common.css">
+
+<style>
+/* ========================================
+   LIVE LIST
+======================================== */
+
+/* ---------- BASE ---------- */
+
 body {
   font-family: 'Noto Sans JP', sans-serif;
   margin: 0;
-  background: linear-gradient(180deg, #f9fafc 0%, #f5f7ff 100%);
+  background: #F5F8FB;
+  color: #3F4B57;
+  line-height: 1.7;
 }
 
-/* =====================
-   HEADER
-===================== */
-.header {
-  font-weight: 800;
-  font-size: 16px;
-  letter-spacing: 2px;
-  text-align: center;
-  padding: 14px 0;
-  color: #6b7cff;
-}
-
-.header::after {
-  content: "";
-  display: block;
-  width: 40px;
-  height: 2px;
-  background: #6b7cff;
-  margin: 8px auto 0;
-  border-radius: 2px;
-  opacity: 0.6;
-}
-
-/* =====================
-   CONTAINER
-===================== */
 .container {
   max-width: 900px;
-  margin: auto;
-  padding: 20px 16px;
+  margin: 0 auto;
+  padding: 12px 20px 60px;
+  box-sizing: border-box;
 }
 
-/* =====================
-   SECTION
-===================== */
+/* ---------- PAGE HEADER ---------- */
+
+.list-header {
+  text-align: center;
+  padding: 28px 16px 18px;
+}
+
+.list-header-title {
+  color: #477DAE;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.list-header-title::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 3px;
+  margin: 10px auto 0;
+  background: #78A9D5;
+  border-radius: 10px;
+}
+
+.list-header-sub {
+  margin-top: 8px;
+  color: #8995A0;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- YEAR SECTION ---------- */
+
 .section {
-  color: #6b7cff;
-  font-weight: 600;
-  font-size: 12px;
-  margin: 22px 4px 10px;
-  border-left: 4px solid #6b7cff;
-  padding-left: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 28px 2px 14px;
+  color: #477DAE;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
 }
 
-/* =====================
-   LIST
-===================== */
+.section::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #DCE7F0;
+}
+
+/* ---------- LIVE LIST ---------- */
+
 .live-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-/* =====================
-   CARD
-===================== */
+/* ---------- LIVE CARD ---------- */
+
 .live-item {
   display: flex;
-  gap: 14px;
   align-items: center;
+  gap: 16px;
 
-  background: #fff;
-  border-radius: 16px;
   padding: 12px;
+  background: #FFFFFF;
+  border: 1px solid #E3EAF0;
+  border-radius: 14px;
 
-  box-shadow: 0 10px 24px rgba(0,0,0,0.06);
-  border: 1px solid rgba(0,0,0,0.04);
-
+  color: #3F4B57;
   text-decoration: none;
-  color: #000;
 
-  transition: 0.2s;
+  box-shadow: 0 4px 14px rgba(55, 83, 110, 0.055);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .live-item:hover {
-  transform: translateX(4px);
-  background: #eaf0ff;
+  transform: translateY(-2px);
+  border-color: #C7DCEC;
+  box-shadow: 0 7px 18px rgba(55, 83, 110, 0.10);
 }
 
-/* =====================
-   IMAGE（ここ重要）
-===================== */
+/* ---------- THUMBNAIL ---------- */
+
 .live-item img {
-  width: 170px;   /* ← しっかり大きく */
-  height: 120px;
+  display: block;
+  width: 170px;
+  height: 112px;
   object-fit: cover;
-  border-radius: 12px;
-  flex-shrink: 0;
   object-position: 50% 40%;
+  border-radius: 9px;
+  flex-shrink: 0;
 }
+
 .live-item img.kingdom-image {
   object-position: center 10%;
 }
-/* =====================
-   TEXT
-===================== */
+
+/* ---------- TEXT ---------- */
+
 .live-text {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  min-width: 0;
 }
 
 .live-title {
-  font-size: 15px;
-  font-weight: bold;
+  color: #3F4B57;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.55;
 }
 
 .live-sub {
+  margin-top: 5px;
+  color: #8995A0;
   font-size: 12px;
-  color: #666;
-  margin-top: 4px;
+  line-height: 1.5;
 }
-/* アーカイブカード特別仕様 */
+
+/* ---------- CARD ARROW ---------- */
+
+.live-item:not(.archive-card) .live-text::after {
+  content: "VIEW  →";
+  margin-top: 7px;
+  color: #6F9FCB;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+/* ========================================
+   2026 ARCHIVE CARD
+======================================== */
+
 .live-item.archive-card {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #eef3ff 0%, #e1e9fc 100%); /* ページ背景よりワントーン濃いブルーグレー */
-  border: none;
-  padding: 18px 16px;
+
+  min-height: 100px;
+  padding: 18px 20px;
+
+  background: linear-gradient(
+    115deg,
+    #EAF3FB 0%,
+    #F5F9FD 100%
+  );
+
+  border: 1px solid #DCE9F4;
+  box-shadow: 0 5px 16px rgba(55, 83, 110, 0.07);
 }
 
 .live-item.archive-card:hover {
-  background: linear-gradient(135deg, #e5ecff 0%, #d5e1fb 100%);
+  background: linear-gradient(
+    115deg,
+    #E2EFFA 0%,
+    #F0F6FC 100%
+  );
+  border-color: #C5DCEC;
 }
 
-/* 右上の二重丸グラフィック（線のみ・間隔狭め・見切れ） */
-.archive-graphic {
-  position: absolute;
-  top: -22px;
-  right: -22px;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(2, 59, 191, 0.32);
-  pointer-events: none;
-}
-
-.archive-graphic::after {
-  content: "";
-  position: absolute;
-  inset: 7px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(29, 29, 31, 0.18);
-}
-
-.live-item.archive-card .live-text {
+.archive-card .live-text {
   position: relative;
   z-index: 1;
 }
 
-/* SUMMARYバッジ復活 */
 .archive-badge {
   display: inline-block;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #023BBF;
-  background: rgba(255, 255, 255, 0.75); /* カード色の上で映える白ベースに */
-  padding: 3px 8px;
-  border-radius: 999px;
-  margin-bottom: 6px;
   width: fit-content;
+  margin-bottom: 7px;
+  padding: 3px 9px;
+
+  color: #477DAE;
+  background: #FFFFFF;
+  border: 1px solid #D7E6F2;
+  border-radius: 999px;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
 }
 
+.archive-card .live-title {
+  color: #315F89;
+  font-size: 16px;
+  letter-spacing: 0.025em;
+}
 
-/* =====================
-   SP調整
-===================== */
+.archive-card .live-sub {
+  color: #71879A;
+  margin-top: 4px;
+}
+
+.archive-card .live-text::after {
+  content: "EXPLORE  →";
+  margin-top: 8px;
+  color: #477DAE;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+/* ---------- ARCHIVE GRAPHIC ---------- */
+
+.archive-graphic {
+  position: absolute;
+  top: -28px;
+  right: -20px;
+  width: 120px;
+  height: 120px;
+  border: 1.5px solid rgba(71, 125, 174, 0.20);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.archive-graphic::before,
+.archive-graphic::after {
+  content: "";
+  position: absolute;
+  border: 1.5px solid rgba(71, 125, 174, 0.15);
+  border-radius: 50%;
+}
+
+.archive-graphic::before {
+  inset: 10px;
+}
+
+.archive-graphic::after {
+  inset: 20px;
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
 @media (max-width: 600px) {
 
+  .list-header {
+    padding: 22px 12px 14px;
+  }
+
+  .list-header-title {
+    font-size: 16px;
+  }
+
+  .container {
+    padding: 10px 14px 48px;
+  }
+
+  .section {
+    margin: 24px 2px 12px;
+    font-size: 17px;
+  }
+
+  .live-list {
+    gap: 10px;
+  }
+
+  .live-item {
+    gap: 12px;
+    padding: 10px;
+    border-radius: 12px;
+  }
+
   .live-item img {
-    width: 150px;
-    height: 90px;
+    width: 116px;
+    height: 86px;
+    border-radius: 8px;
   }
 
   .live-title {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .live-sub {
+    font-size: 11px;
+    margin-top: 4px;
+  }
+
+  .live-item:not(.archive-card) .live-text::after {
+    font-size: 8px;
+    margin-top: 5px;
+  }
+
+  /* ARCHIVE */
+  .live-item.archive-card {
+    min-height: 94px;
+    padding: 15px;
+  }
+
+  .archive-card .live-title {
     font-size: 14px;
   }
-    .archive-thumb {
-    width: 150px;
-    height: 90px;
-    padding: 8px 10px;
+
+  .archive-card .live-sub {
+    font-size: 10px;
   }
 
-  .archive-thumb-title {
-    font-size: 13px;
+  .archive-badge {
+    font-size: 8px;
+    margin-bottom: 5px;
   }
 
-
+  .archive-graphic {
+    width: 100px;
+    height: 100px;
+    top: -24px;
+    right: -22px;
+  }
 }
 
 </style>
@@ -240,88 +387,95 @@ body {
 
 <body>
 
-<!-- ヘッダー（共通読み込み） -->
+<!-- 共通ヘッダー -->
 <div id="header"></div>
 
-<div class="header">LIVE LIST</div>
-
-<div class="container">
-<!-- 2026 -->
-<div class="section">2026</div>
-
-<div class="live-list">
-        <a href="2026archive.html" class="live-item archive-card">
-    <div class="archive-graphic" aria-hidden="true"></div>
-    <div class="live-text">
-      <span class="archive-badge">SUMMARY</span>
-      <div class="live-title">2026 LIVE ARCHIVE</div>
-      <div class="live-sub">2026年日本公演セトリまとめ・演奏回数ランキング</div>
-    </div>
-   </a>
-
-   <a href="26kingdom.html" class="live-item">
-    <img src="../images/26kingdom.jpg" class="kingdom-image">
-    <div class="live-text">
-      <div class="live-title">2026 FNC KINGDOM-THE FLOATING BAZAAR-</div>
-      <div class="live-sub">セトリ・レポ</div>
-    </div>
-   </a>
-  <a href="UVERCN2026.html" class="live-item">
-    <img src="../images/UVERCN2026.jpg">
-    <div class="live-text">
-      <div class="live-title">UVERworld LIVE 2026 at LaLa arena TOKYO-BAY UVERworld&CNBLUE</div>
-      <div class="live-sub">セトリ・レポ</div>
-    </div>
-  </a>
- <a href="FULLCIRCLE.html" class="live-item">
-    <img src="../images/FULLCIRCLE.jpg">
-    <div class="live-text">
-      <div class="live-title">CNBLUE AUTUMN TOUR 2026 -FULL CIRCLE-</div>
-      <div class="live-sub">セトリ・レポ</div>
-    </div>
-   </a>
-   <a href="3LOGY.html" class="live-item">
-    <img src="../images/3logy.jpg">
-    <div class="live-text">
-      <div class="live-title">2026 CNBLUE LIVE '3LOGY'</div>
-      <div class="live-sub">セトリ・レポ</div>
-    </div>
-   </a>
-  <a href="26bandkingdom.html" class="live-item">
-    <img src="../images/26bandkingdom.jpg">
-    <div class="live-text">
-      <div class="live-title">FNC BAND KINGDOM 2026</div>
-      <div class="live-sub">セトリ・レポ</div>
-    </div>
-  </a>
-
-  <a href="/CNBLUE_LIVENOTE/lives/onelastday.html" class="live-item">
-    <img src="../images/old.jpg">
-    <div class="live-text">
-      <div class="live-title">
-        2026 JUNG YONGHWA SOLO LIVE IN JAPAN "One Last Day"
-      </div>
-      <div class="live-sub">セトリ・レポ</div>
-    </div>
-  </a>
-
+<!-- PAGE TITLE -->
+<div class="list-header">
+  <div class="list-header-title">LIVE LIST</div>
+  <div class="list-header-sub">CNBLUE LIVE INFORMATION & ARCHIVE</div>
 </div>
 
+<div class="container">
 
-<!-- 2025 -->
-<div class="section">2025</div>
+  <!-- 2026 -->
+  <div class="section">2026</div>
 
-<div class="live-list">
+  <div class="live-list">
 
-  <a href="/CNBLUE_LIVENOTE/lives/25kingdom.html" class="live-item">
-    <img src="../images/25kingdom.jpg">
-    <div class="live-text">
-      <div class="live-title">
-        2025 FNC Kingdom AMAZING WONDERLAND
+    <a href="2026archive.html" class="live-item archive-card">
+      <div class="archive-graphic" aria-hidden="true"></div>
+      <div class="live-text">
+        <span class="archive-badge">SUMMARY</span>
+        <div class="live-title">2026 LIVE ARCHIVE</div>
+        <div class="live-sub">2026年日本公演セトリまとめ・演奏回数ランキング</div>
       </div>
-      <div class="live-sub">セトリ・レポ</div>
-    </div>
-  </a>
+    </a>
+
+    <a href="26kingdom.html" class="live-item">
+      <img src="../images/26kingdom.jpg" class="kingdom-image" alt="2026 FNC KINGDOM">
+      <div class="live-text">
+        <div class="live-title">2026 FNC KINGDOM-THE FLOATING BAZAAR-</div>
+        <div class="live-sub">セトリ・レポ</div>
+      </div>
+    </a>
+
+    <a href="UVERCN2026.html" class="live-item">
+      <img src="../images/UVERCN2026.jpg" alt="UVERworld LIVE 2026">
+      <div class="live-text">
+        <div class="live-title">UVERworld LIVE 2026 at LaLa arena TOKYO-BAY UVERworld&CNBLUE</div>
+        <div class="live-sub">セトリ・レポ</div>
+      </div>
+    </a>
+
+    <a href="FULLCIRCLE.html" class="live-item">
+      <img src="../images/FULLCIRCLE.jpg" alt="CNBLUE AUTUMN TOUR 2026 FULL CIRCLE">
+      <div class="live-text">
+        <div class="live-title">CNBLUE AUTUMN TOUR 2026 -FULL CIRCLE-</div>
+        <div class="live-sub">セトリ・レポ</div>
+      </div>
+    </a>
+
+    <a href="3LOGY.html" class="live-item">
+      <img src="../images/3logy.jpg" alt="2026 CNBLUE LIVE 3LOGY">
+      <div class="live-text">
+        <div class="live-title">2026 CNBLUE LIVE '3LOGY'</div>
+        <div class="live-sub">セトリ・レポ</div>
+      </div>
+    </a>
+
+    <a href="26bandkingdom.html" class="live-item">
+      <img src="../images/26bandkingdom.jpg" alt="FNC BAND KINGDOM 2026">
+      <div class="live-text">
+        <div class="live-title">FNC BAND KINGDOM 2026</div>
+        <div class="live-sub">セトリ・レポ</div>
+      </div>
+    </a>
+
+    <a href="/CNBLUE_LIVENOTE/lives/onelastday.html" class="live-item">
+      <img src="../images/old.jpg" alt="2026 JUNG YONGHWA SOLO LIVE IN JAPAN One Last Day">
+      <div class="live-text">
+        <div class="live-title">2026 JUNG YONGHWA SOLO LIVE IN JAPAN "One Last Day"</div>
+        <div class="live-sub">セトリ・レポ</div>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- 2025 -->
+  <div class="section">2025</div>
+
+  <div class="live-list">
+
+    <a href="/CNBLUE_LIVENOTE/lives/25kingdom.html" class="live-item">
+      <img src="../images/25kingdom.jpg" alt="2025 FNC Kingdom AMAZING WONDERLAND">
+      <div class="live-text">
+        <div class="live-title">2025 FNC Kingdom AMAZING WONDERLAND</div>
+        <div class="live-sub">セトリ・レポ</div>
+      </div>
+    </a>
+
+  </div>
 
 </div>
 
