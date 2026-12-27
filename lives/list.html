@@ -190,115 +190,56 @@ body {
   line-height: 1.5;
 }
 
-/* ---------- CARD ARROW ---------- */
-
-.live-item:not(.archive-card) .live-text::after {
-  content: "VIEW  →";
-  margin-top: 7px;
-  color: #6F9FCB;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
-
-/* ========================================
-   2026 ARCHIVE CARD
-======================================== */
-
+/* アーカイブカード特別仕様 */
 .live-item.archive-card {
   position: relative;
   overflow: hidden;
-
-  min-height: 100px;
-  padding: 18px 20px;
-
-  background: linear-gradient(
-    115deg,
-    #EAF3FB 0%,
-    #F5F9FD 100%
-  );
-
-  border: 1px solid #DCE9F4;
-  box-shadow: 0 5px 16px rgba(55, 83, 110, 0.07);
+  background: linear-gradient(135deg, #eef3ff 0%, #e1e9fc 100%);
+  border: none;
+  padding: 18px 16px;
 }
 
 .live-item.archive-card:hover {
-  background: linear-gradient(
-    115deg,
-    #E2EFFA 0%,
-    #F0F6FC 100%
-  );
-  border-color: #C5DCEC;
+  background: linear-gradient(135deg, #e5ecff 0%, #d5e1fb 100%);
 }
 
-.archive-card .live-text {
+/* 右上の二重丸グラフィック */
+.archive-graphic {
+  position: absolute;
+  top: -22px;
+  right: -22px;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(2, 59, 191, 0.32);
+  pointer-events: none;
+}
+
+.archive-graphic::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(29, 29, 31, 0.18);
+}
+
+.live-item.archive-card .live-text {
   position: relative;
   z-index: 1;
 }
 
+/* SUMMARYバッジ */
 .archive-badge {
   display: inline-block;
-  width: fit-content;
-  margin-bottom: 7px;
-  padding: 3px 9px;
-
-  color: #477DAE;
-  background: #FFFFFF;
-  border: 1px solid #D7E6F2;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #023BBF;
+  background: rgba(255, 255, 255, 0.75);
+  padding: 3px 8px;
   border-radius: 999px;
-
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-}
-
-.archive-card .live-title {
-  color: #315F89;
-  font-size: 16px;
-  letter-spacing: 0.025em;
-}
-
-.archive-card .live-sub {
-  color: #71879A;
-  margin-top: 4px;
-}
-
-.archive-card .live-text::after {
-  content: "EXPLORE  →";
-  margin-top: 8px;
-  color: #477DAE;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-}
-
-/* ---------- ARCHIVE GRAPHIC ---------- */
-
-.archive-graphic {
-  position: absolute;
-  top: -28px;
-  right: -20px;
-  width: 120px;
-  height: 120px;
-  border: 1.5px solid rgba(71, 125, 174, 0.20);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.archive-graphic::before,
-.archive-graphic::after {
-  content: "";
-  position: absolute;
-  border: 1.5px solid rgba(71, 125, 174, 0.15);
-  border-radius: 50%;
-}
-
-.archive-graphic::before {
-  inset: 10px;
-}
-
-.archive-graphic::after {
-  inset: 20px;
+  margin-bottom: 6px;
+  width: fit-content;
 }
 
 /* ========================================
