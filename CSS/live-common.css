@@ -2,8 +2,26 @@
 /* ========================================
    CNBLUE LIVE NOTE
    LIVE PAGE COMMON CSS
-   ライブページ共通デザイン
+   共通ライブページデザイン
    ======================================== */
+
+/* ---------- カラーパレット ---------- */
+
+:root {
+  --live-blue: #6F9FCB;
+  --live-blue-dark: #477DAE;
+  --live-blue-light: #EAF2F9;
+  --live-blue-pale: #F4F8FC;
+
+  --live-text: #3F4B57;
+  --live-text-sub: #687684;
+  --live-text-light: #8995A0;
+
+  --live-border: #E3EAF0;
+  --live-card: #FFFFFF;
+
+  --live-shadow: 0 5px 18px rgba(55, 83, 110, 0.07);
+}
 
 /* ---------- フォント ---------- */
 
@@ -16,12 +34,12 @@
 
 body {
   font-family: 'Noto Sans JP', sans-serif;
-  background: linear-gradient(180deg, #f9fafc 0%, #f5f7ff 100%);
+  background: #F5F8FB;
   margin: 0;
   padding: 20px;
   padding-top: 0;
-  line-height: 1.6;
-  color: #1e242a;
+  line-height: 1.75;
+  color: var(--live-text);
 }
 
 .container {
@@ -34,19 +52,19 @@ body {
 
 .title-box {
   text-align: center;
-  margin-bottom: 18px;
-  padding: 10px 16px 18px;
+  margin-bottom: 22px;
+  padding: 12px 16px 18px;
   border-bottom: none;
 }
 
 /* LIVE REPORT */
 
 .page-label {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
   letter-spacing: 3px;
-  color: #6b7cff;
-  opacity: 0.8;
+  color: var(--live-blue-dark);
+  opacity: 0.9;
   position: relative;
   display: inline-block;
   margin-bottom: 4px;
@@ -58,7 +76,7 @@ body {
   width: 36px;
   height: 2px;
   margin: 8px auto 0;
-  background: linear-gradient(90deg, #6b7cff, #a9c8ff);
+  background: var(--live-blue);
   border-radius: 2px;
 }
 
@@ -68,33 +86,31 @@ body {
   letter-spacing: 2px;
   line-height: 1.4;
   margin: 16px 0 6px;
-  color: #2b2f3a;
-  opacity: 0.92;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  color: #35485A;
 }
 
 .tour-date {
   font-size: 13px;
-  color: #888;
+  color: var(--live-text-sub);
   letter-spacing: 0.5px;
 }
 
 /* ---------- カウントダウン ---------- */
 
 .countdown-box {
-  background: linear-gradient(135deg, #44527e 0%, #2a3147 100%);
-  border: 1px solid rgba(255, 160, 180, 0.18);
+  background: linear-gradient(135deg, #425C7A 0%, #293F59 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 18px;
   padding: 26px 18px;
   margin-bottom: 26px;
   text-align: center;
   text-transform: uppercase;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 6px 18px rgba(35, 59, 82, 0.12);
 }
 
 .countdown-label {
-  color: #ffffff;
-  opacity: 0.75;
+  color: #FFFFFF;
+  opacity: 0.78;
   font-size: 0.72rem;
   letter-spacing: 4px;
   margin-bottom: 18px;
@@ -102,10 +118,10 @@ body {
 
 #countdown {
   font-family: 'DSEG';
-  color: #1492ff;
+  color: #8DC9FF;
   text-shadow:
-    0 0 4px rgba(12, 107, 202, 0.32),
-    0 0 12px rgba(12, 107, 202, 0.12);
+    0 0 4px rgba(100, 185, 255, 0.35),
+    0 0 12px rgba(100, 185, 255, 0.16);
   font-size: clamp(1.6rem, 6vw, 2.8rem);
   line-height: 1;
   text-align: center;
@@ -129,7 +145,7 @@ body {
   font-family: 'Orbitron', sans-serif;
   font-weight: 700;
   letter-spacing: 4px;
-  text-shadow: 0 0 6px rgba(20, 146, 255, 0.28);
+  text-shadow: 0 0 6px rgba(141, 201, 255, 0.3);
 }
 
 /* ---------- バナー ---------- */
@@ -154,42 +170,51 @@ body {
 /* ---------- 基本カード ---------- */
 
 .card {
-  background: white;
+  background: var(--live-card);
   border-radius: 16px;
   padding: 22px;
   margin-bottom: 18px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
-  border: 1px solid #f3f4f6;
-  transform: translateY(-2px);
+  box-shadow: var(--live-shadow);
+  border: 1px solid var(--live-border);
   position: relative;
 }
 
 .card h2 {
   font-size: 16px;
-  margin-bottom: 12px;
-  border-left: 5px solid #6b7cff;
-  padding-left: 10px;
+  font-weight: 700;
+  color: #405F7C;
+  margin: 0 0 14px;
+  border-left: 4px solid var(--live-blue);
+  padding-left: 11px;
+  line-height: 1.5;
 }
 
 /* ---------- ボタン ---------- */
 
 .button {
   display: inline-block;
-  background: linear-gradient(135deg, #6b7cff, #a9c8ff);
-  color: white;
-  padding: 10px 14px;
+  background: linear-gradient(135deg, #6F9FCB, #8CB5D8);
+  color: #FFFFFF;
+  padding: 10px 16px;
   border-radius: 999px;
   text-decoration: none;
   margin-top: 10px;
   font-size: 14px;
+  font-weight: 700;
+  transition: opacity 0.2s, transform 0.2s;
 }
 
-/* 公演ごとの色違いボタン用 */
+.button:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+/* 公演ごとの色違いボタン */
 
 .button-tokyo {
   display: inline-block;
-  background: linear-gradient(135deg, #d7710f, #f3b57c);
-  color: white;
+  background: linear-gradient(135deg, #D7710F, #F3B57C);
+  color: #FFFFFF;
   padding: 10px 14px;
   border-radius: 999px;
   text-decoration: none;
@@ -203,15 +228,21 @@ body {
   margin-top: 10px;
 }
 
-.venue-text {
-  font-size: 14px;
-  color: #666;
-  line-height: 1.6;
+.venue-name {
+  color: #405F7C;
+  font-weight: 700;
+  margin-bottom: 6px;
 }
 
-.link {
+.venue-text {
+  font-size: 14px;
+  color: var(--live-text);
+  line-height: 1.85;
+}
+
+.venue-link {
   display: inline-block;
-  color: #6B7CFF;
+  color: var(--live-blue-dark);
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
@@ -219,30 +250,34 @@ body {
   transition: opacity 0.2s;
 }
 
-.link:hover {
+.venue-link:hover {
   opacity: 0.7;
   text-decoration: underline;
 }
+
 /* ---------- セトリ ---------- */
 
 .spoiler {
-  background: #f8f9fb;
-  padding: 12px;
+  background: var(--live-blue-pale);
+  padding: 14px;
   border-radius: 10px;
   margin-top: 10px;
 }
 
 .highlight li {
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+  color: var(--live-text);
 }
 
 .section-title {
   margin: 10px 0;
+  color: #405F7C;
 }
 
 .setlist-box {
-  background: #fff;
-  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid var(--live-border);
+  border-radius: 14px;
   padding: 14px 16px;
   margin: 20px 0;
 }
@@ -251,7 +286,7 @@ body {
   cursor: pointer;
   font-weight: 700;
   font-size: 1rem;
-  color: #4d6c8a;
+  color: var(--live-blue-dark);
   list-style: none;
 }
 
@@ -262,6 +297,7 @@ body {
 .setlist-box summary::after {
   content: "＋";
   float: right;
+  color: var(--live-blue);
 }
 
 .setlist-box[open] summary::after {
@@ -275,6 +311,7 @@ body {
 
 .setlist-box li {
   margin-bottom: 8px;
+  color: var(--live-text);
 }
 
 /* ---------- 持ち物リスト ---------- */
@@ -282,7 +319,7 @@ body {
 .check-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 11px;
   margin-top: 14px;
 }
 
@@ -291,7 +328,8 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  font-size: 15px;
+  font-size: 14px;
+  color: var(--live-text);
 }
 
 .check-left {
@@ -303,15 +341,15 @@ body {
 .check-item input[type="checkbox"] {
   width: 18px;
   height: 18px;
-  accent-color: #0c6bca;
+  accent-color: var(--live-blue-dark);
 }
 
 .delete-btn {
   border: none;
-  background: #eef4ff;
-  color: #6b7cff;
-  width: 24px;
-  height: 24px;
+  background: var(--live-blue-light);
+  color: var(--live-blue-dark);
+  width: 26px;
+  height: 26px;
   border-radius: 999px;
   font-size: 14px;
   cursor: pointer;
@@ -325,27 +363,41 @@ body {
 
 #newItem {
   flex: 1;
-  border: none;
+  border: 1px solid var(--live-border);
   border-radius: 10px;
   padding: 10px 12px;
-  background: #f3f6fb;
+  background: #F8FAFC;
+  color: var(--live-text);
+  font-family: inherit;
   font-size: 14px;
+}
+
+#newItem:focus {
+  outline: 2px solid rgba(111, 159, 203, 0.25);
+  border-color: var(--live-blue);
 }
 
 #addBtn {
   border: none;
   border-radius: 10px;
-  padding: 10px 14px;
-  background: #1492ff;
-  color: white;
+  padding: 10px 16px;
+  background: var(--live-blue-dark);
+  color: #FFFFFF;
+  font-family: inherit;
   font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
+}
+
+#addBtn:hover {
+  background: #356B9B;
 }
 
 .save-text {
   font-size: 11px;
-  color: #888;
+  color: var(--live-text-light);
   margin-top: 14px;
+  line-height: 1.8;
 }
 
 /* ---------- 持ち物リスト内のリンク ---------- */
@@ -371,13 +423,13 @@ body {
 }
 
 .beginner-link {
-  background: #eef4ff;
-  color: #4d6c8a;
+  background: #EDF4FA;
+  color: #527A9E;
 }
 
 .common-link {
-  background: #f5f0ff;
-  color: #7b5cc7;
+  background: #F2EFFA;
+  color: #7968A6;
 }
 
 /* ---------- 交換画像 ---------- */
@@ -386,22 +438,23 @@ body {
   border-radius: 16px;
   padding: 22px;
   margin-bottom: 18px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
-  border: 1px solid #f3f4f6;
-  transform: translateY(-2px);
+  box-shadow: var(--live-shadow);
+  border: 1px solid var(--live-border);
   position: relative;
   background: linear-gradient(
     180deg,
-    #f8fbff 0%,
-    #eef5ff 100%
+    #FFFFFF 0%,
+    #F3F8FC 100%
   );
 }
 
 .exchange-card h2 {
   font-size: 16px;
-  margin-bottom: 12px;
-  border-left: 5px solid #6b7cff;
-  padding-left: 10px;
+  font-weight: 700;
+  color: #405F7C;
+  margin: 0 0 14px;
+  border-left: 4px solid var(--live-blue);
+  padding-left: 11px;
 }
 
 .exchange-sample {
@@ -412,16 +465,16 @@ body {
 }
 
 .exchangebtn {
-  border: none;
-  background: #ffffff;
-  color: #7ea4de;
+  border: 1px solid #DCE7F0;
+  background: #FFFFFF;
+  color: var(--live-blue-dark);
   padding: 8px 16px;
   border-radius: 999px;
   margin-top: 10px;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px rgba(55, 83, 110, 0.06);
   display: inline-block;
   text-decoration: none;
   white-space: nowrap;
@@ -438,7 +491,7 @@ body {
   align-items: center;
   gap: 8px;
   margin-bottom: 16px;
-  color: #6b7cff;
+  color: var(--live-blue-dark);
   font-size: 14px;
   font-weight: 700;
 }
@@ -446,7 +499,7 @@ body {
 .live-toolbar-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  gap: 14px 12px;
 }
 
 .toolbar-item {
@@ -455,7 +508,7 @@ body {
   align-items: center;
   gap: 8px;
   text-decoration: none;
-  color: #444;
+  color: var(--live-text);
 }
 
 .toolbar-icon {
@@ -467,9 +520,9 @@ body {
   justify-content: center;
   font-size: 22px;
   box-shadow:
-    0 6px 14px rgba(0, 0, 0, 0.08),
+    0 4px 12px rgba(55, 83, 110, 0.07),
     inset 0 2px 2px rgba(255, 255, 255, 0.9);
-  transition: 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .toolbar-item:active .toolbar-icon {
@@ -485,22 +538,22 @@ body {
 
 .goods .toolbar-icon {
   background: #FFF6E8;
-  color: #DD8A00;
+  color: #C98724;
 }
 
 .trade .toolbar-icon {
-  background: #F4EEFF;
-  color: #8B5CF6;
+  background: #F3EEFC;
+  color: #866BB9;
 }
 
 .venue .toolbar-icon {
-  background: #E8F8FF;
-  color: #0096C7;
+  background: #E8F5FA;
+  color: #438BA8;
 }
 
 .items .toolbar-icon {
-  background: #EEF4FF;
-  color: #6B7CFF;
+  background: #EAF1FA;
+  color: #5B83B0;
 }
 
 /* ---------- スマートフォン ---------- */
@@ -512,6 +565,10 @@ body {
     padding-top: 0;
   }
 
+  .title-box {
+    padding: 12px 10px 16px;
+  }
+
   .tour-name {
     font-size: 24px;
     letter-spacing: 1px;
@@ -520,6 +577,11 @@ body {
   .card,
   .exchange-card {
     padding: 18px;
+  }
+
+  .card h2,
+  .exchange-card h2 {
+    font-size: 15px;
   }
 
   .item-menu {
@@ -537,4 +599,12 @@ body {
     font-size: 11px;
   }
 
+  .venue-text {
+    font-size: 14px;
+  }
+
+  .exchangebtn {
+    font-size: 13px;
+    padding: 8px 13px;
+  }
 }
