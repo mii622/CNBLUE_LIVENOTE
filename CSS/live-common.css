@@ -235,9 +235,10 @@ body {
 }
 
 .venue-text {
-  font-size: 14px;
-  color: var(--live-text);
-  line-height: 1.85;
+  color: #84919D;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 8px 0 12px;
 }
 
 .venue-link {
