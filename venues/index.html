@@ -1,21 +1,24 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QZG2G4761S"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-QZG2G4761S');
 </script>
-<title>会場まとめ</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<title>会場まとめ | CNBLUE LIVE NOTE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 <!-- OGP -->
 <meta property="og:title" content="VENUES | CNBLUE LIVE NOTE">
 <meta property="og:description" content="会場情報まとめ">
@@ -30,217 +33,249 @@
 <meta name="twitter:image" content="https://mii622.github.io/CNBLUE_LIVENOTE/images/ogp/venue.jpg">
 
 <link rel="manifest" href="/CNBLUE_LIVENOTE/manifest.json">
-<meta name="theme-color" content="#afcbda">
-<style>
+<meta name="theme-color" content="#B9D3EB">
 
-/* =====================
-   BASE
-===================== */
+<style>
+/* ========================================
+   VENUES LIST
+======================================== */
+
+/* ---------- BASE ---------- */
+
 body {
   font-family: 'Noto Sans JP', sans-serif;
   margin: 0;
-  background: linear-gradient(180deg, #f9fafc 0%, #f5f7ff 100%);
+  background: #F5F8FB;
+  color: #3F4B57;
+  line-height: 1.7;
 }
 
-/* =====================
-   HEADER
-===================== */
-.header {
-  font-weight: 800;
-  font-size: 16px;
-  letter-spacing: 2px;
+/* ---------- PAGE HEADER ---------- */
+
+.list-header {
   text-align: center;
-  padding: 14px 0;
-  color: #6b7cff;
+  padding: 28px 16px 18px;
 }
 
-.header::after {
+.list-header-title {
+  color: #477DAE;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.list-header-title::after {
   content: "";
   display: block;
-  width: 40px;
-  height: 2px;
-  background: #6b7cff;
-  margin: 8px auto 0;
-  border-radius: 2px;
-  opacity: 0.6;
+  width: 34px;
+  height: 3px;
+  margin: 10px auto 0;
+  background: #78A9D5;
+  border-radius: 10px;
 }
 
-/* =====================
-   CONTAINER
-===================== */
+/* ---------- CONTAINER ---------- */
+
 .container {
   max-width: 900px;
-  margin: auto;
-  padding: 20px 16px;
+  margin: 0 auto;
+  padding: 12px 20px 60px;
+  box-sizing: border-box;
 }
 
-/* =====================
-   SECTION
-===================== */
+/* ---------- REGION ---------- */
+
 .section {
-  color: #6b7cff;
-  font-weight: 600;
-  font-size: 12px;
-  margin: 22px 4px 10px;
-  border-left: 4px solid #6b7cff;
-  padding-left: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 28px 2px 14px;
+  color: #477DAE;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
 }
 
-/* =====================
-   LIST
-===================== */
+.section::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #DCE7F0;
+}
+
+/* ---------- LIST ---------- */
+
 .live-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
-/* =====================
-   CARD
-===================== */
+/* ---------- VENUE CARD ---------- */
+
 .live-item {
   display: flex;
-  gap: 14px;
   align-items: center;
+  justify-content: space-between;
 
-  background: #fff;
-  border-radius: 16px;
-  padding: 12px;
+  min-height: 58px;
+  padding: 12px 18px;
 
-  box-shadow: 0 10px 24px rgba(0,0,0,0.06);
-  border: 1px solid rgba(0,0,0,0.04);
+  background: #FFFFFF;
+  border: 1px solid #E3EAF0;
+  border-radius: 14px;
 
   text-decoration: none;
-  color: #000;
+  color: #3F4B57;
 
-  transition: 0.2s;
+  box-shadow: 0 4px 14px rgba(55,83,110,0.055);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.live-item::after {
+  content: "›";
+  color: #78A9D5;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  margin-left: 12px;
 }
 
 .live-item:hover {
-  transform: translateX(4px);
-  background: #eaf0ff;
+  transform: translateY(-2px);
+  border-color: #C7DCEC;
+  box-shadow: 0 7px 18px rgba(55,83,110,0.10);
 }
 
-/* =====================
-   IMAGE（ここ重要）
-===================== */
-.live-item img {
-  width: 170px;   /* ← しっかり大きく */
-  height: 120px;
-  object-fit: cover;
-  border-radius: 12px;
-  flex-shrink: 0;
-  object-position: 50% 40%;
-}
+/* ---------- TEXT ---------- */
 
-/* =====================
-   TEXT
-===================== */
 .live-text {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  min-width: 0;
 }
 
 .live-title {
-  font-size: 15px;
-  font-weight: bold;
-  color: #2f3337
+  font-size: 14px;
+  font-weight: 700;
+  color: #3F4B57;
+  line-height: 1.6;
 }
 
-.live-sub {
-  font-size: 12px;
-  color: #666;
-  margin-top: 4px;
-}
+/* ========================================
+   MOBILE
+======================================== */
 
-/* =====================
-   SP調整
-===================== */
 @media (max-width: 600px) {
 
-  .live-item img {
-    width: 150px;
-    height: 90px;
+  .list-header {
+    padding: 22px 12px 14px;
+  }
+
+  .list-header-title {
+    font-size: 16px;
+  }
+
+  .container {
+    padding: 10px 14px 48px;
+  }
+
+  .section {
+    margin: 24px 2px 12px;
+    font-size: 16px;
+  }
+
+  .live-list {
+    gap: 9px;
+  }
+
+  .live-item {
+    min-height: 54px;
+    padding: 11px 14px;
+    border-radius: 12px;
   }
 
   .live-title {
-    font-size: 14px;
+    font-size: 13px;
   }
 
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- ヘッダー（共通読み込み） -->
+<!-- 共通ヘッダー -->
 <div id="header"></div>
 
-<div class="header">VENUES LIST</div>
+<!-- PAGE TITLE -->
+<div class="list-header">
+  <div class="list-header-title">VENUES LIST</div>
+</div>
 
 <div class="container">
-<!-- 2026 -->
-<div class="section">関東</div>
 
-<div class="live-list">
+  <!-- 関東 -->
+  <div class="section">関東</div>
 
-  <a href="pia.html" class="live-item">
-    <div class="live-text">
-      <div class="live-title">【横浜】ぴあアリーナMM</div>
-    </div>
-  </a>
+  <div class="live-list">
 
-  <a href="garden.html" class="live-item">
-    <div class="live-text">
-      <div class="live-title">
-        【東京】東京ガーデンシアター
+    <a href="pia.html" class="live-item">
+      <div class="live-text">
+        <div class="live-title">【横浜】ぴあアリーナMM</div>
       </div>
-    </div>
-  </a>
+    </a>
 
-  <a href="pacifico.html" class="live-item">
-    <div class="live-text">
-      <div class="live-title">
-        【横浜】パシフィコ横浜国立大ホール
+    <a href="garden.html" class="live-item">
+      <div class="live-text">
+        <div class="live-title">【東京】東京ガーデンシアター</div>
       </div>
-    </div>
-  </a>
+    </a>
 
-   <a href="budokan.html" class="live-item">
-    <div class="live-text">
-      <div class="live-title">
-        【東京】日本武道館
+    <a href="pacifico.html" class="live-item">
+      <div class="live-text">
+        <div class="live-title">【横浜】パシフィコ横浜国立大ホール</div>
       </div>
-    </div>
-  </a>
-  
-<a href="Messe.html" class="live-item">
-    <div class="live-text">
-      <div class="live-title">
-        【千葉】幕張メッセ
-      </div>
-    </div>
-  </a>
+    </a>
 
-
-  <a href="LaLa.html" class="live-item">
-    <div class="live-text">
-      <div class="live-title">
-        【千葉】ららアリーナ東京ベイ
+    <a href="budokan.html" class="live-item">
+      <div class="live-text">
+        <div class="live-title">【東京】日本武道館</div>
       </div>
-    </div>
-  </a>
+    </a>
+
+    <a href="Messe.html" class="live-item">
+      <div class="live-text">
+        <div class="live-title">【千葉】幕張メッセ</div>
+      </div>
+    </a>
+
+    <a href="LaLa.html" class="live-item">
+      <div class="live-text">
+        <div class="live-title">【千葉】ららアリーナ東京ベイ</div>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- 関西 -->
   <div class="section">関西</div>
 
-<div class="live-list">
+  <div class="live-list">
 
-  <a href="world.html" class="live-item">
-    <div class="live-text">
-      <div class="live-title">【神戸】ワールド記念ホール</div>
-    </div>
-  </a>
+    <a href="world.html" class="live-item">
+      <div class="live-text">
+        <div class="live-title">【神戸】ワールド記念ホール</div>
+      </div>
+    </a>
+
+  </div>
+
 </div>
 
 <script>
