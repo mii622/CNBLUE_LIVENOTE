@@ -1,583 +1,480 @@
+
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QZG2G4761S"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-QZG2G4761S');
 </script>
 
-<title>持ち物リスト</title>
+<title>持ち物リスト | CNBLUE LIVE NOTE</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- 共通CSS -->
+<link rel="stylesheet" href="../CSS/common.css">
+
 <link rel="manifest" href="/CNBLUE_LIVENOTE/manifest.json">
+<meta name="theme-color" content="#afcbda">
 
 <style>
-
-body{
-
-font-family:'Noto Sans JP',sans-serif;
-
-background:
-linear-gradient(
-180deg,
-#f9fafc 0%,
-#f5f7ff 100%
-);
-
-margin:0;
-
-padding:20px;
-
-color:#1e242a;
-
+/* =====================
+   BASE
+===================== */
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  margin: 0;
+  background: #F5F8FB;
+  color: #3F4B57;
 }
 
-
-.container{
-
-max-width:800px;
-
-margin:auto;
-
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  box-sizing: border-box;
 }
 
-
-
-.title-box{
-
-text-align:center;
-
-margin-bottom:25px;
-
-padding:10px 16px 18px;
-
+/* =====================
+   PAGE TITLE
+===================== */
+.title-box {
+  text-align: center;
+  margin-bottom: 26px;
+  padding: 10px 16px 12px;
 }
 
-
-
-.page-label{
-
-font-size:14px;
-
-font-weight:700;
-
-letter-spacing:3px;
-
-color:#6b7cff;
-
+.page-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: #477DAE;
 }
 
-
-.page-label::after{
-
-content:"";
-
-display:block;
-
-width:36px;
-
-height:2px;
-
-margin:8px auto;
-
-background:
-linear-gradient(
-90deg,
-#6b7cff,
-#a9c8ff
-);
-
-border-radius:2px;
-
+.page-label::after {
+  content: "";
+  display: block;
+  width: 38px;
+  height: 2px;
+  margin: 8px auto;
+  background: #6F9FCB;
+  border-radius: 2px;
 }
 
-
-
-.title{
-font-size:28px;
-  font-weight:800;
-  letter-spacing:2px;
-  line-height:1.4;
-  margin:10px 0 6px;
-  margin-top:16px;
-  color:#2b2f3a;
-  opacity:0.92;
-  /* ちょい高級感 */
-  text-shadow:0 2px 10px rgba(0,0,0,0.05);
+.title {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.5;
+  margin: 12px 0 0;
+  color: #3F4B57;
 }
 
-
-
-
-.card{
-
-background:white;
-
-border-radius:16px;
-
-padding:22px;
-
-margin-bottom:18px;
-
-box-shadow:
-0 10px 24px rgba(0,0,0,0.06);
-
-border:
-1px solid #f3f4f6;
-
+/* =====================
+   CARD
+===================== */
+.card {
+  background: #FFFFFF;
+  border: 1px solid #E3EAF0;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 16px rgba(55, 83, 110, 0.06);
 }
 
-
-
-.card h2{
-
-font-size:16px;
-
-margin:0 0 12px;
-
-border-left:
-5px solid #6b7cff;
-
-padding-left:10px;
-
+.card h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #477DAE;
+  margin: 0 0 14px;
+  padding-left: 11px;
+  border-left: 4px solid #6F9FCB;
+  line-height: 1.5;
 }
 
-
-
-.check-list{
-
-display:flex;
-
-flex-direction:column;
-
-gap:10px;
-
-margin-top:14px;
-
+.card p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #687684;
+  margin: 0 0 14px;
 }
 
-
-
-.check-item{
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-gap:10px;
-
-font-size:15px;
-
+/* =====================
+   CHECK LIST
+===================== */
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
 }
 
-
-
-.check-left{
-
-display:flex;
-
-align-items:center;
-
-gap:10px;
-
+.check-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 2px 0;
 }
 
-
-
-.check-left input{
-
-width:18px;
-
-height:18px;
-
-accent-color:#0c6bca;
-
+.check-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
 }
 
-
-
-.delete-btn{
-
-border:none;
-
-background:#eef4ff;
-
-color:#6b7cff;
-
-width:24px;
-
-height:24px;
-
-border-radius:999px;
-
-font-size:14px;
-
-cursor:pointer;
-
+.check-left input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: #477DAE;
+  cursor: pointer;
 }
 
-
-
-
-.add-area{
-
-display:flex;
-
-gap:8px;
-
-margin-top:18px;
-
+.check-left span {
+  overflow-wrap: anywhere;
 }
 
+/* =====================
+   DELETE BUTTON
+===================== */
+.delete-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  border: none;
+  background: #EEF4F9;
+  color: #7895AF;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
 
+.delete-btn:active {
+  background: #DCEAF5;
+  transform: scale(0.92);
+}
+
+/* =====================
+   INPUT AREA
+===================== */
+.add-area,
+.create-area {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
 
 .add-area input,
-.create-area input{
-
-flex:1;
-
-border:none;
-
-background:#f3f6fb;
-
-padding:10px 12px;
-
-border-radius:10px;
-
-font-size:14px;
-
+.create-area input {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid #E3EAF0;
+  background: #F7F9FC;
+  padding: 11px 12px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #3F4B57;
+  outline: none;
 }
 
-
-
-
-button{
-
-cursor:pointer;
-
+.add-area input:focus,
+.create-area input:focus {
+  border-color: #8DB5D8;
+  background: #FFFFFF;
 }
 
-
-
-.add-btn{
-
-border:none;
-
-background:#1492ff;
-
-color:white;
-
-padding:10px 14px;
-
-border-radius:10px;
-
-font-size:14px;
-
+.add-area input::placeholder,
+.create-area input::placeholder {
+  color: #A0ABB5;
 }
 
-
-
-.create-area{
-
-display:flex;
-
-gap:8px;
-
+button {
+  font-family: inherit;
+  cursor: pointer;
 }
 
-
-
-.create-btn{
-
-border:none;
-
-background:
-
-linear-gradient(
-135deg,
-#6b7cff,
-#a9c8ff
-);
-
-color:white;
-
-padding:10px 18px;
-
-border-radius:999px;
-
-font-size:14px;
-
+/* =====================
+   ADD BUTTON
+===================== */
+.add-btn {
+  flex-shrink: 0;
+  border: none;
+  background: #477DAE;
+  color: #FFFFFF;
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: 0.2s;
 }
 
-
-
-.list-card{
-
-background:#f8fbff;
-
-border-radius:12px;
-
-padding:14px;
-
-margin-top:10px;
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-cursor:pointer;
-
-font-weight:700;
-
+.add-btn:active {
+  background: #376B9C;
+  transform: scale(0.96);
 }
 
-
-
-.toggle{
-
-color:#6b7cff;
-
-font-size:20px;
-
+/* =====================
+   CREATE BUTTON
+===================== */
+.create-btn {
+  flex-shrink: 0;
+  border: none;
+  background: #477DAE;
+  color: #FFFFFF;
+  padding: 10px 18px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: 0.2s;
 }
 
-
-
-
-.open-area{
-
-margin-top:20px;
-
-display:none;
-
+.create-btn:active {
+  background: #376B9C;
+  transform: scale(0.96);
 }
 
-
-
-.open-title{
-
-font-size:16px;
-
-font-weight:700;
-
-border-left:
-5px solid #6b7cff;
-
-padding-left:10px;
-
-margin-bottom:14px;
-
+/* =====================
+   LIST CARD
+===================== */
+.list-card {
+  background: #F4F8FC;
+  border: 1px solid #E5EDF4;
+  border-radius: 11px;
+  padding: 14px;
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  color: #3F4B57;
+  transition: background 0.2s;
 }
 
-
-
-.save-text{
-
-font-size:11px;
-
-color:#888;
-
-margin-top:14px;
-
-}
-.save-text{
-  font-size:11px;
-  color:#888;
-  margin-top:14px;
+.list-card:active {
+  background: #EAF2F9;
 }
 
+.list-card > span:first-child {
+  overflow-wrap: anywhere;
+}
+
+.list-card .toggle {
+  color: #477DAE;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* リスト削除ボタン */
+.list-delete {
+  width: 27px;
+  height: 27px;
+  font-size: 12px;
+}
+
+/* =====================
+   OPEN LIST
+===================== */
+.open-area {
+  margin-top: 20px;
+  display: none;
+  padding-top: 18px;
+  border-top: 1px solid #E3EAF0;
+}
+
+.open-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #477DAE;
+  border-left: 4px solid #6F9FCB;
+  padding-left: 11px;
+  margin-bottom: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* =====================
+   SAVE TEXT
+===================== */
+.save-text {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #8995A0;
+  margin-top: 14px;
+}
+
+/* =====================
+   MOBILE
+===================== */
+@media (max-width: 480px) {
+
+  .container {
+    padding: 18px 13px 32px;
+  }
+
+  .title-box {
+    margin-bottom: 20px;
+  }
+
+  .title {
+    font-size: 23px;
+  }
+
+  .card {
+    padding: 17px 15px;
+    border-radius: 14px;
+  }
+
+  .card h2 {
+    font-size: 14px;
+  }
+
+  .check-item {
+    font-size: 13px;
+  }
+
+  .add-area,
+  .create-area {
+    gap: 6px;
+  }
+
+  .add-area input,
+  .create-area input {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  .add-btn,
+  .create-btn {
+    padding: 10px 11px;
+    font-size: 12px;
+  }
+
+}
 </style>
-
 </head>
 
-
 <body>
+
+<!-- 共通ヘッダー -->
 <div id="header"></div>
 
 <div class="container">
 
+  <!-- PAGE TITLE -->
+  <div class="title-box">
+    <div class="page-label">PACKING LIST</div>
+    <div class="title">持ち物リスト</div>
+  </div>
 
-<div class="title-box">
+  <!-- 基本セット -->
+  <div class="card">
 
-<div class="page-label">
-PACKING LIST
-</div>
+    <h2>共通アイテム</h2>
 
-<div class="title">
-持ち物リスト
-</div>
+    <p class="save-text">
+      ・すべての持ち物リストに共通して入れたいアイテムをセットできます<br>
+      ・共通アイテムは自動で持ち物リストに追加されます
+    </p>
 
-</div>
+    <div id="basicList" class="check-list"></div>
 
+    <div class="add-area">
+      <input
+        id="basicInput"
+        placeholder="共通アイテムに追加"
+      >
 
+      <button id="basicAdd" class="add-btn">
+        ＋追加
+      </button>
+    </div>
 
+  </div>
 
-<!-- 基本セット -->
+  <!-- 新規作成 -->
+  <div class="card">
 
-<div class="card">
+    <h2>新しいリストを作成</h2>
 
+    <p>
+      ライブページがない公演や、遠征・フェス用のリストを作成できます。
+    </p>
 
-<h2>
-共通アイテム
-</h2>
+    <div class="create-area">
+      <input
+        id="newListName"
+        placeholder="例：サマソニ2026"
+      >
+
+      <button id="createBtn" class="create-btn">
+        作成
+      </button>
+    </div>
+
+  </div>
+
+  <!-- 作成済み -->
+  <div class="card">
+
+    <h2>作成したリスト</h2>
+
+    <div id="lists"></div>
+
+    <div id="openArea" class="open-area">
+
+      <div id="openTitle" class="open-title"></div>
+
+      <div id="openList" class="check-list"></div>
+
+      <div class="add-area">
+        <input
+          id="itemInput"
+          placeholder="持ち物を追加"
+        >
+
+        <button id="itemAdd" class="add-btn">
+          ＋追加
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
   <p class="save-text">
-    ・すべての持ち物リストに共通して入れたいアイテムをセットできます<br>
-    ・共通アイテムは自動で持ち物リストに追加されます
+    ※このリストは端末内に保存されます
   </p>
 
-  <div id="basicList"
-class="check-list">
 </div>
 
-
-
-<div class="add-area">
-
-
-<input
-id="basicInput"
-placeholder="共通アイテムに追加">
-
-
-<button
-id="basicAdd"
-class="add-btn">
-
-＋追加
-
-</button>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-<!-- 新規作成 -->
-
-<div class="card">
-
-
-<h2>
-新しいリストを作成
-</h2>
-
-
-<p>
-ライブページがない公演や、遠征・フェス用のリストを作成できます。
-</p>
-
-
-<div class="create-area">
-
-
-<input
-id="newListName"
-placeholder="例：サマソニ2026">
-
-
-<button
-id="createBtn"
-class="create-btn">
-
-作成
-
-</button>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-<!-- 作成済み -->
-
-<div class="card">
-
-
-<h2>
-作成したリスト
-</h2>
-
-
-<div id="lists">
-</div>
-
-
-
-<div id="openArea"
-class="open-area">
-
-
-<div id="openTitle"
-class="open-title">
-</div>
-
-
-
-<div id="openList"
-class="check-list">
-</div>
-
-
-
-<div class="add-area">
-
-
-<input
-id="itemInput"
-placeholder="持ち物を追加">
-
-
-<button
-id="itemAdd"
-class="add-btn">
-
-＋追加
-
-</button>
-
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-
-<p class="save-text">
-※このリストは端末内に保存されます
-</p>
-
-
-</div>
-  <!-- ✔ 共通ヘッダー読み込み -->
+<!-- 共通ヘッダー読み込み -->
 <script>
 fetch("../header.html")
   .then(res => res.text())
@@ -585,706 +482,483 @@ fetch("../header.html")
     document.getElementById("header").innerHTML = data;
   });
 </script>
+
 <script>
-
-
 // ==========================
 // データ読み込み
 // ==========================
 
-
 // 基本セット
 let savedBasic =
-JSON.parse(
-localStorage.getItem("packing_basic")
-);
-
+  JSON.parse(
+    localStorage.getItem("packing_basic")
+  );
 
 let basicItems =
-savedBasic
-?
-savedBasic.map(item =>
-  typeof item === "string"
-  ? item
-  : item.text
-)
-:
-[
-"スマホ",
-"現金",
-"ペンライト",
-"モバイルバッテリー",
-"ペンラの電池"
-];
-
+  savedBasic
+  ?
+  savedBasic.map(item =>
+    typeof item === "string"
+    ? item
+    : item.text
+  )
+  :
+  [
+    "スマホ",
+    "現金",
+    "ペンライト",
+    "モバイルバッテリー",
+    "ペンラの電池"
+  ];
 
 // 作成リスト
 let lists =
-JSON.parse(
-localStorage.getItem("packing_lists")
-)
-||
-[];
-
-
+  JSON.parse(
+    localStorage.getItem("packing_lists")
+  )
+  ||
+  [];
 
 // 現在開いているリスト
 let currentId = null;
-
-
 
 
 // ==========================
 // 保存
 // ==========================
 
-
 function save(){
 
-localStorage.setItem(
-"packing_basic",
-JSON.stringify(basicItems)
-);
+  localStorage.setItem(
+    "packing_basic",
+    JSON.stringify(basicItems)
+  );
 
-
-localStorage.setItem(
-"packing_lists",
-JSON.stringify(lists)
-);
+  localStorage.setItem(
+    "packing_lists",
+    JSON.stringify(lists)
+  );
 
 }
-
 
 
 // ==========================
 // 基本セット表示
 // ==========================
 
-
 function renderBasic(){
 
+  const area =
+    document.getElementById("basicList");
 
-const area =
-document.getElementById("basicList");
+  area.innerHTML = "";
 
+  basicItems.forEach((item,index)=>{
 
-area.innerHTML="";
+    const div =
+      document.createElement("div");
 
+    div.className = "check-item";
 
-basicItems.forEach((item,index)=>{
+    div.innerHTML = `
+      <span>${item}</span>
 
+      <button class="delete-btn">
+        ×
+      </button>
+    `;
 
-const div =
-document.createElement("div");
+    div.querySelector(".delete-btn")
+      .onclick = ()=>{
 
+        basicItems.splice(index,1);
 
-div.className="check-item";
+        save();
 
+        renderBasic();
 
-div.innerHTML=`
+      };
 
-<span>
-${item}
-</span>
+    area.appendChild(div);
 
-<button
-class="delete-btn">
-
-×
-
-</button>
-
-`;
-
-
-
-div.querySelector(".delete-btn")
-.onclick=()=>{
-
-
-basicItems.splice(index,1);
-
-
-save();
-
-
-renderBasic();
-
-
-};
-
-
-
-area.appendChild(div);
-
-
-});
-
+  });
 
 }
-
-
 
 
 // ==========================
 // 基本セット追加
 // ==========================
 
-
 document
-.getElementById("basicAdd")
-.onclick=()=>{
+  .getElementById("basicAdd")
+  .onclick = ()=>{
 
+    const input =
+      document.getElementById("basicInput");
 
-const input =
-document.getElementById("basicInput");
+    const text =
+      input.value.trim();
 
+    if(!text)return;
 
-const text =
-input.value.trim();
+    basicItems.push(text);
 
+    input.value = "";
 
-if(!text)return;
+    save();
 
+    renderBasic();
 
-
-basicItems.push(text);
-
-
-
-input.value="";
-
-
-save();
-
-
-renderBasic();
-
-
-};
-
-
-
+  };
 
 
 // ==========================
 // 新規リスト作成
 // ==========================
 
-
 document
-.getElementById("createBtn")
-.onclick=()=>{
+  .getElementById("createBtn")
+  .onclick = ()=>{
 
+    const input =
+      document.getElementById("newListName");
 
-const input =
-document.getElementById("newListName");
+    const name =
+      input.value.trim();
 
+    if(!name)return;
 
-const name =
-input.value.trim();
+    lists.push({
+      id: "custom_" + Date.now(),
+      name: name,
+      type: "custom",
+      items: [],
+      checked: {}
+    });
 
+    input.value = "";
 
+    save();
 
-if(!name)return;
+    renderLists();
 
-
-
-
-lists.push({
-id:
-"custom_"
-+
-Date.now(),
-name:name,
-type:"custom",
-// 個別追加分だけ保存
-items:[],
-// 基本セットのチェック状態
-checked:{}
-});
-
-
-
-input.value="";
-
-
-save();
-
-
-renderLists();
-
-
-};
-
-
-
-
+  };
 
 
 // ==========================
 // リスト一覧表示
 // ==========================
 
-
 function renderLists(){
 
+  const area =
+    document.getElementById("lists");
 
-const area =
-document.getElementById("lists");
+  area.innerHTML = "";
 
+  lists
+    .filter(list => list.visible !== false)
+    .forEach(list=>{
 
-area.innerHTML="";
+      const div =
+        document.createElement("div");
 
+      div.className = "list-card";
 
+      div.innerHTML = `
+        <span>${list.name}</span>
 
-lists
-.filter(
-list=>list.visible!==false
-)
-.forEach(list=>{
+        <div style="display:flex;align-items:center;gap:10px;">
 
+          <button class="delete-btn list-delete">
+            <i class="fa-solid fa-trash"></i>
+          </button>
 
-const div =
-document.createElement("div");
+          <span class="toggle">
+            ${currentId === list.id ? "−" : "＋"}
+          </span>
 
+        </div>
+      `;
 
-div.className="list-card";
+      const deleteBtn =
+        div.querySelector(".list-delete");
 
+      deleteBtn.onclick = (e)=>{
 
-div.innerHTML=`
+        e.stopPropagation();
 
-<span>
-${list.name}
-</span>
+        if(list.type === "live"){
 
-<div style="display:flex;align-items:center;gap:10px;">
+          if(!confirm("このライブの持ち物リストを一覧から非表示にしますか？")){
+            return;
+          }
 
-<button
-class="delete-btn list-delete">
+          list.visible = false;
 
-<i class="fa-solid fa-trash"></i>
+        }else{
 
-</button>
+          if(!confirm("このリストを削除しますか？")){
+            return;
+          }
 
-<span class="toggle">
+          lists = lists.filter(
+            x => x.id !== list.id
+          );
 
-${currentId === list.id ? "−" : "＋"}
+        }
 
-</span>
+        if(currentId === list.id){
 
-</div>
+          currentId = null;
 
-`;
-const deleteBtn =
-div.querySelector(".list-delete");
+          document.getElementById("openArea")
+            .style.display = "none";
 
-deleteBtn.onclick=(e)=>{
+        }
 
-  e.stopPropagation();
+        save();
 
-  if(list.type==="live"){
+        renderLists();
 
-    if(!confirm("このライブの持ち物リストを一覧から非表示にしますか？")){
-      return;
-    }
+      };
 
-    list.visible = false;
+      div.onclick = ()=>{
 
-  }else{
+        if(currentId === list.id){
 
-    if(!confirm("このリストを削除しますか？")){
-      return;
-    }
+          currentId = null;
 
-    lists = lists.filter(
-      x => x.id !== list.id
-    );
+          document.getElementById("openArea")
+            .style.display = "none";
 
-  }
+          renderLists();
 
-  if(currentId === list.id){
-    currentId = null;
-    document.getElementById("openArea").style.display = "none";
-  }
+          return;
 
-  save();
-  renderLists();
+        }
 
-};
-  
-div.onclick=()=>{
+        openList(list.id);
 
+      };
 
-if(currentId === list.id){
+      area.appendChild(div);
 
-
-currentId=null;
-
-
-document
-.getElementById("openArea")
-.style.display="none";
-
-
-renderLists();
-
-
-return;
-
+    });
 
 }
-
-
-
-openList(list.id);
-
-
-};
-
-
-
-area.appendChild(div);
-
-
-
-});
-
-
-}
-
-
-
-
 
 
 // ==========================
 // リストを開く
 // ==========================
 
-
 function openList(id){
 
+  currentId = id;
 
-currentId=id;
+  const list =
+    lists.find(x => x.id === id);
 
+  document.getElementById("openArea")
+    .style.display = "block";
 
+  document.getElementById("openTitle")
+    .textContent = list.name;
 
-const list =
-lists.find(
-x=>x.id===id
-);
+  renderOpen(list);
 
-
-
-document
-.getElementById("openArea")
-.style.display="block";
-
-
-
-document
-.getElementById("openTitle")
-.textContent =
-list.name;
-
-
-
-renderOpen(list);
-
-
-renderLists();
-
-
+  renderLists();
 
 }
-
-
-
 
 
 // ==========================
 // 開いたリスト表示
 // ==========================
 
-
 function renderOpen(list){
 
+  const area =
+    document.getElementById("openList");
 
+  area.innerHTML = "";
 
-const area =
-document.getElementById("openList");
+  // 基本セット + 個別追加
+  const displayItems = [];
 
+  // 基本セット
+  basicItems.forEach(text=>{
 
-area.innerHTML="";
+    displayItems.push({
 
+      text: text,
 
+      type: "basic",
 
-// 基本セット + 個別追加
+      checked:
+        list.checked[text]
+        ||
+        false
 
-const displayItems = [];
+    });
 
+  });
 
+  // 個別追加
+  list.items.forEach(item=>{
 
-// 基本セット
+    displayItems.push({
 
-basicItems.forEach(text=>{
+      text: item.text,
 
+      type: "custom",
 
-displayItems.push({
+      checked: item.checked
 
-text:text,
+    });
 
-type:"basic",
+  });
 
-checked:
-list.checked[text]
-||
-false
+  displayItems.forEach((item,index)=>{
 
-});
+    const div =
+      document.createElement("div");
 
+    div.className = "check-item";
 
-});
+    div.innerHTML = `
 
+      <label class="check-left">
 
+        <input
+          type="checkbox"
+          ${item.checked ? "checked" : ""}
+        >
 
-// 個別追加
+        <span>${item.text}</span>
 
-list.items.forEach(item=>{
+      </label>
 
+      ${
+        item.type === "custom"
+        ?
+        `
+        <button class="delete-btn">
+          ×
+        </button>
+        `
+        :
+        ""
+      }
 
-displayItems.push({
+    `;
 
-text:item.text,
+    // チェック変更
+    div.querySelector("input")
+      .onchange = (e)=>{
 
-type:"custom",
+        if(item.type === "basic"){
 
-checked:item.checked
+          list.checked[item.text] =
+            e.target.checked;
 
-});
+        }else{
 
+          let target =
+            list.items.find(
+              x => x.text === item.text
+            );
 
-});
+          if(target){
 
+            target.checked =
+              e.target.checked;
 
+          }
 
+        }
 
+        save();
 
+      };
 
-displayItems.forEach((item,index)=>{
+    // 個別削除
+    const del =
+      div.querySelector(".delete-btn");
 
+    if(del){
 
-const div =
-document.createElement("div");
+      del.onclick = ()=>{
 
+        list.items =
+          list.items.filter(
+            x => x.text !== item.text
+          );
 
-div.className="check-item";
+        save();
 
+        renderOpen(list);
 
+      };
 
-div.innerHTML=`
+    }
 
-<label class="check-left">
+    area.appendChild(div);
 
-
-<input type="checkbox"
-${item.checked ? "checked":""}>
-
-
-<span>
-${item.text}
-</span>
-
-
-</label>
-
-
-${
-item.type==="custom"
-
-?
-
-`
-<button class="delete-btn">
-×
-</button>
-`
-
-:
-
-""
+  });
 
 }
-
-
-`;
-
-
-
-
-
-// チェック変更
-
-div.querySelector("input")
-.onchange=(e)=>{
-
-
-if(item.type==="basic"){
-
-
-list.checked[item.text]
-=
-e.target.checked;
-
-
-}else{
-
-
-// 個別アイテムの更新
-
-let target =
-list.items.find(
-x=>x.text===item.text
-);
-
-
-if(target){
-
-target.checked =
-e.target.checked;
-
-}
-
-
-
-}
-
-
-
-save();
-
-
-};
-
-
-
-
-
-// 個別削除
-
-const del =
-div.querySelector(".delete-btn");
-
-
-if(del){
-
-
-del.onclick=()=>{
-
-
-list.items =
-list.items.filter(
-x=>x.text!==item.text
-);
-
-
-save();
-
-
-renderOpen(list);
-
-
-};
-
-
-}
-
-
-
-
-area.appendChild(div);
-
-
-
-});
-
-
-
-}
-
-
-
-
 
 
 // ==========================
 // 個別アイテム追加
 // ==========================
 
-
 document
-.getElementById("itemAdd")
-.onclick=()=>{
+  .getElementById("itemAdd")
+  .onclick = ()=>{
+
+    if(!currentId)return;
+
+    const input =
+      document.getElementById("itemInput");
+
+    const text =
+      input.value.trim();
+
+    if(!text)return;
+
+    const list =
+      lists.find(x => x.id === currentId);
+
+    list.items.push({
+
+      text: text,
+
+      checked: false
+
+    });
+
+    input.value = "";
+
+    save();
+
+    renderOpen(list);
+
+  };
 
 
-if(!currentId)return;
-
-
-
-const input =
-document.getElementById("itemInput");
-
-
-const text =
-input.value.trim();
-
-
-if(!text)return;
-
-
-
-
-const list =
-lists.find(
-x=>x.id===currentId
-);
-
-
-
-list.items.push({
-
-text:text,
-
-checked:false
-
-});
-
-
-
-input.value="";
-
-
-
-save();
-
-
-renderOpen(list);
-
-
-
-};
-
-
-
-
-
+// ==========================
 // 初期表示
+// ==========================
 
 renderBasic();
 
 renderLists();
 
-
-
 </script>
+
+</body>
+</html>
