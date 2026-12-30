@@ -1,387 +1,198 @@
+
 <!DOCTYPE html>
 <html lang="ja">
-  <head>
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QZG2G4761S"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QZG2G4761S"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-QZG2G4761S');
+  </script>
 
-  gtag('config', 'G-QZG2G4761S');
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <!-- OGP -->
-<meta property="og:title" content="GUIDE | CNBLUE LIVE NOTE">
-<meta property="og:description" content="おひとりさま参戦ガイド　ソウルコン編">
-<meta property="og:image" content="https://mii622.github.io/CNBLUE_LIVENOTE/images/ogp/guide.jpg">
-<meta property="og:url" content="https://mii622.github.io/CNBLUE_LIVENOTE/guide/seoul.html">
-<meta property="og:type" content="website">
+  <meta property="og:title" content="GUIDE | CNBLUE LIVE NOTE">
+  <meta property="og:description" content="おひとりさま参戦ガイド　ソウルコン編">
+  <meta property="og:image" content="https://mii622.github.io/CNBLUE_LIVENOTE/images/ogp/guide.jpg">
+  <meta property="og:url" content="https://mii622.github.io/CNBLUE_LIVENOTE/guide/seoul.html">
+  <meta property="og:type" content="website">
 
-<!-- Twitter/X -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GUIDE | CNBLUE LIVE NOTE">
-<meta name="twitter:description" content="おひとりさま参戦ガイド　ソウルコン編">
-<meta name="twitter:image" content="https://mii622.github.io/CNBLUE_LIVENOTE/images/ogp/guide.jpg">
+  <!-- Twitter/X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GUIDE | CNBLUE LIVE NOTE">
+  <meta name="twitter:description" content="おひとりさま参戦ガイド　ソウルコン編">
+  <meta name="twitter:image" content="https://mii622.github.io/CNBLUE_LIVENOTE/images/ogp/guide.jpg">
 
-<link rel="manifest" href="/CNBLUE_LIVENOTE/manifest.json">
-<meta name="theme-color" content="#afcbda">
-    
+  <link rel="manifest" href="/CNBLUE_LIVENOTE/manifest.json">
+  <meta name="theme-color" content="#afcbda">
+
   <title>CNBLUE GUIDE</title>
-    <meta name="description"
-content="ソウルコン初心者によるソウルコン参戦ガイド">
+  <meta name="description" content="ソウルコン初心者によるソウルコン参戦ガイド">
 
-<style>
-body {
-  font-family: 'Noto Sans JP', sans-serif;
-  background: linear-gradient(180deg, #f9fafc 0%, #f5f7ff 100%);
-  margin: 0;
-  padding: 16px;
-  line-height: 2.05;
-  color: #222;
-  -webkit-text-size-adjust: 100%;
+  <!-- CSS -->
+  <link rel="stylesheet" href="../CSS/common.css">
+  <link rel="stylesheet" href="../CSS/guide-common.css">
+</head>
 
-  word-break: normal;
-  overflow-wrap: anywhere;
-}
-.container {
-  max-width: 820px;
-  width: 100%;
-  margin: 0 auto;
-}
-.header {
-  font-weight: 800;
-  font-size: 16px;
-  letter-spacing: 2px;
-  text-align: center;
-  padding: 14px 0;
-  color: #6b7cff;
-  position: relative;
-}
+<body class="guide-page">
 
-.header::after {
-  content: "";
-  display: block;
-  width: 40px;
-  height: 2px;
-  background: #6b7cff;
-  margin: 8px auto 0;
-  border-radius: 2px;
-  opacity: 0.6;
-}
-  
-
-.site-subtitle{
-
-  font-size: 0.92rem;
-
-  line-height: 1.9;
-
-  color: #666;
-
-  text-align: center;
-
-  margin: 0 auto 28px;
-
-  max-width: 90%;
-}
-/* カード */
-.card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 18px;
-  margin-bottom: 20px;
-  box-shadow: 0 10px 24px rgba(0,0,0,0.06);
-  border: 1px solid rgba(0,0,0,0.05);
-}
-
-/* タイトル */
-.main-title {
-  text-align: center;
-  font-size: 20px;
-  font-weight: 900;
-  margin: 10px 0 16px;
-  color: #333;
-}
-
-/* セクションタイトル */
-h1.section-title {
-  font-size: 18px;
-  font-weight: 900;
-  color: #6b7cff;
-  margin: 0 0 16px;
-  border-left: 4px solid #6b7cff;
-  padding-left: 10px;
-  line-height: 1.6;
-}
-
-/* Q */
-.q {
-  font-weight: 700;
-  margin-top: 24px;
-  margin-bottom: 14px;
-  color: #333;
-  line-height: 1.8;
-}
-
-/* A */
-.a {
-  font-weight: 700;
-  color: #2b5cff;
-  margin-top: 4px;
-  margin-bottom: 20px;
-  line-height: 2.1;
-}
-
-/* 区切り */
-hr {
-  border: none;
-  border-top: 1px solid #eee;
-  margin: 26px 0;
-}
-
-/* 段落 */
-p {
-  margin: 0 0 14px;
-}
-
-/* リスト */
-ul {
-  padding-left: 18px;
-}
-
-li {
-  margin-bottom: 8px;
-  line-height: 1.9;
-}
-
-/* 強調 */
-strong {
-  font-weight: 900;
-}
-  .x-area {
-  text-align: center;
-  margin-top: 24px;
-}
-
-.x-text {
-  margin-bottom: 10px;
-}
-
-.x-btn {
-  display: inline-block;
-  background: #000;
-  color: #fff;
-  font-weight: 700;
-  padding: 12px 22px;
-  border-radius: 999px;
-  text-decoration: none;
-  transition: 0.25s;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
-}
-
-.x-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(0,0,0,0.2);
-}
-.marshmallow-button{
-  background:#ff8fb3;
-  display: inline-block;
-  color: #fff;
-  font-weight: 700;
-  padding: 12px 22px;
-  border-radius: 999px;
-  text-decoration: none;
-  transition: 0.25s;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
-}
-
-.marshmallow-button:hover{
-  background:#ff76a2;
-}
-
-.btn-outline {
-  display: block;
-  text-align: center;
-  margin-top: 12px;
-  margin-bottom: 24px; /* ←追加 */
-  padding: 12px 14px;  /* 少しだけ余白増やす */
-  border: 1.5px solid #9bb7ff; /* 見やすく */
-  color: #a3b5c2; /* テキスト色も統一 */
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  transition: 0.2s;
-}
-
-.btn-outline:hover {
-  background: #f3f6ff;
-  border-color: #6b7cff;
-  color: #4a5fd6;
-}
-
-/* スマホ */
-@media (max-width: 600px) {
-  body {
-    padding: 12px;
-    font-size: 15.5px;
-  }
-
-  .card {
-    padding: 16px;
-  }
-
-  .main-title {
-    font-size: 18px;
-  }
-
-  h1.section-title {
-    font-size: 16px;
-  }
-}
-</style>
-  </head>
-    
-    <body>
   <div id="header"></div>
 
-  <div class="header">GUIDE</div>
+  <div class="guide-container">
 
-  <h1 class="main-title">海外コン慣れしていないオタクによる<br>
-    おひとりさま参戦ガイド　ソウルコン編
-</h1>
+    <div class="guide-page-title">GUIDE</div>
 
-<p class="site-subtitle">
-  </p>
-<a href="/CNBLUE_LIVENOTE/guide/index.html" class="btn-outline">
+    <h1 class="guide-main-title">
+      海外コン慣れしていないオタクによる<br>
+      おひとりさま参戦ガイド　ソウルコン編
+    </h1>
+
+    <a href="/CNBLUE_LIVENOTE/guide/index.html" class="guide-outline-btn">
       他のガイドはこちら →
-  </a>
+    </a>
 
+    <div class="guide-card">
 
+      <h2 class="guide-section-title">はじめに</h2>
 
-<div class="container">
-<div class="card">
+      <p>
+        このページでは、まだ2回しかソウルコンに行ったことがないソウルコン初心者オタクとして、
+        初めてでもここに気をつければ楽しめるはず！というポイントをご紹介しています。<br>
+        決して百戦錬磨のベテランオタクではないので、あまり詳しくはないと思いますが、
+        ソウルコン・海外旅行が初めてという方向けに、ご参考になれば幸いです♡
+      </p>
 
-<h1 class="section-title">はじめに</h1>
-<p>
-このページでは、まだ2回しかソウルコンに行ったことがないソウルコン初心者オタクとして、
-初めてでもここに気をつければ楽しめるはず！というポイントをご紹介しています。<br>
-決して百戦錬磨のベテランオタクではないので、あまり詳しくはないと思いますが、
-ソウルコン・海外旅行が初めてという方向けに、ご参考になれば幸いです♡
-</p>
+      <p>※あくまで中の人による個人的な考えに基づきます</p>
 
-<p>※あくまで中の人による個人的な考えに基づきます</p>
+      <hr>
 
-<hr>
+      <h2 class="guide-section-title">持ち物</h2>
 
-<h1 class="section-title">持ち物</h1>
+      <p>
+        指定席かスタンディングかで変わりますが、どちらにせよ必要だと思うものはこちら！
+      </p>
 
-<p>
-指定席かスタンディングかで変わりますが、どちらにせよ必要だと思うものはこちら！
-<ul>
-<li>ペンライト</li>
-<li>パスポート</li>
-<li>現金(ウォン)</li>
-<li>クレカ、ワウパスなどカード</li>
-<li>水</li>
-<li>モバイルバッテリー</li>
-</ul>
+      <ul>
+        <li>ペンライト</li>
+        <li>パスポート</li>
+        <li>現金(ウォン)</li>
+        <li>クレカ、ワウパスなどカード</li>
+        <li>水</li>
+        <li>モバイルバッテリー</li>
+      </ul>
 
-個人的には日本でもソウルでも必要なものはそんなに変わらないと思いますが、
-パスポートは本当に大事です！絶対忘れず、そして無くさずに！！<br>
-あとはスマホに入れるアプリの準備も大切です🔑
-私が入れている中でソウルコンに必須だと思うのは
-<ul>
-<li>weverse</li>
-<li>NAVERマップ</li>
-<li>パパゴ</li>
-</ul>
-といったところです。そして、<strong>出国前にweverseの“海外からのログイン制限”をオフにすること</strong>、
-<strong>Xで推しグループの公式アカウントをフォロー+投稿通知をオンにすること</strong>をオススメします！！
-weverseの設定は出国後だと最悪ログインできないなんて可能性もあるので、必ず出発前に確認しましょう◎
-</p>
+      <p>
+        個人的には日本でもソウルでも必要なものはそんなに変わらないと思いますが、
+        パスポートは本当に大事です！絶対忘れず、そして無くさずに！！<br>
+        あとはスマホに入れるアプリの準備も大切です🔑
+        私が入れている中でソウルコンに必須だと思うのは
+      </p>
 
-<hr>
+      <ul>
+        <li>weverse</li>
+        <li>NAVERマップ</li>
+        <li>パパゴ</li>
+      </ul>
 
-<h1 class="section-title">ごはん</h1>
-<p>
-韓国へ一人旅するときの一番の課題がご飯だと思います。2人前からしか頼めない、そもそも一人だと入れないお店も…
-チェーン店やクッパ、定食系のお店は比較的一人で入りやすいのでおすすめです！
-検索すると一人で入れるお店も沢山出てくるので、事前にチェックしておくと安心♡
-テイクアウトやペダルもオススメです◎</p>
+      <p>
+        といったところです。そして、<strong>出国前にweverseの“海外からのログイン制限”をオフにすること</strong>、
+        <strong>Xで推しグループの公式アカウントをフォロー+投稿通知をオンにすること</strong>をオススメします！！
+        weverseの設定は出国後だと最悪ログインできないなんて可能性もあるので、必ず出発前に確認しましょう◎
+      </p>
 
-<hr>
+      <hr>
 
-<h1 class="section-title">お金</h1>
-<p>
-現金を両替するか、クレカを使うか、ワウパスを使うか…
-選択肢が色々あるので、自分に合ったものを事前に選んでおきましょう◎
-ただ、現金が使えない、逆に現金しか使えない、クレカがエラーになるなど
-決済が上手くいかないのが海外あるあるなので、メインの決済手段とは別に代替を用意しておきましょう！<br>
-特にグッズ購入は現金OKなのかの確認や、
-weverseからの予約制の場合は海外・オンライン決済可能なカードを用意しましょう💳
-</p>
-  
-<hr>
+      <h2 class="guide-section-title">ごはん</h2>
 
-<h1 class="section-title">言語</h1>
+      <p>
+        韓国へ一人旅するときの一番の課題がご飯だと思います。2人前からしか頼めない、そもそも一人だと入れないお店も…
+        チェーン店やクッパ、定食系のお店は比較的一人で入りやすいのでおすすめです！
+        検索すると一人で入れるお店も沢山出てくるので、事前にチェックしておくと安心♡
+        テイクアウトやペダルもオススメです◎
+      </p>
 
-<p>
-私も韓国語はほとんど話せません！何とか知ってる片言と、
-あとは偉大なパパゴ翻訳、そして最後は伝えようという想いです！←
-ボディランゲージや英単語を組み合わせて何とか乗り切っています。
-ただ、日本語で突き通すのではなく、最低限アンニョンハセヨとカムサハムニダは笑顔で言うように心がけています…！
-</p>
+      <hr>
 
-<h1 class="section-title">さいごに</h1>
-<p>
-日本の公演も最高に楽しいですが、ソウルコンはまた違った魅力がありますよね！
-海外なので不安に思うことも多いですが、行ってしまえば意外と何とかなります！
-ただ、安全に思い切り楽しむためにも、準備はしっかりしていくことが大事だと思っています。<br>
-会場名や”〇〇(グループ名) ソウルコン“などで検索すると、本当にたくさんの情報が出てくるので、
-ぜひ当日を想像しながら調べてみてください！きっと準備時間から楽しめると思います♡
-まだまだ私もソウルコン初心者ですが、もし気になることがあればXにてお答えします！
-皆さんのソウルコンが素敵な思い出になりますように💫
-</p>
+      <h2 class="guide-section-title">お金</h2>
 
-<hr>
+      <p>
+        現金を両替するか、クレカを使うか、ワウパスを使うか…
+        選択肢が色々あるので、自分に合ったものを事前に選んでおきましょう◎
+        ただ、現金が使えない、逆に現金しか使えない、クレカがエラーになるなど
+        決済が上手くいかないのが海外あるあるなので、メインの決済手段とは別に代替を用意しておきましょう！<br>
+        特にグッズ購入は現金OKなのかの確認や、
+        weverseからの予約制の場合は海外・オンライン決済可能なカードを用意しましょう💳
+      </p>
 
-<p>
-ライブ全般については、こちらの「CNBLUE初心者ガイド」もぜひ参考にしてみてください💙
-</p>
+      <hr>
 
-<a href="/CNBLUE_LIVENOTE/guide/first.html" class="btn-outline">
-      CNBLUE初心者ガイドはこちら →
-</a>
+      <h2 class="guide-section-title">言語</h2>
 
+      <p>
+        私も韓国語はほとんど話せません！何とか知ってる片言と、
+        あとは偉大なパパゴ翻訳、そして最後は伝えようという想いです！←
+        ボディランゲージや英単語を組み合わせて何とか乗り切っています。
+        ただ、日本語で突き通すのではなく、最低限アンニョンハセヨとカムサハムニダは笑顔で言うように心がけています…！
+      </p>
 
-<div class="x-area">
-  <p class="x-text"><strong>質問はXやマシュマロにて受け付けております💁🏻‍♀️</strong></p>
+      <h2 class="guide-section-title">さいごに</h2>
 
-  <a href="https://twitter.com/fumiJYH89" target="_blank" class="x-btn">
-    Xを見る
-  </a>
+      <p>
+        日本の公演も最高に楽しいですが、ソウルコンはまた違った魅力がありますよね！
+        海外なので不安に思うことも多いですが、行ってしまえば意外と何とかなります！
+        ただ、安全に思い切り楽しむためにも、準備はしっかりしていくことが大事だと思っています。<br>
+        会場名や”〇〇(グループ名) ソウルコン“などで検索すると、本当にたくさんの情報が出てくるので、
+        ぜひ当日を想像しながら調べてみてください！きっと準備時間から楽しめると思います♡
+        まだまだ私もソウルコン初心者ですが、もし気になることがあればXにてお答えします！
+        皆さんのソウルコンが素敵な思い出になりますように💫
+      </p>
 
-    <a href="https://marshmallow-qa.com/grx4ewqo9gtikjh"
-     target="_blank"
-     class="sns-button marshmallow-button">
-    <i class="fa-solid fa-envelope"></i>
-    マシュマロを送る
-  </a>
-</div>
+      <hr>
 
-</div>
-</div>
-<script>
-fetch("../header.html")
-  .then(res => res.text())
-  .then(data => {
-    document.getElementById("header").innerHTML = data;
-  });
-</script>
+      <p>
+        ライブ全般については、こちらの「CNBLUE初心者ガイド」もぜひ参考にしてみてください💙
+      </p>
+
+      <a href="/CNBLUE_LIVENOTE/guide/first.html" class="guide-outline-btn">
+        CNBLUE初心者ガイドはこちら →
+      </a>
+
+      <div class="guide-sns-area">
+
+        <p class="guide-sns-text">
+          <strong>質問はXやマシュマロにて受け付けております💁🏻‍♀️</strong>
+        </p>
+
+        <a href="https://twitter.com/fumiJYH89"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="guide-x-btn">
+          Xを見る
+        </a>
+
+        <a href="https://marshmallow-qa.com/grx4ewqo9gtikjh"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="guide-marshmallow-btn">
+          マシュマロを送る
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    fetch("../header.html")
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("header").innerHTML = data;
+      });
+  </script>
+
 </body>
 </html>
