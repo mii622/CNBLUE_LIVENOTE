@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description"
-content="CNBLUEのライブグッズ計算サイト">
+
+<meta name="description" content="CNBLUEのライブグッズ計算サイト">
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QZG2G4761S"></script>
@@ -12,14 +13,18 @@ content="CNBLUEのライブグッズ計算サイト">
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-QZG2G4761S');
 </script>
-  
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- 共通CSS -->
+<link rel="stylesheet" href="../CSS/common.css">
+
 <!-- OGP -->
 <meta property="og:title" content="GOODS | CNBLUE LIVE NOTE">
 <meta property="og:description" content="グッズ計算">
@@ -39,22 +44,27 @@ content="CNBLUEのライブグッズ計算サイト">
 <title>CNBLUE グッズ計算</title>
 
 <style>
+/* =====================
+   BASE
+===================== */
 body {
   font-family: 'Noto Sans JP', sans-serif;
   margin: 0;
-  background:  linear-gradient(180deg, #f9fafc 0%, #f5f7ff 100%);
+  background: #F5F8FB;
+  color: #3F4B57;
+  padding-bottom: 75px;
 }
 
 /* =====================
-   HEADER
+   PAGE HEADER
 ===================== */
 .header {
-  font-weight: 800;
   font-size: 16px;
+  font-weight: 700;
   letter-spacing: 2px;
   text-align: center;
-  padding: 14px 0;
-  color: #6b7cff;
+  padding: 18px 0 14px;
+  color: #477DAE;
 }
 
 .header::after {
@@ -62,10 +72,9 @@ body {
   display: block;
   width: 40px;
   height: 2px;
-  background: #6b7cff;
+  background: #6F9FCB;
   margin: 8px auto 0;
   border-radius: 2px;
-  opacity: 0.6;
 }
 
 /* =====================
@@ -74,201 +83,231 @@ body {
 .container {
   max-width: 900px;
   margin: auto;
-  padding: 20px 16px;
+  padding: 12px 16px 30px;
+  box-sizing: border-box;
+}
+
+/* =====================
+   GRID
+===================== */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: 600px;
+  margin: 0 auto;
+  gap: 14px;
 }
 
 /* =====================
    SECTION
 ===================== */
 .section {
-  color: #6b7cff;
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #477DAE;
   font-size: 12px;
-  margin: 22px 4px 10px;
-  border-left: 4px solid #6b7cff;
-  padding-left: 6px;
-}
-/* グリッド */
-.grid{
-  display:grid;
-  grid-template-columns:1fr; /* 明示しとくと安定 */
-  max-width:600px;
-  margin:0 auto;
-  padding:20px;
-  gap:16px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin: 18px 2px 2px;
 }
 
-/* カード */
-.card{
-  background:#fff;
-  border-radius:20px;
-  overflow:hidden;
-  text-decoration:none;
-  color:#000;
-  transition:.2s;
-  border:1px solid #eef2ff;
-  box-shadow:
-    0 2px 8px rgba(70,90,140,.05),
-    0 10px 24px rgba(70,90,140,.08);
+.section::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #DCE6EF;
 }
 
-.card:active{
-  transform:scale(0.97);
+/* =====================
+   CARD
+===================== */
+.card {
+  display: block;
+  background: #FFFFFF;
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #3F4B57;
+  border: 1px solid #E3EAF0;
+  box-shadow: 0 4px 14px rgba(55, 83, 110, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:active {
+  transform: scale(0.98);
 }
 
 /* 画像 */
-  .card img{
-  width:100%;
-  height:auto;
-  display:block;
+.card img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
+
 /* テキスト */
-.card-body{
-  padding:10px 12px;
+.card-body {
+  padding: 12px 14px;
 }
 
-.card-title{
-  font-size:0.9rem;;
-  font-weight:500;
+.card-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
 }
 
-.new{
-  background:rgba(48,105,166,0.15);
-  color:#3069a6;
-  font-size:0.65rem;
-  padding:2px 6px;
-  border-radius:999px;
-  margin-left:6px;
+/* NEW */
+.new {
+  display: inline-block;
+  background: #EAF2F9;
+  color: #477DAE;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+  vertical-align: 1px;
 }
 
-.section-title{
-  color:#ffffff;
-  font-size:1.1rem;
-  letter-spacing:1px;
-  margin:10px 5px 0;
+/* =====================
+   BOTTOM BAR
+===================== */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  text-align: center;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 -2px 12px rgba(55, 83, 110, 0.08);
+  z-index: 100;
 }
 
-/* フッター固定ボタン */
-.bottom-bar{
-  position:fixed;
-  bottom:0;
-  left:0;
-  width:100%;
-  background:#3069a6;
-  padding:10px;
-  text-align:center;
-  border-bottom:none;
-  backdrop-filter:blur(16px);
-  box-shadow: 0 -2px 6px rgba(0,0,0,0.2);
-  background:rgba(255,255,255,0.2);
+.home-btn {
+  display: inline-block;
+  background: #477DAE;
+  color: #FFFFFF;
+  border: 1px solid #477DAE;
+  padding: 7px 24px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: 0.2s;
 }
 
-.home-btn{
-  background:transparent;
-  color:#fff;
-  border:1.5px solid #fff;
-  padding:6px 18px;
-  border-radius:999px;
-  text-decoration:none;
-  font-size:0.9rem;
+.home-btn:active {
+  transform: scale(0.96);
 }
 </style>
 </head>
 
 <body>
-  <!-- ヘッダー（共通読み込み） -->
+
+<!-- 共通ヘッダー -->
 <div id="header"></div>
-  <div class="header">GOODS CALCULATOR</div>
+
+<div class="header">GOODS CALCULATOR</div>
 
 <div class="container">
   <div class="grid">
-<div class="section">LATEST</div>
-  <div id="header"></div>
 
+    <div class="section">LATEST</div>
 
-  <!-- 最新 -->
+    <!-- 最新 -->
     <a href="https://mii622.github.io/CNBLUE_LIVENOTE/Goods/26kingdom.html" class="card">
-    <img src="images/26kingdom.JPG">
-    <div class="card-body">
-      <div class="card-title">2026 FNC KINGDOM <span class="new">NEW</span>
+      <img src="images/26kingdom.JPG" alt="2026 FNC KINGDOM">
+      <div class="card-body">
+        <div class="card-title">
+          2026 FNC KINGDOM <span class="new">NEW</span>
+        </div>
       </div>
-    </div>
-  </a>
-  
-<div class="section">PAST</div>
-  <div id="header"></div>
-    
- <a href="https://mii622.github.io/CNBLUE_LIVENOTE/Goods/FULLCIRCLE.html" class="card">
-    <img src="images/FULLCIRCLE.JPG">
-    <div class="card-body">
-      <div class="card-title">2026 FULL CIRCLE</div>
-    </div>
- </a>
+    </a>
+
+    <div class="section">PAST</div>
+
+    <a href="https://mii622.github.io/CNBLUE_LIVENOTE/Goods/FULLCIRCLE.html" class="card">
+      <img src="images/FULLCIRCLE.JPG" alt="2026 FULL CIRCLE">
+      <div class="card-body">
+        <div class="card-title">2026 FULL CIRCLE</div>
+      </div>
+    </a>
+
     <a href="https://mii622.github.io/CNBLUE_LIVENOTE/Goods/3LOGY.html" class="card">
-    <img src="images/3LOGY.JPG">
-    <div class="card-body">
-      <div class="card-title">2026 3LOGY 8月追加公演</div>
-    </div>
-  </a>
-
-  <a href="https://mii622.github.io/CNBLUE_LIVENOTE/Goods/26bandkingdom.html" class="card">
-    <img src="images/26bandkingdom.JPG">
-    <div class="card-body">
-      <div class="card-title">
-        FNC BAND KINGDOM 2026
+      <img src="images/3LOGY.JPG" alt="2026 3LOGY 8月追加公演">
+      <div class="card-body">
+        <div class="card-title">2026 3LOGY 8月追加公演</div>
       </div>
-    </div>
-  </a>
-    
-<a href="https://mii622.github.io/CNBLUE_LIVENOTE/Goods/3LOGY.html" class="card">
-    <img src="images/3LOGY.JPG">
-    <div class="card-body">
-      <div class="card-title">2026 3LOGY</div>
-    </div>
-  </a>
-  
-  <a href="https://mii622.github.io/CNBLUE_LIVENOTE/Goods/onelastday.html" class="card">
-    <img src="images/onelastday.JPG">
-    <div class="card-body">
-      <div class="card-title">2026 One Last Day</div>
-    </div>
-  </a>
+    </a>
 
-  <a href="https://mii622.github.io/CNBLUE_LIVENOTE/Goods/2025xmas.html" class="card">
-    <img src="images/2025xmas.JPG">
-    <div class="card-body">
-      <div class="card-title">2025 XMAS</div>
-    </div>
-  </a>
+    <a href="https://mii622.github.io/CNBLUE_LIVENOTE/Goods/26bandkingdom.html" class="card">
+      <img src="images/26bandkingdom.JPG" alt="FNC BAND KINGDOM 2026">
+      <div class="card-body">
+        <div class="card-title">FNC BAND KINGDOM 2026</div>
+      </div>
+    </a>
 
- <a href="https://mii622.github.io/CNBLUE_LIVENOTE/Goods/2025kingdom.html" class="card">
-    <img src="images/2025kingdom.JPG">
-    <div class="card-body">
-      <div class="card-title">2025 KINGDOM</div>
-    </div>
-  </a>
-  
-  <a href="https://mii622.github.io/CNBLUE_LIVENOTE/Goods/shintouya.html" class="card">
-    <img src="images/shintouya.JPG">
-    <div class="card-body">
-      <div class="card-title">2025 SHINTOUYA</div>
-    </div>
-  </a>
+    <a href="https://mii622.github.io/CNBLUE_LIVENOTE/Goods/3LOGY.html" class="card">
+      <img src="images/3LOGY.JPG" alt="2026 3LOGY">
+      <div class="card-body">
+        <div class="card-title">2026 3LOGY</div>
+      </div>
+    </a>
 
-  <a href="https://mii622.github.io/CNBLUE_LIVENOTE/Goods/ourfinedays.html" class="card">
-    <img src="images/ourfinedays.JPG">
-    <div class="card-body">
-      <div class="card-title">2025 Our Fine Days</div>
-    </div>
-  </a>
-</div> 
-  </div> 
-  <script>
+    <a href="https://mii622.github.io/CNBLUE_LIVENOTE/Goods/onelastday.html" class="card">
+      <img src="images/onelastday.JPG" alt="2026 One Last Day">
+      <div class="card-body">
+        <div class="card-title">2026 One Last Day</div>
+      </div>
+    </a>
+
+    <a href="https://mii622.github.io/CNBLUE_LIVENOTE/Goods/2025xmas.html" class="card">
+      <img src="images/2025xmas.JPG" alt="2025 XMAS">
+      <div class="card-body">
+        <div class="card-title">2025 XMAS</div>
+      </div>
+    </a>
+
+    <a href="https://mii622.github.io/CNBLUE_LIVENOTE/Goods/2025kingdom.html" class="card">
+      <img src="images/2025kingdom.JPG" alt="2025 KINGDOM">
+      <div class="card-body">
+        <div class="card-title">2025 KINGDOM</div>
+      </div>
+    </a>
+
+    <a href="https://mii622.github.io/CNBLUE_LIVENOTE/Goods/shintouya.html" class="card">
+      <img src="images/shintouya.JPG" alt="2025 SHINTOUYA">
+      <div class="card-body">
+        <div class="card-title">2025 SHINTOUYA</div>
+      </div>
+    </a>
+
+    <a href="https://mii622.github.io/CNBLUE_LIVENOTE/Goods/ourfinedays.html" class="card">
+      <img src="images/ourfinedays.JPG" alt="2025 Our Fine Days">
+      <div class="card-body">
+        <div class="card-title">2025 Our Fine Days</div>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<!-- HOMEボタン -->
+<div class="bottom-bar">
+  <a href="/CNBLUE_LIVENOTE/" class="home-btn">HOME</a>
+</div>
+
+<script>
 fetch("/CNBLUE_LIVENOTE/header.html")
   .then(res => res.text())
   .then(data => {
     document.getElementById("header").innerHTML = data;
   });
-  </script>
+</script>
+
 </body>
 </html>
