@@ -299,8 +299,7 @@ body {
   align-items: center;
 }
 
-#shareBtn,
-#restartBtn {
+#shareBtn{
   border: none;
   background: #477DAE;
   color: #FFFFFF;
@@ -313,10 +312,23 @@ body {
   transition: 0.2s;
 }
 
-#shareBtn:hover,
-#restartBtn:hover {
+#shareBtn:hover{
   background: #386A9A;
 }
+
+/* ---------- RESTART BUTTON ---------- */
+
+#restartBtn {
+  background: #FFFFFF;
+  color: #477DAE;
+  border: 1px solid #A9C5DF;
+}
+
+#restartBtn:hover {
+  background: #EDF4FA;
+  border-color: #6F9FCB;
+}
+
 
 /* ---------- LANGUAGE SWITCH ---------- */
 
