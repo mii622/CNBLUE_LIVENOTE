@@ -1,24 +1,30 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QZG2G4761S"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-QZG2G4761S');
 </script>
-<title>CNBLUE　ライブガイド</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<title>CNBLUE ライブガイド | CNBLUE LIVE NOTE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- 共通CSS -->
+<link rel="stylesheet" href="../CSS/common.css">
+
 <!-- OGP -->
 <meta property="og:title" content="GUIDE | CNBLUE LIVE NOTE">
-<meta property="og:description" content="CNBLUE　ライブガイド">
+<meta property="og:description" content="CNBLUE ライブガイド">
 <meta property="og:image" content="https://mii622.github.io/CNBLUE_LIVENOTE/images/ogp/guide.jpg">
 <meta property="og:url" content="https://mii622.github.io/CNBLUE_LIVENOTE/guide/index">
 <meta property="og:type" content="website">
@@ -26,197 +32,178 @@
 <!-- Twitter/X -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GUIDE | CNBLUE LIVE NOTE">
-<meta name="twitter:description" content="CNBLUE　ライブガイド">
+<meta name="twitter:description" content="CNBLUE ライブガイド">
 <meta name="twitter:image" content="https://mii622.github.io/CNBLUE_LIVENOTE/images/ogp/guide.jpg">
 
 <link rel="manifest" href="/CNBLUE_LIVENOTE/manifest.json">
-<meta name="theme-color" content="#afcbda">
-  
-<style>
+<meta name="theme-color" content="#B9D3EB">
 
+<style>
 /* =====================
    BASE
 ===================== */
+
 body {
   font-family: 'Noto Sans JP', sans-serif;
   margin: 0;
-  background: linear-gradient(180deg, #f9fafc 0%, #f5f7ff 100%);
+  background: #F5F8FB;
+  color: #3F4B57;
 }
 
 /* =====================
-   HEADER
+   PAGE HEADER
 ===================== */
-.header {
-  font-weight: 800;
-  font-size: 16px;
-  letter-spacing: 2px;
+
+.guide-header {
   text-align: center;
-  padding: 14px 0;
-  color: #6b7cff;
+  padding: 22px 16px 12px;
 }
 
-.header::after {
+.guide-header-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #477DAE;
+}
+
+.guide-header-title::after {
   content: "";
   display: block;
   width: 40px;
   height: 2px;
-  background: #6b7cff;
+  background: #6F9FCB;
   margin: 8px auto 0;
   border-radius: 2px;
-  opacity: 0.6;
 }
 
 /* =====================
    CONTAINER
 ===================== */
-.container {
+
+.guide-container {
   max-width: 900px;
-  margin: auto;
-  padding: 20px 16px;
+  margin: 0 auto;
+  padding: 16px 16px 40px;
+  box-sizing: border-box;
 }
 
 /* =====================
-   SECTION
+   GUIDE LIST
 ===================== */
-.section {
-  color: #6b7cff;
-  font-weight: 600;
-  font-size: 12px;
-  margin: 22px 4px 10px;
-  border-left: 4px solid #6b7cff;
-  padding-left: 6px;
-}
 
-/* =====================
-   LIST
-===================== */
-.live-list {
+.guide-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 /* =====================
-   CARD
+   GUIDE CARD
 ===================== */
-.live-item {
+
+.guide-item {
   display: flex;
-  gap: 14px;
   align-items: center;
+  justify-content: space-between;
+  gap: 14px;
 
-  background: #fff;
-  border-radius: 16px;
-  padding: 12px;
+  min-height: 58px;
+  padding: 14px 18px;
+  box-sizing: border-box;
 
-  box-shadow: 0 10px 24px rgba(0,0,0,0.06);
-  border: 1px solid rgba(0,0,0,0.04);
+  background: #FFFFFF;
+  border: 1px solid #E3EAF0;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(55, 83, 110, 0.05);
 
   text-decoration: none;
-  color: #000;
+  color: #3F4B57;
 
-  transition: 0.2s;
+  transition: background 0.2s, transform 0.2s;
 }
 
-.live-item:hover {
-  transform: translateX(4px);
-  background: #eaf0ff;
-}
-
-/* =====================
-   IMAGE（ここ重要）
-===================== */
-.live-item img {
-  width: 170px;   /* ← しっかり大きく */
-  height: 120px;
-  object-fit: cover;
-  border-radius: 12px;
+.guide-item::after {
+  content: "›";
   flex-shrink: 0;
-  object-position: 50% 40%;
+  font-size: 22px;
+  line-height: 1;
+  color: #78A9D5;
+}
+
+.guide-item:hover {
+  background: #F0F6FC;
+  transform: translateX(3px);
 }
 
 /* =====================
    TEXT
 ===================== */
-.live-text {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
 
-.live-title {
-  font-size: 15px;
-  font-weight: bold;
-  color: #2f3337
-}
-
-.live-sub {
-  font-size: 12px;
-  color: #666;
-  margin-top: 4px;
+.guide-text {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.7;
 }
 
 /* =====================
-   SP調整
+   MOBILE
 ===================== */
+
 @media (max-width: 600px) {
 
-  .live-item img {
-    width: 150px;
-    height: 90px;
+  .guide-container {
+    padding: 14px 16px 32px;
   }
 
-  .live-title {
-    font-size: 14px;
+  .guide-item {
+    min-height: 56px;
+    padding: 13px 15px;
+  }
+
+  .guide-text {
+    font-size: 13px;
   }
 
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- ヘッダー（共通読み込み） -->
+<!-- 共通ヘッダー -->
 <div id="header"></div>
 
-<div class="header">LIVE GUIDE</div>
+<!-- ページタイトル -->
+<div class="guide-header">
+  <div class="guide-header-title">LIVE GUIDE</div>
+</div>
 
-<div class="container">
-<!-- 2026 -->
+<!-- ガイド一覧 -->
+<div class="guide-container">
 
-<div class="live-list">
+  <div class="guide-list">
 
-  <a href="first.html" class="live-item">
-    <div class="live-text">
-      <div class="live-title">CNBLUE初心者ガイド</div>
-    </div>
-  </a>
+    <a href="first.html" class="guide-item">
+      <div class="guide-text">CNBLUE初心者ガイド</div>
+    </a>
 
-  <a href="bandkingdom.html" class="live-item">
-    <div class="live-text">
-      <div class="live-title">FNC BAND KINGDOMガイド
-      </div>
-    </div>
-  </a>
+    <a href="bandkingdom.html" class="guide-item">
+      <div class="guide-text">FNC BAND KINGDOMガイド</div>
+    </a>
 
-  <a href="solo.html" class="live-item">
-    <div class="live-text">
-      <div class="live-title">おひとりさま参戦ガイド　国内編
-      </div>
-    </div>
-  </a>
-  <a href="seoul.html" class="live-item">
-    <div class="live-text">
-      <div class="live-title">おひとりさま参戦ガイド　ソウルコン編
-      </div>
-    </div>
-  </a>
-  <a href="festival.html" class="live-item">
-    <div class="live-text">
-      <div class="live-title">海外フェス体験記
-      </div>
-    </div>
-  </a>
+    <a href="solo.html" class="guide-item">
+      <div class="guide-text">おひとりさま参戦ガイド 国内編</div>
+    </a>
+
+    <a href="seoul.html" class="guide-item">
+      <div class="guide-text">おひとりさま参戦ガイド ソウルコン編</div>
+    </a>
+
+    <a href="festival.html" class="guide-item">
+      <div class="guide-text">海外フェス体験記</div>
+    </a>
+
+  </div>
 
 </div>
 
