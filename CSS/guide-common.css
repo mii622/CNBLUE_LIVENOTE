@@ -1,0 +1,258 @@
+
+/* ========================================
+   CNBLUE LIVE NOTE
+   GUIDE COMMON CSS
+======================================== */
+
+/* ---------- BASE ---------- */
+
+body.guide-page {
+  font-family: 'Noto Sans JP', sans-serif;
+  margin: 0;
+  padding: 16px;
+  background: #F5F8FB;
+  color: #3F4B57;
+  line-height: 2;
+  -webkit-text-size-adjust: 100%;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+
+.guide-page *,
+.guide-page *::before,
+.guide-page *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- CONTAINER ---------- */
+
+.guide-container {
+  max-width: 820px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ---------- PAGE HEADER ---------- */
+
+.guide-page-title {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 2px;
+  text-align: center;
+  padding: 14px 0;
+  color: #477DAE;
+}
+
+.guide-page-title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: #6F9FCB;
+  margin: 8px auto 0;
+  border-radius: 2px;
+}
+
+/* ---------- MAIN TITLE ---------- */
+
+.guide-main-title {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.7;
+  margin: 10px 0 16px;
+  color: #3F4B57;
+}
+
+/* ---------- SUBTITLE ---------- */
+
+.guide-subtitle {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #7B8792;
+  text-align: center;
+  margin: 0 auto 28px;
+  max-width: 90%;
+}
+
+/* ---------- CARD ---------- */
+
+.guide-card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 20px;
+  border: 1px solid #E3EAF0;
+  box-shadow: 0 5px 18px rgba(55, 83, 110, 0.06);
+}
+
+/* ---------- SECTION TITLE ---------- */
+
+.guide-section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #477DAE;
+  margin: 0 0 16px;
+  border-left: 4px solid #6F9FCB;
+  padding-left: 10px;
+  line-height: 1.6;
+}
+
+/* ---------- TEXT ---------- */
+
+.guide-card p {
+  margin: 0 0 14px;
+}
+
+.guide-card p:last-child {
+  margin-bottom: 0;
+}
+
+.guide-card strong {
+  font-weight: 700;
+  color: #3F4B57;
+}
+
+/* ---------- LIST ---------- */
+
+.guide-card ul {
+  padding-left: 20px;
+  margin: 8px 0 14px;
+}
+
+.guide-card li {
+  margin-bottom: 8px;
+  line-height: 1.9;
+}
+
+.guide-card li:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Q&A ---------- */
+
+.guide-q {
+  font-weight: 700;
+  margin-top: 24px;
+  margin-bottom: 14px;
+  color: #3F4B57;
+  line-height: 1.8;
+}
+
+.guide-a {
+  font-weight: 700;
+  color: #477DAE;
+  margin-top: 4px;
+  margin-bottom: 20px;
+  line-height: 2.1;
+}
+
+/* ---------- DIVIDER ---------- */
+
+.guide-card hr {
+  border: none;
+  border-top: 1px solid #E8EDF2;
+  margin: 26px 0;
+}
+
+/* ---------- HIGHLIGHT ---------- */
+
+.guide-highlight li {
+  margin-bottom: 6px;
+}
+
+/* ---------- OUTLINE BUTTON ---------- */
+
+.guide-outline-btn {
+  display: block;
+  text-align: center;
+  margin: 12px 0 24px;
+  padding: 12px 14px;
+  border: 1px solid #A9C5DF;
+  color: #477DAE;
+  background: #FFFFFF;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.guide-outline-btn:hover {
+  background: #EDF5FC;
+  border-color: #6F9FCB;
+}
+
+/* ---------- SNS ---------- */
+
+.guide-sns-area {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.guide-sns-text {
+  margin-bottom: 12px !important;
+}
+
+.guide-x-btn,
+.guide-marshmallow-btn {
+  display: inline-block;
+  color: #FFFFFF !important;
+  font-weight: 700;
+  padding: 11px 20px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 13px;
+  margin: 4px;
+  transition: 0.2s;
+}
+
+.guide-x-btn {
+  background: #222222;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.guide-marshmallow-btn {
+  background: #F28EAE;
+  box-shadow: 0 4px 12px rgba(242,142,174,0.18);
+}
+
+.guide-x-btn:hover,
+.guide-marshmallow-btn:hover {
+  transform: translateY(-2px);
+}
+
+.guide-marshmallow-btn:hover {
+  background: #E9799D;
+}
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 600px) {
+  body.guide-page {
+    padding: 12px;
+    font-size: 15px;
+  }
+
+  .guide-card {
+    padding: 17px;
+    border-radius: 14px;
+  }
+
+  .guide-main-title {
+    font-size: 18px;
+  }
+
+  .guide-section-title {
+    font-size: 16px;
+  }
+
+  .guide-subtitle {
+    font-size: 12px;
+  }
+
+  .guide-outline-btn {
+    font-size: 12px;
+  }
+}
